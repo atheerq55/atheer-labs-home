@@ -1,1 +1,1262 @@
-<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://atheerq55.github.io/atheer-python-lab/tachseeli.html"><script>location.replace("https://atheerq55.github.io/atheer-python-lab/tachseeli.html"+location.hash)</script><a href="https://atheerq55.github.io/atheer-python-lab/tachseeli.html">ATHEER LABS</a>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معمل التحصيلي رياضيات — ATHEER LABS</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e3a5f"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="معمل التحصيلي رياضيات من ATHEER LABS لأثير محمد عبدالله قاسم: تأسيس وتدريب أصلي مولّد في الجبر والهندسة وحساب المثلثات والتفاضل والتكامل والإحصاء والاحتمال، مع تحديد مستوى ومحاكاة وتحليل حسب القسم، دون تسجيل.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-size:18px;line-height:1.85;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#fffaf0;color:#162c48;direction:rtl}
+header{background:linear-gradient(135deg,#6b4a00,#9a6b00 55%,#c98f04);color:#fff;text-align:center;padding:30px 16px 26px}
+.logo{display:inline-block;border:2px solid #ffd34d;color:#ffe9a8;border-radius:14px;padding:6px 22px;font-weight:900;letter-spacing:3px;font-size:22px;background:rgba(255,255,255,.06)}
+header h1{margin:14px 0 2px;font-size:clamp(28px,6vw,44px)}
+header .name{color:#ffe9a8;font-weight:800;font-size:clamp(17px,4vw,22px)}
+header p{margin:8px auto 0;max-width:760px;color:#fff7e0;line-height:1.9}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+nav.top a{background:#fff3cf;color:#162c48;text-decoration:none;font-weight:800;padding:9px 18px;border-radius:999px;border:2px solid #e3a008}
+nav.top a:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e3a008;outline-offset:2px}
+main{max-width:980px;margin:auto;padding:18px 14px 36px}
+h2.sec{margin:28px 0 4px;font-size:27px;color:#162c48}
+h2.sec small{display:block;font-size:15px;color:#5b6b80;font-weight:600;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:14px}
+.card{background:#fffdf6;border:1px solid #f0dfae;border-top:8px solid #f2b705;border-radius:20px;padding:20px;box-shadow:0 8px 22px rgba(22,44,72,.07)}
+.card.gold{border-top-color:#c98f04}
+.card h3{margin:4px 0 6px;font-size:22px;color:#162c48}
+.card p{margin:4px 0;line-height:1.9}
+.card ul{margin:6px 0;padding-right:20px;line-height:1.95}
+button{font:inherit;font-weight:800;cursor:pointer;border-radius:12px;border:2px solid #c98f04;background:#f2b705;color:#162c48;padding:11px 20px;margin-top:10px}
+button.gold{background:#162c48;border-color:#162c48;color:#ffd34d}
+button.ghost{background:#fff;color:#162c48;border-color:#e3a008}
+button:disabled{opacity:.45;cursor:not-allowed}
+details{background:#fff6da;border:1px solid #f0dfae;border-radius:14px;padding:10px 16px;margin-top:12px}
+summary{cursor:pointer;font-weight:900;color:#7a5200;font-size:19px}
+details p,details li{line-height:2}
+.law-en{direction:ltr;text-align:left;padding-left:22px;padding-right:0}
+.formula{background:#fff3cf;border-right:5px solid #f2b705;color:#162c48;border-radius:10px;padding:8px 14px;margin:10px 0;font-weight:700;direction:ltr;text-align:center;font-size:19px}
+#quizBox{display:none;background:#fffdf6;border:2px solid #e3a008;border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 10px 26px rgba(22,44,72,.10)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-weight:800;color:#1e3a5f}
+.meta .pill{background:#fff3cf;border:1px solid #f0dfae;border-radius:999px;padding:4px 14px}
+.meta .pill.warn{background:#fdecec;border-color:#e5a3a3;color:#8c1d1d}
+#qText{font-size:clamp(20px,4.5vw,26px);font-weight:800;line-height:2;margin:16px 0 6px;color:#162c48;white-space:pre-line}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.opt{background:#fff;color:#162c48;border:2px solid #e8cf8a;text-align:right;font-size:20px;padding:14px 16px;margin:0}
+.opt:hover{border-color:#e3a008;background:#fffaf0}
+.opt.sel{border-color:#c98f04;background:#fff3cf}
+.opt.right{border-color:#1e7d46;background:#e6f5ec;color:#14532d}
+.opt.wrong{border-color:#b3261e;background:#fdecec;color:#7a1610}
+#feedback{display:none;margin-top:16px;border-radius:14px;padding:14px 18px;line-height:2}
+#feedback.ok{background:#e6f5ec;border:1px solid #9fd3b2}
+#feedback.no{background:#fdecec;border:1px solid #e5a3a3}
+#feedback ol{margin:6px 0;padding-right:22px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.controls button{margin-top:0}
+select{font:inherit;font-weight:700;padding:9px 12px;border-radius:10px;border:2px solid #e8cf8a;background:#fff;color:#162c48}
+label{font-weight:800}
+#resultBox{display:none;background:#fffdf6;border:2px solid #e3a008;border-radius:20px;padding:22px;margin-top:16px}
+#resultBox table{width:100%;border-collapse:collapse;margin-top:12px;font-size:18px}
+#resultBox th,#resultBox td{border:1px solid #dde5ef;padding:9px 12px;text-align:center}
+#resultBox th{background:#f2b705;color:#162c48}
+.bar{height:14px;background:#f7ead0;border-radius:999px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:#f2b705}
+.review{border-top:1px solid #dde5ef;padding:12px 0;line-height:2}
+.review ol{margin:4px 0;padding-right:22px}
+footer{text-align:center;padding:24px 14px;color:#5b6b80;font-weight:700;line-height:2}
+footer a{color:#1e3a5f}
+@media(max-width:560px){body{font-size:17px}.opts{grid-template-columns:1fr}button{width:100%}.controls button{width:auto;flex:1}}
+.levels{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.levels button{margin-top:0;background:#fff;color:#162c48;border-color:#e8cf8a}
+.levels button.on{background:#f2b705;color:#162c48;border-color:#c98f04;box-shadow:0 0 0 3px #ffe9a8 inset}
+.level-note{color:#5b6b80;font-weight:700;margin:6px 0 0}
+.badge{display:inline-block;background:#fff3cf;border:1px solid #f0dfae;color:#7a5200;border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px;margin:2px}
+/* فصلي داخل التحصيلي: بوابة رمز فقط، وفتح بملء الشاشة */
+.hidden{display:none!important}
+body.focus-open{overflow:hidden}
+.gate{border:2px solid #e3a008;border-radius:16px;padding:18px;background:linear-gradient(180deg,#fff3cf,#fffdf6);margin-top:14px}
+.gate label{font-weight:800;display:block;margin-top:10px}
+.gate input{font:inherit;width:100%;padding:11px 13px;border:1px solid #e8cf8a;border-radius:12px;background:#fff;margin-top:4px}
+.gate .note{color:#5b6b80;font-size:16px}
+.gate .gate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.gate .gate-actions button{flex:1;min-height:52px;margin-top:0}
+#tGateMsg{display:none;margin-top:14px;border-radius:12px;padding:10px 14px;background:#fdecec;border:1px solid #e5a3a3;color:#7a1610;font-weight:700}
+.classroom-overlay{position:fixed;inset:0;z-index:210;background:#fffaf0;display:flex;flex-direction:column}
+.classroom-overlay .focus-bar{background:rgba(255,250,240,.97);border-bottom:3px solid #f2b705;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.classroom-overlay .focus-bar b{color:#1e3a5f;font-size:19px}
+.classroom-overlay .focus-close{margin-top:0}
+.classroom-overlay iframe{flex:1;width:100%;border:none;background:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.simple-box{margin-top:12px;border:2px dashed #c98f04;background:#fff8e1;border-radius:14px;padding:14px 16px;line-height:2;text-align:right;color:#162c48}
+.simple-box h4{margin:0 0 6px;color:#162c48}.simple-box ol{margin:6px 0;padding-right:24px}.simple-box .mistake{background:#fdf3e3;border-radius:10px;padding:8px 12px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo" aria-label="شعار ATHEER LABS">ATHEER LABS</div>
+<h1>معمل التحصيلي رياضيات</h1>
+<div class="name">أثير محمد عبدالله قاسم</div>
+<p>تأسيس قصير واضح، وتمارين أصلية مولّدة بقوالب من منهج رياضيات الثانوي — بخيارات وحل خطوة بخطوة وتغذية فورية ومؤقّت، وتحديد مستوى ومحاكاة بتحليل حسب القسم. مفتوح للجميع دون تسجيل.</p>
+<nav class="top" aria-label="روابط المنصة">
+<a href="index.html">🏠 الرئيسية</a>
+<a href="qudrat.html">🧮 معمل القدرات الكمي</a>
+<a href="#lessons">📚 دروس التأسيس</a>
+<a href="#level">🎯 تحديد المستوى</a>
+<a href="#exam">⏱️ المحاكاة</a>
+<a href="#classroom">👩‍🏫 فصلي</a>
+</nav>
+</header>
+
+<main>
+<h2 class="sec" id="lessons">أقسام المنهج ودروس التأسيس<small>اقرأ الدرس القصير أولًا، ثم تدرّب على أسئلة مولّدة جديدة في كل مرة — لا أسئلة منسوخة من أي تجميعات.</small></h2>
+<div class="levels" id="levelPicker" role="group" aria-label="اختيار المستوى الدراسي">
+<button type="button" data-grade="0">🌐 كل المستويات</button>
+<button type="button" data-grade="1">1️⃣ أول ثانوي — المستوى الأول</button>
+<button type="button" data-grade="2">2️⃣ ثاني ثانوي — المستوى الثاني</button>
+<button type="button" data-grade="3">3️⃣ ثالث ثانوي — المستوى الثالث</button>
+</div>
+<p class="level-note" id="levelNote"></p>
+<div class="grid" id="sectionGrid"></div>
+
+<h2 class="sec" id="level">تحديد المستوى<small>15 سؤالًا مختلطًا (3 من كل قسم) بمؤقّت جلسة، ثم نتيجة وتحليل حسب القسم يبيّن أين تركّز.</small></h2>
+<div class="card gold">
+<p>ابدأ دون مراجعة سريعة قبله حتى تعكس النتيجة مستواك الحقيقي، ثم راجع حلول الأسئلة بعد الانتهاء خطوة بخطوة.</p>
+<button type="button" class="gold" id="startLevel">🎯 ابدأ تحديد المستوى (15 سؤالًا)</button>
+</div>
+
+<h2 class="sec" id="exam">المحاكاة<small>اختر عدد الأسئلة والوقت، وأجب دون تغذية فورية كما في الاختبار، ثم نتيجتك وتحليلك حسب القسم ومراجعة الحلول.</small></h2>
+<div class="card">
+<label for="simCount">عدد الأسئلة:</label>
+<select id="simCount"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option><option value="40">40</option></select>
+<label for="simMinutes">الوقت (دقيقة):</label>
+<select id="simMinutes"><option value="15">15</option><option value="30" selected>30</option><option value="45">45</option><option value="60">60</option></select>
+<br>
+<button type="button" id="startSim">⏱️ ابدأ المحاكاة</button>
+</div>
+
+<section id="quizBox" aria-live="polite">
+<div class="meta">
+<span class="pill" id="qProgress"></span>
+<span class="pill" id="qSection"></span>
+<span class="pill" id="sessionTimer"></span>
+<span class="pill" id="questionTimer"></span>
+<span class="pill" id="scorePill"></span>
+</div>
+<div id="qText"></div>
+<div class="opts" id="qOpts"></div>
+<div id="feedback"></div><div id="simpleBox" class="simple-box" style="display:none" aria-live="polite"></div>
+<div class="controls">
+<button type="button" class="gold" id="simpleBtn">🧩 اشرح لي ببساطة</button>
+<button type="button" class="ghost" id="prevBtn">السابق</button>
+<button type="button" id="nextBtn">التالي</button>
+<button type="button" class="gold" id="finishBtn">إنهاء وعرض النتيجة</button>
+<button type="button" class="ghost" id="quitBtn">خروج</button>
+</div>
+</section>
+
+<section id="resultBox" aria-live="polite"></section>
+
+<h2 class="sec" id="classroom">👩‍🏫 فصلي — داخل معمل التحصيلي<small>المعمل كله عام ومفتوح للجميع باسم أثير، والتدريب بالأقسام والدروس دون تسجيل. «فصلي» وحده لطلاب أثير المسجلين: بوابة الدخول والتسجيل هنا داخل هذا القسم، برمز الفصل الذي تعطيك إياه معلمك.</small></h2>
+<div class="gate" id="tClassGate">
+<h3 style="margin:0;color:#1e3a5f">🔑 بوابة فصلي — الدخول والتسجيل برمز الفصل</h3>
+<label for="tGateCode">رمز الفصل</label>
+<input id="tGateCode" dir="ltr" placeholder="ATH-XXXXXX" autocomplete="off">
+<label for="tGateName">اسم الطالب (لدخول الطالب أو انضمامه)</label>
+<input id="tGateName" placeholder="مثال: محمد أحمد" autocomplete="name">
+<p class="note">كلمة المرور تُدخلها داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ هنا ولا تمر بالرابط. انضمام الطالب الجديد يبقى بانتظار موافقة المعلم، ولا تظهر أي بيانات طلاب قبل تسجيل الدخول.</p>
+<div class="gate-actions">
+<button class="gold" id="tGateStudentLogin" type="button">🎓 دخول الطالب</button>
+<button id="tGateStudentJoin" type="button">✍️ انضمام طالب جديد</button>
+<button class="ghost" id="tGateTeacherLogin" type="button">👩‍🏫 دخول المعلم</button>
+</div>
+<div id="tGateMsg" role="alert"></div>
+</div>
+
+<section id="ideas2" style="margin:24px auto;max-width:980px;padding:20px;border:2px solid #b8860b;border-radius:18px;background:#fff8e1">
+<h2>🎨 أسئلة الأشكال والرسوم + 📅 خطة مذاكرة ذكية + 🖨️ طباعة واجب/اختبار</h2>
+<p>أسئلة أصلية مرسومة داخل المعمل، وخطة حسب أضعف مهاراتك وموعد اختبارك، وطباعة نظيفة بمفتاح إجابة منفصل للمعلم.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" id="shapesStart">🎨 تدريب أشكال ورسوم (10 أسئلة)</button>
+<button type="button" id="printHw">🖨️ طباعة واجب/اختبار</button>
+<label><input type="checkbox" id="printKey"> مفتاح الإجابة للمعلم في صفحة منفصلة</label>
+</div>
+<div id="shapesBox" style="margin-top:14px"></div>
+<hr>
+<h3>📅 خطتي اليومية الذكية</h3>
+<label>موعد الاختبار <input type="date" id="planDate"></label>
+<label>دقائق المذاكرة يوميًا <input type="number" id="planMins" value="45" min="10" max="300" style="width:80px"></label>
+<label>أضعف مهارة عندي <select id="planWeak"></select></label>
+<button type="button" id="planMake">اصنع خطتي</button>
+<div id="planBox" style="margin-top:12px"></div>
+</section>
+<script>
+(function(){
+var TOPICS=["الجبر","الهندسة","حساب المثلثات","التفاضل والتكامل","الإحصاء والاحتمال"];var LAB="tachseeli";
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function opts(c,ds){var s=[String(c)];ds.forEach(function(d){d=String(d);if(s.indexOf(d)<0&&s.length<4)s.push(d)});var k=2;while(s.length<4){var v=String(Number(c)+k);if(s.indexOf(v)<0)s.push(v);k++}return sh(s)}
+function svg(inner){return '<svg viewBox="0 0 260 170" width="260" height="170" role="img" style="background:#fff;border-radius:12px;max-width:100%">'+inner+'</svg>'}
+function genShape(){
+ var t=R(0,6),q,svgH,ans,ds,exp;
+ if(t===0){var a=R(30,80),b=R(30,80);ans=180-a-b;q="في المثلث زاويتان "+a+"° و"+b+"°، فما قياس الزاوية الثالثة؟";
+  svgH=svg('<polygon points="30,140 230,140 90,30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="3"/><text x="55" y="132" font-size="16">'+a+'°</text><text x="185" y="132" font-size="16">'+b+'°</text><text x="95" y="60" font-size="16">؟</text>');
+  ds=[ans+10,ans-10,90];exp="ببساطة: مجموع زوايا المثلث 180°. اطرح الزاويتين: 180 - "+a+" - "+b+" = "+ans+"°."}
+ else if(t===1){var w=R(4,15),h=R(3,12);ans=w*h;q="ما مساحة المستطيل في الشكل؟";
+  svgH=svg('<rect x="40" y="35" width="180" height="100" fill="#fef3c7" stroke="#92400e" stroke-width="3"/><text x="115" y="25" font-size="16">'+w+'</text><text x="8" y="90" font-size="16">'+h+'</text>');
+  ds=[2*(w+h),ans+w,ans-h];exp="ببساطة: مساحة المستطيل = الطول × العرض = "+w+" × "+h+" = "+ans+"."}
+ else if(t===2){var r=R(2,10);ans=2*r;q="ما قطر الدائرة إذا كان نصف قطرها "+r+"؟";
+  svgH=svg('<circle cx="130" cy="85" r="65" fill="#dcfce7" stroke="#166534" stroke-width="3"/><line x1="130" y1="85" x2="195" y2="85" stroke="#166534" stroke-width="3"/><text x="150" y="75" font-size="16">'+r+'</text>');
+  ds=[r,r*r,4*r];exp="ببساطة: القطر ضعف نصف القطر: 2 × "+r+" = "+ans+"."}
+ else if(t===3){var v=[R(2,9),R(2,9),R(2,9)];var mx=Math.max.apply(null,v);ans=mx;q="من الرسم البياني، ما أكبر قيمة؟";
+  var bars="";v.forEach(function(x,i){var bh=x*12;bars+='<rect x="'+(40+i*70)+'" y="'+(145-bh)+'" width="42" height="'+bh+'" fill="#93c5fd"/><text x="'+(52+i*70)+'" y="163" font-size="14">'+["أ","ب","ج"][i]+'</text><text x="'+(52+i*70)+'" y="'+(138-bh)+'" font-size="14">'+x+'</text>'});
+  svgH=svg(bars);ds=v.filter(function(x){return x!==mx}).concat([mx+1,mx-1]);exp="ببساطة: أطول عمود هو الأكبر، وقيمته "+mx+"."}
+ else if(t===4){var s=R(2,6),d=R(2,5);var seq=[s,s+d,s+2*d,s+3*d];ans=s+4*d;q="ما العدد التالي في النمط؟ "+seq.join(" ، ")+" ، ؟";
+  var cs="";seq.forEach(function(x,i){cs+='<circle cx="'+(40+i*60)+'" cy="85" r="24" fill="#fde68a" stroke="#92400e"/><text x="'+(34+i*60)+'" y="92" font-size="16">'+x+'</text>'});
+  svgH=svg(cs);ds=[ans+d,ans-d,ans+1];exp="ببساطة: كل مرة نضيف "+d+"، فالتالي "+seq[3]+" + "+d+" = "+ans+"."}
+ else if(t===5){var x=R(35,75);ans=180-x;q="زاويتان متجاورتان على خط مستقيم، إحداهما "+x+"°، فما الأخرى؟";
+  svgH=svg('<line x1="20" y1="130" x2="240" y2="130" stroke="#1e3a5f" stroke-width="3"/><line x1="130" y1="130" x2="190" y2="35" stroke="#1e3a5f" stroke-width="3"/><text x="145" y="118" font-size="16">'+x+'°</text><text x="70" y="105" font-size="16">؟</text>');
+  ds=[90-x>0?90-x:x+10,ans+10,ans-10];exp="ببساطة: الزاويتان على خط مستقيم مجموعهما 180°: 180 - "+x+" = "+ans+"°."}
+ else{var p=[25,50,75][R(0,2)];ans=p;q="ما النسبة المئوية للجزء المظلل من الدائرة؟";
+  var end=p===25?'130,20':(p===50?'130,150':'65,85');var large=p>50?1:0;
+  svgH=svg('<circle cx="130" cy="85" r="65" fill="#fff" stroke="#7c3aed" stroke-width="3"/><path d="M130,85 L130,20 A65,65 0 '+large+' 1 '+end+' Z" fill="#c4b5fd"/>');
+  ds=[100-p,p/2,p+25>100?p-25:p+25];exp="ببساطة: الجزء المظلل "+(p===25?"ربع":p===50?"نصف":"ثلاثة أرباع")+" الدائرة، أي "+p+"%."}
+ return {q:q,svg:svgH,options:opts(ans,ds),answer:String(ans),exp:exp};
+}
+var session=null,idx=0,score=0;
+function renderShape(){
+ var box=document.getElementById('shapesBox');if(!session)return;
+ if(idx>=session.length){box.innerHTML='<b>انتهى تدريب الأشكال: '+score+' من '+session.length+'</b> — أحسنت، راجع الشرح المبسط تحت كل سؤال.';return}
+ var it=session[idx];
+ box.innerHTML='<p><b>سؤال '+(idx+1)+' من '+session.length+':</b> '+it.q+'</p>'+it.svg+'<div>'+it.options.map(function(o,i){return '<button type="button" data-o="'+o+'" style="margin:4px">'+o+'</button>'}).join('')+'</div><div id="shapeFb"></div>';
+ box.querySelectorAll('button[data-o]').forEach(function(btn){btn.onclick=function(){
+   var ok=btn.getAttribute('data-o')===it.answer;if(ok)score++;
+   document.getElementById('shapeFb').innerHTML='<p>'+(ok?'✅ صحيحة':'❌ الصحيحة: '+it.answer)+'</p><p>🧩 اشرح لي ببساطة: '+it.exp+'</p><button type="button" id="shapeNext">التالي</button>';
+   box.querySelectorAll('button[data-o]').forEach(function(b){b.disabled=true});
+   document.getElementById('shapeNext').onclick=function(){idx++;renderShape()};
+ }});
+}
+document.getElementById('shapesStart').onclick=function(){session=[];for(var i=0;i<10;i++)session.push(genShape());idx=0;score=0;renderShape()};
+var weak=document.getElementById('planWeak');TOPICS.forEach(function(t){var o=document.createElement('option');o.textContent=t;weak.appendChild(o)});
+var autoNote=document.createElement('p');autoNote.id='planAutoNote';weak.parentNode.parentNode.insertBefore(autoNote,weak.parentNode.nextSibling);
+function autoWeakest(){var score={};TOPICS.forEach(function(t){score[t]=0});
+ try{var mk=JSON.parse(localStorage.getItem('atheer-mistakes-v1')||'[]');mk.forEach(function(m){if(m&&score.hasOwnProperty(m.skill))score[m.skill]+=2;else if(m&&m.skill){var s=String(m.skill);TOPICS.forEach(function(t){if(s.indexOf(t)>=0||t.indexOf(s)>=0)score[t]+=2})}})}catch(e){}
+ try{var p=JSON.parse(localStorage.getItem('atheer-tachseeli-progress-v1')||'{}');var at=p.attempts||{};Object.keys(at).forEach(function(s){var v=at[s];if(v&&v.total>=3){var miss=1-(v.correct/v.total);TOPICS.forEach(function(t){if(s===t||s.indexOf(t)>=0)score[t]+=miss*3})}})}catch(e){}
+ var best=null,bv=0;TOPICS.forEach(function(t){if(score[t]>bv){bv=score[t];best=t}});return best}
+var autoW=autoWeakest();if(autoW){weak.value=autoW;autoNote.textContent='🤖 اخترنا لك تلقائيًا «'+autoW+'» من سجل أخطائك وإتقانك على هذا الجهاز، ويمكنك تغييرها يدويًا.'}else{autoNote.textContent='🤖 لا توجد بيانات كافية بعد لاختيار أضعف مهارة تلقائيًا؛ اخترها يدويًا، وستُستنتج بعد التدريب.'}
+document.getElementById('planMake').onclick=function(){
+ var d=document.getElementById('planDate').value,mins=Math.max(10,Number(document.getElementById('planMins').value)||45);
+ if(!d){document.getElementById('planBox').innerHTML='اختر موعد الاختبار أولًا.';return}
+ var days=Math.max(1,Math.ceil((new Date(d)-new Date(new Date().toDateString()))/86400000));
+ var w=weak.value,others=TOPICS.filter(function(t){return t!==w});
+ var rows='';var show=Math.min(days,14);
+ for(var i=0;i<show;i++){var topic=i%2===0?w:others[i%others.length];
+  var kind=i===show-1&&days<=14?'محاكاة كاملة ومراجعة أخطاء':(i%3===2?'تدريب أصعب + مراجعة دفتر الأخطاء':'درس مبسط + تدريب');
+  rows+='<tr><td>اليوم '+(i+1)+'</td><td>'+topic+'</td><td>'+kind+'</td><td>'+Math.round(mins*0.4)+' دقيقة درس، '+Math.round(mins*0.45)+' تدريب، '+Math.max(5,mins-Math.round(mins*0.85))+' مراجعة</td></tr>'}
+ var html='<p><b>بقي '+days+' يومًا على اختبارك.</b> نركز على «'+w+'» يومًا بعد يوم لأنها أضعف مهارة، ونبدّل بقية المحاور، وآخر يوم محاكاة ومراجعة أخطاء.</p><table border="1" cellspacing="0" cellpadding="6" style="background:#fff"><tr><th>اليوم</th><th>المحور</th><th>المهمة</th><th>التقسيم</th></tr>'+rows+'</table>'+(days>14?'<p>تتكرر الخطة أسبوعيًا حتى قبل الاختبار بيومين، ثم محاكاة يومية.</p>':'');
+ document.getElementById('planBox').innerHTML=html;
+ try{localStorage.setItem('atheer-plan-'+LAB,JSON.stringify({date:d,mins:mins,weak:w}))}catch(e){}
+};
+document.getElementById('printHw').onclick=function(){
+ var items=[];for(var i=0;i<10;i++)items.push(genShape());
+ var key=document.getElementById('printKey').checked;
+ var body=items.map(function(it,i){return '<div style="page-break-inside:avoid;margin:18px 0"><p><b>'+(i+1)+'.</b> '+it.q+'</p>'+it.svg+'<p>'+it.options.map(function(o,j){return '○ '+o}).join('&nbsp;&nbsp;&nbsp;')+'</p><p>الحل: ______________________</p></div>'}).join('');
+ var keyHtml=key?'<div style="page-break-before:always"><h2>مفتاح الإجابة — للمعلم فقط</h2>'+items.map(function(it,i){return '<p>'+(i+1)+'. '+it.answer+' — '+it.exp+'</p>'}).join('')+'</div>':'';
+ var w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+body+keyHtml+'<p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button></body></html>');
+ w.document.close();w.focus();
+};
+window.__ideas2={genShape:genShape,topics:TOPICS};
+})();
+</script>
+
+</main>
+
+<div class="classroom-overlay hidden" id="tClassroomOverlay" role="dialog" aria-label="فصلي بملء الشاشة">
+<div class="focus-bar"><b>👩‍🏫 فصلي — لطلاب أثير برمز الفصل</b><button class="focus-close" id="tClassroomClose" type="button">✕ إغلاق والرجوع للمعمل</button></div>
+<iframe id="tClassroomFrame" title="فصلي — فصل أثير لطلابه"></iframe>
+</div>
+
+<footer>
+© 2026 أثير محمد عبدالله قاسم — ATHEER LABS<br>
+<a href="https://doi.org/10.5281/zenodo.25617623">DOI: 10.5281/zenodo.25617623</a>
+</footer>
+
+<script>
+"use strict";
+// === GENERATORS START ===
+const SECTIONS=[
+{id:"algebra",name:"الجبر",icon:"𝑥",topics:"المعادلات والدوال والمتتابعات واللوغاريتمات"},
+{id:"geometry",name:"الهندسة",icon:"△",topics:"المثلثات والدائرة والمضلعات والإحداثيات والمجسمات"},
+{id:"trig",name:"حساب المثلثات",icon:"sin",topics:"النسب المثلثية والزوايا الخاصة والمتطابقات والدوال الدورية"},
+{id:"calculus",name:"التفاضل والتكامل",icon:"∫",topics:"النهايات والمشتقات والتكامل والنقاط الحرجة"},
+{id:"stats",name:"الإحصاء والاحتمال",icon:"٪",topics:"المتوسط والوسيط والتباين والاحتمال والتباديل والتوافيق"}
+];
+function randInt(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fmt(n){const r=Math.round(n*100)/100;return String(r);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
+function frac(a,b){const g=gcd(a,b);a/=g;b/=g;return b===1?String(a):a+"/"+b;}
+function signed(n){return n>=0?"+"+n:"−"+Math.abs(n);}
+function term(coef,variable){if(coef===0)return "0";const c=Math.abs(coef)===1&&variable?"":String(Math.abs(coef));return (coef<0?"−":"")+c+variable;}
+function poly(terms){let s="";terms.forEach(function(t){if(t[0]===0)return;const piece=term(t[0],t[1]);if(!s)s=piece;else s+=piece.startsWith("−")?" − "+piece.slice(1):" + "+piece;});return s||"0";}
+function makeQ(section,topic,text,answer,distractors,steps,difficulty){
+  const ans=String(answer);const seen=new Set([ans]);const ds=[];
+  distractors.forEach(function(d){const s=String(d);if(!seen.has(s)){seen.add(s);ds.push(s);}});
+  let k=1;const numeric=!isNaN(Number(ans));
+  while(ds.length<3){const cand=numeric?fmt(Number(ans)+k*(k%2?1:-1)*Math.max(1,Math.round(Math.abs(Number(ans))*0.1))):ans+" ("+k+")";if(!seen.has(cand)){seen.add(cand);ds.push(cand);}k++;}
+  const options=shuffle([ans].concat(ds.slice(0,3)));
+  return {section:section,topic:topic,text:text,options:options,correctIndex:options.indexOf(ans),answer:ans,steps:steps,difficulty:difficulty||null};
+}
+function dNum(ans,deltas){return deltas.map(function(d){return fmt(ans+d);});}
+
+const GENERATORS={
+algebra:[
+function(){const a=randInt(2,9),x=randInt(-9,12),b=randInt(-15,15),c=a*x+b;
+ return makeQ("algebra","معادلة خطية","حل المعادلة:\n"+a+"x "+signed(b)+" = "+c,x,dNum(x,[1,-1,2]),
+ ["ننقل "+b+" إلى الطرف الآخر: "+a+"x = "+c+" − ("+b+") = "+(a*x)+".","نقسم الطرفين على "+a+": x = "+x+"."]);},
+function(){let r1=randInt(-8,8),r2=randInt(-8,9);if(r2===r1)r2+=2;const big=Math.max(r1,r2),s=r1+r2,p=r1*r2;
+ return makeQ("algebra","معادلة تربيعية","ما أكبر جذري المعادلة؟\n"+poly([[1,"x²"],[-s,"x"],[p,""]])+" = 0",big,dNum(big,[Math.min(r1,r2)-big,1,-2]),
+ ["نحلّل: (x "+signed(-r1)+")(x "+signed(-r2)+") = 0.","إذن x = "+r1+" أو x = "+r2+".","الأكبر هو "+big+"."]);},
+function(){const a=randInt(2,5),m=randInt(2,6),n=randInt(2,6);
+ return makeQ("algebra","الأسس","بسّط: ("+a+"^"+m+") × ("+a+"^"+n+") = "+a+"^؟",m+n,dNum(m+n,[m*n-(m+n),1,-1]),
+ ["عند ضرب قوى لها الأساس نفسه نجمع الأسس.","الأس الجديد = "+m+" + "+n+" = "+(m+n)+"."]);},
+function(){const a=pick([2,3,5,10]),e=randInt(2,5),v=Math.pow(a,e);
+ return makeQ("algebra","اللوغاريتمات","ما قيمة log_"+a+"("+v+")؟",e,dNum(e,[1,-1,a-e]),
+ ["اللوغاريتم يسأل: "+a+" مرفوعة لأي أس تساوي "+v+"؟",a+"^"+e+" = "+v+"، إذن القيمة "+e+"."]);},
+function(){const a=randInt(2,6),b=randInt(-9,9),x=randInt(-6,8),y=a*x*x+b;
+ return makeQ("algebra","قيمة دالة","إذا كانت f(x) = "+a+"x² "+signed(b)+"، فما قيمة f("+x+")؟",y,dNum(y,[a*x-y+ (a*x),2*a,-b*2||3]),
+ ["نعوّض x = "+x+": f("+x+") = "+a+"×("+x+")² "+signed(b)+".","("+x+")² = "+(x*x)+"، فيكون الناتج "+(a*x*x)+" "+signed(b)+" = "+y+"."]);},
+function(){const x1=randInt(-6,4),y1=randInt(-6,9),dx=pick([1,2,3,4]),m=randInt(-5,6)||3,x2=x1+dx,y2=y1+m*dx;
+ return makeQ("algebra","ميل مستقيم","ما ميل المستقيم المار بالنقطتين ("+x1+"، "+y1+") و("+x2+"، "+y2+")؟",m,dNum(m,[1,-1,2]),
+ ["الميل = فرق الصادات ÷ فرق السينات.","= ("+y2+" − "+y1+") ÷ ("+x2+" − "+x1+") = "+(y2-y1)+" ÷ "+dx+" = "+m+"."]);},
+function(){const a1=randInt(2,20),d=randInt(2,9),n=randInt(6,15),an=a1+(n-1)*d;
+ return makeQ("algebra","متتابعة حسابية","متتابعة حسابية حدها الأول "+a1+" وأساسها "+d+". ما حدها رقم "+n+"؟",an,dNum(an,[d,-d,1]),
+ ["الحد النوني: a_n = a_1 + (n−1)d.","a_"+n+" = "+a1+" + "+(n-1)+"×"+d+" = "+an+"."]);},
+function(){const a1=randInt(2,6),r=pick([2,3]),n=randInt(4,7),an=a1*Math.pow(r,n-1);
+ return makeQ("algebra","متتابعة هندسية","متتابعة هندسية حدها الأول "+a1+" وأساسها "+r+". ما حدها رقم "+n+"؟",an,dNum(an,[an/r-an,a1,-a1]),
+ ["الحد النوني: a_n = a_1 × r^(n−1).","a_"+n+" = "+a1+" × "+r+"^"+(n-1)+" = "+an+"."]);}
+],
+geometry:[
+function(){const a=randInt(30,80),b=randInt(30,150-a),c=180-a-b;
+ return makeQ("geometry","زوايا المثلث","زاويتا مثلث قياساهما "+a+"° و"+b+"°. ما قياس الزاوية الثالثة؟",c+"°",[fmt(c+10)+"°",fmt(Math.abs(c-10))+"°",fmt(180-a)+"°"],
+ ["مجموع زوايا المثلث 180°.","الثالثة = 180 − "+a+" − "+b+" = "+c+"°."]);},
+function(){const t=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]]);
+ return makeQ("geometry","Pythagorean Theorem","مثلث قائم الزاوية طولا ضلعي القائمة فيه "+t[0]+" و"+t[1]+". ما طول الوتر؟",t[2],dNum(t[2],[1,-1,t[0]+t[1]-t[2]]),
+ ["الوتر² = "+t[0]+"² + "+t[1]+"² = "+(t[0]*t[0]+t[1]*t[1])+".","الوتر = √"+(t[0]*t[0]+t[1]*t[1])+" = "+t[2]+"."]);},
+function(){const r=randInt(3,15);
+ return makeQ("geometry","محيط الدائرة","ما محيط دائرة نصف قطرها "+r+"؟ (بدلالة π)",(2*r)+"π",[fmt(r*r)+"π",fmt(r)+"π",fmt(4*r)+"π"],
+ ["المحيط = 2πr.","= 2π×"+r+" = "+(2*r)+"π."]);},
+function(){const n=pick([5,6,8,9,10,12]),ang=(n-2)*180/n;
+ return makeQ("geometry","المضلع المنتظم","ما قياس الزاوية الداخلية لمضلع منتظم عدد أضلاعه "+n+"؟",ang+"°",[fmt(360/n)+"°",fmt(ang+20)+"°",fmt(Math.abs(ang-20))+"°"],
+ ["مجموع الزوايا الداخلية = ("+n+"−2)×180 = "+((n-2)*180)+"°.","نقسم على عدد الأضلاع: "+((n-2)*180)+" ÷ "+n+" = "+ang+"°."]);},
+function(){const k=pick([2,3,4]),s=randInt(3,12);
+ return makeQ("geometry","التشابه","مثلثان متشابهان نسبة التشابه بينهما 1 : "+k+"، وطول ضلع في الأصغر "+s+". ما طول الضلع المناظر في الأكبر؟",s*k,dNum(s*k,[s,-s,k]),
+ ["الضلع المناظر = "+s+" × "+k+".","الناتج = "+(s*k)+"."]);},
+function(){const x1=randInt(-8,6),y1=randInt(-8,8),x2=x1+2*randInt(1,6),y2=y1+2*randInt(-5,6),mx=(x1+x2)/2,my=(y1+y2)/2;
+ return makeQ("geometry","نقطة المنتصف","ما نقطة منتصف القطعة بين ("+x1+"، "+y1+") و("+x2+"، "+y2+")؟","("+mx+"، "+my+")",["("+fmt(mx+1)+"، "+my+")","("+mx+"، "+fmt(my+1)+")","("+(x2-x1)+"، "+(y2-y1)+")"],
+ ["نقطة المنتصف = متوسط الإحداثيات.","x = ("+x1+" + "+x2+")÷2 = "+mx+"، وy = ("+y1+" + "+y2+")÷2 = "+my+"."]);},
+function(){const t=pick([[3,4,5],[6,8,10],[5,12,13]]),x1=randInt(-5,5),y1=randInt(-5,5),x2=x1+t[0],y2=y1+t[1];
+ return makeQ("geometry","المسافة بين نقطتين","ما المسافة بين النقطتين ("+x1+"، "+y1+") و("+x2+"، "+y2+")؟",t[2],dNum(t[2],[1,t[0]+t[1]-t[2],-1]),
+ ["فرق السينات = "+t[0]+" وفرق الصادات = "+t[1]+".","المسافة = √("+t[0]+"² + "+t[1]+"²) = √"+(t[2]*t[2])+" = "+t[2]+"."]);},
+function(){const r=randInt(2,8),h=randInt(3,12),v=r*r*h;
+ return makeQ("geometry","حجم الأسطوانة","أسطوانة نصف قطر قاعدتها "+r+" وارتفاعها "+h+". ما حجمها بدلالة π؟",v+"π",[fmt(2*r*h)+"π",fmt(r*h)+"π",fmt(v+r)+"π"],
+ ["الحجم = πr²h.","= π×"+r+"²×"+h+" = "+v+"π."]);}
+],
+trig:[
+function(){const t=pick([["sin","30°","1/2"],["cos","60°","1/2"],["sin","90°","1"],["cos","0°","1"],["tan","45°","1"],["sin","60°","√3/2"],["cos","30°","√3/2"],["tan","30°","√3/3"]]);
+ const pool=["0","1/2","√2/2","√3/2","1","√3","√3/3"].filter(function(v){return v!==t[2];});
+ return makeQ("trig","زوايا خاصة","ما قيمة "+t[0]+"("+t[1]+")؟",t[2],shuffle(pool).slice(0,3),
+ ["من جدول الزوايا الخاصة: "+t[0]+"("+t[1]+") = "+t[2]+"."]);},
+function(){const t=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17]]);const fn=pick(["sin","cos","tan"]);
+ const ans=fn==="sin"?frac(t[0],t[2]):fn==="cos"?frac(t[1],t[2]):frac(t[0],t[1]);
+ const others=[frac(t[1],t[2]),frac(t[0],t[2]),frac(t[1],t[0]),frac(t[0],t[1])].filter(function(v){return v!==ans;});
+ return makeQ("trig","النسب المثلثية","مثلث قائم الزاوية: المقابل لزاوية θ طوله "+t[0]+"، والمجاور "+t[1]+"، والوتر "+t[2]+". ما قيمة "+fn+"(θ)؟",ans,others.slice(0,3),
+ ["sin = المقابل÷الوتر، cos = المجاور÷الوتر، tan = المقابل÷المجاور.","بالتعويض: "+fn+"(θ) = "+ans+"."]);},
+function(){const a=randInt(15,75);
+ return makeQ("trig","Pythagorean Identity","ما قيمة sin²("+a+"°) + cos²("+a+"°)؟",1,[0,2,"1/2"],
+ ["المتطابقة الأساسية: sin²θ + cos²θ = 1 لأي زاوية θ.","إذن القيمة = 1."]);},
+function(){const t=pick([[30,"π/6"],[45,"π/4"],[60,"π/3"],[90,"π/2"],[180,"π"],[270,"3π/2"]]);
+ const pool=["π/6","π/4","π/3","π/2","π","3π/2","2π"].filter(function(v){return v!==t[1];});
+ return makeQ("trig","الزوايا بالراديان","ما قياس الزاوية "+t[0]+"° بالراديان؟",t[1],shuffle(pool).slice(0,3),
+ ["نضرب في π/180: "+t[0]+" × π/180.","بعد التبسيط = "+t[1]+"."]);},
+function(){const a=randInt(2,9),b=randInt(2,6),fn=pick(["sin","cos"]);
+ return makeQ("trig","سعة الدالة الدورية","ما سعة الدالة y = "+a+" "+fn+"("+b+"x)؟",a,dNum(a,[b-a,1,-1]),
+ ["السعة هي معامل الدالة المثلثية بالقيمة المطلقة.","السعة = "+a+"."]);},
+function(){const b=pick([2,3,4,6]),a=randInt(2,7),fn=pick(["sin","cos"]);
+ const ans=b===2?"π":frac(2,b)+"π";
+ return makeQ("trig","دورة الدالة","ما دورة الدالة y = "+a+" "+fn+"("+b+"x)؟",ans,["2π","π/"+b,fmt(b)+"π"],
+ ["الدورة = 2π ÷ معامل x.","= 2π ÷ "+b+" = "+ans+"."]);},
+function(){const t=pick([["sin θ = 1/2","30°"],["cos θ = 1/2","60°"],["tan θ = 1","45°"],["sin θ = √3/2","60°"],["cos θ = √3/2","30°"]]);
+ const pool=["0°","30°","45°","60°","90°"].filter(function(v){return v!==t[1];});
+ return makeQ("trig","إيجاد الزاوية","إذا كانت θ زاوية حادة و"+t[0]+"، فما قياس θ؟",t[1],shuffle(pool).slice(0,3),
+ ["من جدول الزوايا الخاصة نبحث عن القيمة المعطاة.","الزاوية الحادة المناسبة هي "+t[1]+"."]);},
+function(){const t=pick([["sec","60°","2"],["csc","30°","2"],["cot","45°","1"],["sec","0°","1"],["csc","90°","1"]]);
+ const pool=["0","1/2","1","2","√3"].filter(function(v){return v!==t[2];});
+ return makeQ("trig","مقلوب النسب","ما قيمة "+t[0]+"("+t[1]+")؟",t[2],shuffle(pool).slice(0,3),
+ ["sec مقلوب cos، وcsc مقلوب sin، وcot مقلوب tan.","بالتعويض من الزوايا الخاصة: القيمة = "+t[2]+"."]);}
+],
+calculus:[
+function(){const a=randInt(2,9),n=randInt(2,6);
+ const ans=poly([[a*n,"x"+(n-1>1?"^"+(n-1):"")]]);
+ return makeQ("calculus","مشتقة قوة","إذا كانت f(x) = "+a+"x^"+n+"، فما f′(x)؟",ans,
+ [poly([[a,"x^"+(n-1)]]),poly([[a*n,"x^"+n]]),poly([[a*(n+1),"x^"+(n+1)]])],
+ ["قاعدة القوة: نشتق بضرب الأس في المعامل وإنقاص الأس واحدًا.","f′(x) = "+a+"×"+n+"x^"+(n-1)+" = "+ans+"."]);},
+function(){const a=randInt(2,6),b=randInt(-8,8),x=randInt(-4,5),y=2*a*x+b;
+ return makeQ("calculus","مشتقة عند نقطة","إذا كانت f(x) = "+a+"x² "+signed(b)+"x، فما قيمة f′("+x+")؟",y,dNum(y,[2*a,-2*a||2,b-y+1]),
+ ["f′(x) = "+(2*a)+"x "+signed(b)+".","نعوّض x = "+x+": f′("+x+") = "+(2*a)+"×("+x+") "+signed(b)+" = "+y+"."]);},
+function(){const a=randInt(2,6),b=randInt(-9,9),c=randInt(-9,9),x=randInt(-5,6),y=a*x*x+b*x+c;
+ return makeQ("calculus","نهاية كثيرة حدود","ما قيمة نهاية ("+poly([[a,"x²"],[b,"x"],[c,""]])+") عندما x → "+x+"؟",y,dNum(y,[a,-a,2]),
+ ["كثيرة الحدود متصلة، فنعوّض مباشرة x = "+x+".","الناتج = "+a+"×"+(x*x)+" "+signed(b*x)+" "+signed(c)+" = "+y+"."]);},
+function(){const r=randInt(2,9),s=randInt(-6,8);
+ return makeQ("calculus","نهاية بالتحليل","ما قيمة نهاية ("+poly([[1,"x²"],[-(r+s),"x"],[r*s,""]])+") ÷ (x − "+r+") عندما x → "+r+"؟",r-s,dNum(r-s,[1,-1,2]),
+ ["نحلّل البسط: (x − "+r+")(x "+signed(-s)+").","نختصر (x − "+r+") فيبقى (x "+signed(-s)+").","نعوّض x = "+r+": الناتج = "+(r-s)+"."]);},
+function(){const n=randInt(2,7);
+ const ans="x^"+(n+1)+"/"+(n+1)+" + C";
+ return makeQ("calculus","تكامل قوة","ما تكامل x^"+n+" بالنسبة إلى x؟",ans,
+ ["x^"+(n-1)+"/"+(n-1)+" + C",n+"x^"+(n-1)+" + C","x^"+(n+1)+" + C"],
+ ["في التكامل نزيد الأس واحدًا ونقسم على الأس الجديد.","∫x^"+n+" dx = x^"+(n+1)+"/"+(n+1)+" + C."]);},
+function(){const a=randInt(2,6),b=randInt(2,8),v=a*b;
+ return makeQ("calculus","تكامل محدد","ما قيمة ∫ من 0 إلى "+b+" للدالة "+a+"x dx؟",v,dNum(v,[a*b/2-v||a,a,-a]),
+ ["الدالة الأصلية: "+fmt(a/2)+"x².","نعوّض الحدين: "+fmt(a/2)+"×"+b+"² − 0 = "+v+"."]);},
+function(){const r=randInt(-6,8),a=randInt(1,5);
+ return makeQ("calculus","نقطة حرجة","إذا كانت f′(x) = "+a+"(x "+signed(-r)+")، فما قيمة x عند النقطة الحرجة؟",r,dNum(r,[1,-1,-2*r||2]),
+ ["النقطة الحرجة حيث f′(x) = 0.","إذن x "+signed(-r)+" = 0، فيكون x = "+r+"."]);},
+function(){const a=randInt(2,7),b=randInt(-9,9),x=randInt(-4,5),y=2*a*x;
+ return makeQ("calculus","ميل المماس","ما ميل مماس منحنى f(x) = "+a+"x² "+signed(b)+" عند x = "+x+"؟",y,dNum(y,[2*a,-2*a,a*x*x+b-y||3]),
+ ["ميل المماس هو قيمة المشتقة عند النقطة.","f′(x) = "+(2*a)+"x، إذن f′("+x+") = "+y+"."]);}
+],
+stats:[
+function(){const n=pick([4,5]);const vals=[];for(let i=0;i<n;i++)vals.push(randInt(2,20));
+ const sum=vals.reduce(function(s,v){return s+v;},0),mean=sum/n;
+ return makeQ("stats","المتوسط الحسابي","ما المتوسط الحسابي للقيم: "+vals.join("، ")+"؟",fmt(mean),
+ [fmt(mean+1),fmt(mean-1),fmt(sum)],
+ ["نجمع القيم: المجموع = "+sum+".","نقسم على عددها "+n+": المتوسط = "+sum+" ÷ "+n+" = "+fmt(mean)+"."]);},
+function(){const vals=shuffle([randInt(1,9),randInt(10,19),randInt(20,29),randInt(30,39),randInt(40,49)]);
+ const sorted=vals.slice().sort(function(a,b){return a-b;}),med=sorted[2];
+ return makeQ("stats","الوسيط","ما وسيط القيم: "+vals.join("، ")+"؟",med,
+ [sorted[1],sorted[3],fmt((sorted[1]+sorted[3])/2)],
+ ["نرتّب القيم تصاعديًا: "+sorted.join("، ")+".","الوسيط هو القيمة الوسطى = "+med+"."]);},
+function(){const lo=randInt(2,15),hi=lo+randInt(8,30),mid=randInt(lo+1,hi-1);
+ const vals=shuffle([lo,mid,hi,randInt(lo,hi)]);
+ return makeQ("stats","المدى","ما مدى القيم: "+vals.join("، ")+"؟",hi-lo,dNum(hi-lo,[1,-1,lo]),
+ ["المدى = أكبر قيمة − أصغر قيمة.","= "+hi+" − "+lo+" = "+(hi-lo)+"."]);},
+function(){const red=randInt(2,8),blue=randInt(2,9),tot=red+blue;
+ return makeQ("stats","احتمال بسيط","كيس فيه "+red+" كرات حمراء و"+blue+" كرات زرقاء. ما احتمال سحب كرة حمراء عشوائيًا؟",frac(red,tot),
+ [frac(blue,tot),frac(red,blue),frac(1,tot)],
+ ["الاحتمال = عدد الحالات المواتية ÷ العدد الكلي.","= "+red+" ÷ "+tot+" = "+frac(red,tot)+"."]);},
+function(){const n=randInt(5,9),r=pick([2,3]);let c=1;for(let i=0;i<r;i++)c=c*(n-i)/(i+1);
+ return makeQ("stats","التوافيق","كم طريقة لاختيار "+r+" طلاب من "+n+" طلاب دون اعتبار الترتيب؟",c,
+ dNum(c,[r,-r,n]),
+ ["نستخدم التوافيق لأن الترتيب لا يهم: C("+n+"، "+r+").","C("+n+"، "+r+") = "+c+"."]);},
+function(){const n=randInt(4,8),r=pick([2,3]);let p=1;for(let i=0;i<r;i++)p*=n-i;
+ return makeQ("stats","التباديل","كم عدد طرق ترتيب "+r+" كتب مختلفة مختارة من "+n+" كتب على رف؟",p,
+ dNum(p,[n,-n,r]),
+ ["نستخدم التباديل لأن الترتيب يهم: P("+n+"، "+r+").","P("+n+"، "+r+") = "+p+"."]);},
+function(){const m=randInt(4,12),d=pick([1,2,3]);const vals=[m-d,m,m+d];
+ return makeQ("stats","التباين","ما تباين القيم: "+vals.join("، ")+"؟",fmt(2*d*d/3),
+ [fmt(d*d),fmt(2*d*d),fmt(d)],
+ ["المتوسط = "+m+"، والانحرافات: −"+d+"، 0، "+d+".","التباين = ("+d+"² + 0 + "+d+"²) ÷ 3 = "+fmt(2*d*d/3)+"."]);},
+function(){const p=pick([[1,2],[1,3],[1,4],[2,3],[3,4]]);
+ return makeQ("stats","احتمال المتممة","إذا كان احتمال نجاح تجربة "+frac(p[0],p[1])+"، فما احتمال عدم نجاحها؟",frac(p[1]-p[0],p[1]),
+ [frac(p[0],p[1]),"1",frac(1,p[1])],
+ ["احتمال المتممة = 1 − احتمال الحدث.","= 1 − "+frac(p[0],p[1])+" = "+frac(p[1]-p[0],p[1])+"."]);}
+]
+};
+// قوالب أصلية إضافية (أفكار مهارية عامة من منهج رياضيات الثانوي، دون نسخ من أي كتاب)
+const EXTRA_GENERATORS={
+algebra:[
+function(){const x=randInt(3,20),y=randInt(2,15),s=x+y,d=x-y;
+ return makeQ("algebra","نظام معادلتين","إذا كان x + y = "+s+" و x − y = "+d+"، فما قيمة x؟",x,dNum(x,[y-x||2,1,-1]),
+ ["نجمع المعادلتين: 2x = "+(s+d)+".","إذن x = "+(s+d)+" ÷ 2 = "+x+"."],"سهل");},
+function(){const a=randInt(2,9),b=randInt(3,12);
+ return makeQ("algebra","قيمة مطلقة","ما أكبر حل للمعادلة |x − "+a+"| = "+b+"؟",a+b,dNum(a+b,[-2*b,1,-1]),
+ ["إما x − "+a+" = "+b+" أو x − "+a+" = −"+b+".","الحلان: "+(a+b)+" و"+(a-b)+"، والأكبر "+(a+b)+"."],"سهل");},
+function(){const a=randInt(2,9),x=a+randInt(2,9);
+ return makeQ("algebra","تبسيط كسر جبري","ما قيمة (x² − "+(a*a)+") ÷ (x − "+a+") عند x = "+x+"؟",x+a,dNum(x+a,[1,-1,-2*a]),
+ ["نحلّل البسط فرقًا بين مربعين: (x − "+a+")(x + "+a+").","نختصر فيبقى x + "+a+"، وبالتعويض = "+(x+a)+"."],"متوسط");},
+function(){const a=randInt(2,12);
+ return makeQ("algebra","مجال دالة جذرية","ما مجال الدالة f(x) = √(x − "+a+")؟","x ≥ "+a,["x > "+a,"x ≤ "+a,"جميع الأعداد الحقيقية"],
+ ["ما تحت الجذر التربيعي لا يكون سالبًا: x − "+a+" ≥ 0.","إذن x ≥ "+a+"."],"متوسط");},
+function(){const a=randInt(2,5),b=randInt(-6,6),c=randInt(2,4),d=randInt(-5,5),x=randInt(-3,4),g=c*x+d,y=a*g+b;
+ return makeQ("algebra","تركيب دوال","إذا كانت f(x) = "+a+"x "+signed(b)+" و g(x) = "+c+"x "+signed(d)+"، فما قيمة f(g("+x+"))؟",y,dNum(y,[a,-a,2]),
+ ["نحسب الداخلية أولًا: g("+x+") = "+g+".","ثم f("+g+") = "+a+"×"+g+" "+signed(b)+" = "+y+"."],"متوسط");},
+function(){const a=pick([2,3,4,5]),b=randInt(-8,8),x=randInt(-4,6),y=a*x+b;
+ return makeQ("algebra","الدالة العكسية","إذا كانت f(x) = "+a+"x "+signed(b)+"، فما قيمة f⁻¹("+y+")؟",x,dNum(x,[1,-1,2]),
+ ["الدالة العكسية تعيد الناتج إلى المدخل الأصلي.","لأن f("+x+") = "+y+"، فإن f⁻¹("+y+") = "+x+"."],"متوسط");},
+function(){const a1=randInt(2,15),d=randInt(2,7),n=pick([8,10,12,20]),sum=n*(2*a1+(n-1)*d)/2;
+ return makeQ("algebra","مجموع متتابعة حسابية","متتابعة حسابية حدها الأول "+a1+" وأساسها "+d+". ما مجموع أول "+n+" حدود؟",sum,dNum(sum,[n*d,-n*d,a1]),
+ ["مجموع n حدًا: S = n/2 × (2a₁ + (n−1)d).","S = "+n+"/2 × (2×"+a1+" + "+(n-1)+"×"+d+") = "+sum+"."],"صعب");},
+function(){const a1=randInt(2,6),n=randInt(4,7),sum=a1*(Math.pow(2,n)-1);
+ return makeQ("algebra","مجموع متتابعة هندسية","متتابعة هندسية حدها الأول "+a1+" وأساسها 2. ما مجموع أول "+n+" حدود؟",sum,dNum(sum,[a1,-a1,2*a1]),
+ ["مجموع الهندسية: S = a₁(rⁿ − 1) ÷ (r − 1).","S = "+a1+"×(2^"+n+" − 1) ÷ 1 = "+sum+"."],"صعب");},
+function(){const a=pick([2,10]),m=randInt(2,4),n=randInt(2,4),v1=Math.pow(a,m),v2=Math.pow(a,n);
+ return makeQ("algebra","خواص اللوغاريتمات","ما قيمة log_"+a+"("+v1+") + log_"+a+"("+v2+")؟",m+n,dNum(m+n,[m*n-(m+n),1,-1]),
+ ["كل لوغاريتم هو الأس: الأول "+m+" والثاني "+n+".","المجموع = "+m+" + "+n+" = "+(m+n)+"."],"متوسط");},
+function(){const a=pick([2,3,4]),x=randInt(3,12),b=randInt(-9,9),c=a*x+b-1;
+ return makeQ("algebra","متباينة خطية","ما أصغر عدد صحيح يحقق "+a+"x "+signed(b)+" > "+c+"؟",x,dNum(x,[1,-1,2]),
+ ["ننقل الثابت ونقسم على "+a+": x > "+fmt((c-b)/a)+".","أصغر عدد صحيح أكبر من ذلك هو "+x+"."],"سهل");},
+function(){const a=randInt(2,9),b=randInt(1,8),c=randInt(1,8),d=randInt(2,9),det=a*d-b*c;
+ return makeQ("algebra","محدد مصفوفة","ما محدد المصفوفة [[ "+a+" ، "+b+" ]، [ "+c+" ، "+d+" ]]؟",det,dNum(det,[2*b*c,-2*b*c||2,1]),
+ ["محدد 2×2 = حاصل ضرب القطر الرئيس − حاصل ضرب القطر الآخر.","= "+a+"×"+d+" − "+b+"×"+c+" = "+det+"."],"متوسط");}
+],
+geometry:[
+function(){const b=pick([6,8,10,12,14]),h=randInt(4,15),area=b*h/2;
+ return makeQ("geometry","مساحة مثلث","مثلث طول قاعدته "+b+" وارتفاعه "+h+". ما مساحته؟",area,dNum(area,[area,1,-1]),
+ ["مساحة المثلث = نصف القاعدة × الارتفاع.","= "+b+"×"+h+" ÷ 2 = "+area+"."],"سهل");},
+function(){const b1=randInt(4,10),b2=b1+randInt(2,8),h=pick([4,6,8,10]),area=(b1+b2)*h/2;
+ return makeQ("geometry","مساحة شبه منحرف","شبه منحرف طولا قاعدتيه "+b1+" و"+b2+" وارتفاعه "+h+". ما مساحته؟",area,dNum(area,[h,-h,2]),
+ ["المساحة = نصف مجموع القاعدتين × الارتفاع.","= ("+b1+" + "+b2+")÷2 × "+h+" = "+area+"."],"سهل");},
+function(){const c=pick([40,60,80,100,120,140]);
+ return makeQ("geometry","زاوية محيطية","زاوية مركزية في دائرة قياسها "+c+"° تقابل القوس نفسه الذي تقابله زاوية محيطية. ما قياس المحيطية؟",(c/2)+"°",[fmt(c)+"°",fmt(c/2+10)+"°",fmt(180-c/2)+"°"],
+ ["قياس الزاوية المحيطية نصف قياس المركزية المقابلة للقوس نفسه.","= "+c+" ÷ 2 = "+(c/2)+"°."],"سهل");},
+function(){const r=pick([6,9,12,18]),ang=pick([60,90,120,180]),arc=r*ang/180;
+ return makeQ("geometry","طول قوس","قوس في دائرة نصف قطرها "+r+" وزاويته المركزية "+ang+"°. ما طوله بدلالة π؟",fmt(arc)+"π",[fmt(arc*2)+"π",fmt(r)+"π",fmt(arc/2)+"π"],
+ ["طول القوس = (الزاوية÷360) × 2πr.","= ("+ang+"÷360) × 2π×"+r+" = "+fmt(arc)+"π."],"متوسط");},
+function(){const r=pick([4,6,8,10]),ang=pick([90,180,270]),area=r*r*ang/360;
+ return makeQ("geometry","مساحة قطاع دائري","قطاع دائري نصف قطره "+r+" وزاويته "+ang+"°. ما مساحته بدلالة π؟",fmt(area)+"π",[fmt(area*2)+"π",fmt(r*r)+"π",fmt(area/2)+"π"],
+ ["مساحة القطاع = (الزاوية÷360) × πr².","= ("+ang+"÷360) × π×"+(r*r)+" = "+fmt(area)+"π."],"متوسط");},
+function(){const r=randInt(3,9),h=pick([3,6,9,12]),v=r*r*h/3;
+ return makeQ("geometry","حجم مخروط","مخروط نصف قطر قاعدته "+r+" وارتفاعه "+h+". ما حجمه بدلالة π؟",fmt(v)+"π",[fmt(v*3)+"π",fmt(v*2)+"π",fmt(r*h)+"π"],
+ ["حجم المخروط = ثلث πr²h.","= π×"+(r*r)+"×"+h+" ÷ 3 = "+fmt(v)+"π."],"متوسط");},
+function(){const s=randInt(3,12);
+ return makeQ("geometry","مساحة سطح مكعب","مكعب طول حرفه "+s+". ما مساحة سطحه الكلية؟",6*s*s,dNum(6*s*s,[s*s,-s*s,2*s]),
+ ["للمكعب 6 أوجه مربعة، مساحة كل وجه "+s+"² = "+(s*s)+".","المساحة الكلية = 6 × "+(s*s)+" = "+(6*s*s)+"."],"سهل");},
+function(){const n=pick([5,6,7,8,9,10,12]),sum=(n-2)*180;
+ return makeQ("geometry","مجموع زوايا مضلع","ما مجموع قياسات الزوايا الداخلية لمضلع عدد أضلاعه "+n+"؟",sum+"°",[fmt(n*180)+"°",fmt(sum-180)+"°",fmt(360)+"°"],
+ ["المجموع = (n − 2) × 180°.","= ("+n+" − 2) × 180 = "+sum+"°."],"سهل");},
+function(){const m=pick([2,3,4,-2,-3]);const ans=m>0?"−1/"+m:"1/"+Math.abs(m);
+ const pool=["1/"+Math.abs(m),"−1/"+Math.abs(m),String(m),String(-m)].filter(function(v){return v!==ans;});
+ return makeQ("geometry","ميلان متعامدان","مستقيم ميله "+m+". ما ميل أي مستقيم عمودي عليه؟",ans,pool.slice(0,3),
+ ["ميلا المتعامدين مقلوبان متعاكسان في الإشارة.","مقلوب "+m+" هو 1/"+Math.abs(m)+" وبعكس الإشارة: "+ans+"."],"متوسط");},
+function(){const h=randInt(-6,8),k=randInt(-6,8),r=randInt(3,10);
+ return makeQ("geometry","معادلة دائرة","دائرة معادلتها (x "+signed(-h)+")² + (y "+signed(-k)+")² = "+(r*r)+". ما نصف قطرها؟",r,dNum(r,[r*r-r,1,-1]),
+ ["الصورة القياسية: (x−h)²+(y−k)²=r²، فالطرف الأيمن مربع نصف القطر.","r² = "+(r*r)+" إذن r = "+r+"."],"متوسط");}
+],
+trig:[
+function(){const t=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
+ return makeQ("trig","من sin إلى tan","إذا كانت θ حادة و sin θ = "+frac(t[0],t[2])+" و cos θ = "+frac(t[1],t[2])+"، فما tan θ؟",frac(t[0],t[1]),
+ [frac(t[1],t[0]),frac(t[0],t[2]),frac(t[1],t[2])],
+ ["tan θ = sin θ ÷ cos θ.","= "+frac(t[0],t[2])+" ÷ "+frac(t[1],t[2])+" = "+frac(t[0],t[1])+"."],"سهل");},
+function(){const a=pick([6,8,10,12]),ang=pick([30,90]);
+ const ans=ang===30?a/2:a;
+ return makeQ("trig","Law of Sines","في مثلث، ضلع طوله "+a+" يقابل زاوية "+ang+"°، وضلع آخر يقابل زاوية 90°. ما طول الضلع المقابل للزاوية القائمة؟",ans,
+ dNum(ans,[ans/2,-ans/2||2,2]),
+ ["Law of Sines: "+a+" ÷ sin("+ang+"°) = الضلع ÷ sin(90°).","sin("+ang+"°) = "+(ang===30?"1/2":"1")+"، فيكون الضلع = "+ans+"."],"صعب");},
+function(){const a=randInt(3,9),b=randInt(3,9);
+ return makeQ("trig","Law of Cosines","مثلث فيه ضلعان طولاهما "+a+" و"+b+" والزاوية بينهما 90°. ما مربع طول الضلع الثالث؟",a*a+b*b,
+ dNum(a*a+b*b,[2*a*b,-2*a*b||4,1]),
+ ["Law of Cosines: c² = a² + b² − 2ab·cos(90°)، وcos90 = 0.","c² = "+(a*a)+" + "+(b*b)+" = "+(a*a+b*b)+"."],"متوسط");},
+function(){const t=pick([["sin","150°","1/2"],["cos","120°","−1/2"],["sin","180°","0"],["cos","180°","−1"],["tan","135°","−1"]]);
+ const pool=["0","1/2","−1/2","1","−1","√3/2"].filter(function(v){return v!==t[2];});
+ return makeQ("trig","زوايا الربع الثاني","ما قيمة "+t[0]+"("+t[1]+")؟",t[2],shuffle(pool).slice(0,3),
+ ["نرجع للزاوية المرجعية في الربع الثاني ونراعي إشارة الدالة فيه.","القيمة = "+t[2]+"."],"متوسط");},
+function(){const t=pick([["cos","−60°","1/2"],["sin","−30°","−1/2"],["tan","−45°","−1"],["cos","−90°","0"]]);
+ const pool=["0","1/2","−1/2","1","−1"].filter(function(v){return v!==t[2];});
+ return makeQ("trig","زوايا سالبة","ما قيمة "+t[0]+"("+t[1]+")؟",t[2],shuffle(pool).slice(0,3),
+ ["cos دالة زوجية: cos(−θ)=cos θ، وsin وtan فرديتان: تتغير إشارتهما.","القيمة = "+t[2]+"."],"متوسط");},
+function(){const t=pick([["sin θ = 1/2","150°"],["cos θ = 1/2","300°"],["tan θ = 1","225°"],["sin θ = 0","180°"]]);
+ const pool=["90°","150°","180°","225°","300°","330°"].filter(function(v){return v!==t[1];});
+ return makeQ("trig","حلول معادلة مثلثية","ما أكبر حل في الفترة [0°، 360°) للمعادلة "+t[0]+"؟",t[1],shuffle(pool).slice(0,3),
+ ["نجد الحل المرجعي ثم الحل الثاني في الربع المناسب.","أكبر حل في الفترة هو "+t[1]+"."],"صعب");},
+function(){const t=pick([["π/3","60°"],["3π/4","135°"],["5π/6","150°"],["7π/6","210°"],["3π/2","270°"]]);
+ const pool=["60°","135°","150°","210°","270°","315°"].filter(function(v){return v!==t[1];});
+ return makeQ("trig","من راديان لدرجات","ما قياس الزاوية "+t[0]+" راديان بالدرجات؟",t[1],shuffle(pool).slice(0,3),
+ ["نضرب في 180/π.",""+t[0]+" × 180/π = "+t[1]+"."],"سهل");},
+function(){const t=pick([[3,5],[4,5],[5,13],[12,13]]);
+ return makeQ("trig","متطابقة مع قيمة","إذا كانت cos θ = "+frac(t[0],t[1])+"، فما قيمة 1 − sin²θ؟",frac(t[0]*t[0],t[1]*t[1]),
+ [frac(t[0],t[1]),frac(t[1]*t[1]-t[0]*t[0],t[1]*t[1]),"1"],
+ ["من المتطابقة: 1 − sin²θ = cos²θ.","= ("+frac(t[0],t[1])+")² = "+frac(t[0]*t[0],t[1]*t[1])+"."],"متوسط");},
+function(){const d=randInt(10,60);
+ return makeQ("trig","زاوية ارتفاع","برج يُرى من نقطة على بعد "+d+" مترًا من قاعدته بزاوية ارتفاع 45°. ما ارتفاع البرج بالمتر؟",d,
+ dNum(d,[d/2,-d/2,10]),
+ ["tan(45°) = الارتفاع ÷ المسافة، وtan45 = 1.","إذن الارتفاع = المسافة = "+d+" مترًا."],"سهل");},
+function(){const a=randInt(2,8),b=pick([2,3,4]);
+ return makeQ("trig","قيمة عظمى لدالة","ما القيمة العظمى للدالة y = "+a+" sin("+b+"x) + "+b+"؟",a+b,
+ dNum(a+b,[-2*a,1,-1]),
+ ["أكبر قيمة لـ sin هي 1.","القيمة العظمى = "+a+"×1 + "+b+" = "+(a+b)+"."],"متوسط");}
+],
+calculus:[
+function(){const a=randInt(2,6),b=randInt(-6,6),x=randInt(-3,4),y=2*a*x+b;
+ return makeQ("calculus","مشتقة حاصل ضرب","إذا كانت f(x) = x("+a+"x "+signed(b)+")، فما قيمة f′("+x+")؟",y,dNum(y,[2*a,-2*a||2,a]),
+ ["نفك القوس: f(x) = "+a+"x² "+signed(b)+"x، فمشتقتها "+(2*a)+"x "+signed(b)+".","f′("+x+") = "+(2*a)+"×"+x+" "+signed(b)+" = "+y+"."],"متوسط");},
+function(){const a=pick([2,3]),n=pick([2,3]),b=randInt(-5,5),coef=n*a;
+ const ans=coef+"("+a+"x "+signed(b)+")"+(n-1>1?"^"+(n-1):"");
+ return makeQ("calculus","قاعدة السلسلة","إذا كانت f(x) = ("+a+"x "+signed(b)+")^"+n+"، فما f′(x)؟",ans,
+ [n+"("+a+"x "+signed(b)+")"+(n-1>1?"^"+(n-1):""),coef+"("+a+"x "+signed(b)+")^"+n,a+"("+a+"x "+signed(b)+")"+(n-1>1?"^"+(n-1):"")],
+ ["نشتق القوة ثم نضرب في مشتقة ما داخل القوس ("+a+").","f′(x) = "+n+"×"+a+"("+a+"x "+signed(b)+")^"+(n-1)+" = "+ans+"."],"صعب");},
+function(){const a=randInt(2,9),b=randInt(2,9);
+ return makeQ("calculus","نهاية عند اللانهاية","ما نهاية ("+a+"x² + "+b+") ÷ (x² − "+b+") عندما x → ∞؟",a,dNum(a,[1,-1,b-a||2]),
+ ["عند اللانهاية نأخذ نسبة معاملي أعلى قوة في البسط والمقام.","النسبة = "+a+" ÷ 1 = "+a+"."],"متوسط");},
+function(){const a=randInt(2,6),x0=randInt(1,5),v=a*x0;
+ return makeQ("calculus","قيمة الاتصال","دالة معرفة بـ f(x) = "+a+"x عند x ≠ "+x0+"، و f("+x0+") = k. ما قيمة k لتكون f متصلة عند x = "+x0+"؟",v,dNum(v,[a,-a,1]),
+ ["الاتصال يعني قيمة الدالة تساوي نهايتها عند النقطة.","النهاية = "+a+"×"+x0+" = "+v+"، إذن k = "+v+"."],"متوسط");},
+function(){const a=pick([3,6]);
+ return makeQ("calculus","تكامل محدد لقوة","ما قيمة ∫ من 0 إلى "+a+" للدالة x² dx؟",a*a*a/3,dNum(a*a*a/3,[a*a,-a,2]),
+ ["الدالة الأصلية x³/3.","نعوّض: "+a+"³÷3 − 0 = "+(a*a*a/3)+"."],"متوسط");},
+function(){const a=randInt(2,8),b=pick([4,6,8]),area=a*b*b/2;
+ return makeQ("calculus","مساحة تحت منحنى","ما المساحة تحت منحنى y = "+a+"x فوق محور السينات من x=0 إلى x="+b+"؟",area,dNum(area,[area,-area/2,2]),
+ ["المساحة هي التكامل المحدد: ∫"+a+"x dx من 0 إلى "+b+".","= "+fmt(a/2)+"×"+b+"² = "+area+"."],"صعب");},
+function(){const r=randInt(-4,6);
+ return makeQ("calculus","فترة التزايد","إذا كانت f′(x) = x "+signed(-r)+"، فعلى أي فترة تكون f متزايدة؟","x > "+r,["x < "+r,"x = "+r,"جميع الأعداد الحقيقية"],
+ ["تتزايد الدالة حيث مشتقتها موجبة: x "+signed(-r)+" > 0.","إذن x > "+r+"."],"متوسط");},
+function(){const h=randInt(-5,7),k=randInt(-9,9);
+ return makeQ("calculus","قيمة صغرى محلية","للدالة f(x) = (x "+signed(-h)+")² "+signed(k)+" قيمة صغرى. ما قيمتها؟",k,dNum(k,[1,-1,h-k||2]),
+ ["المربع لا يكون سالبًا، وأصغر قيمة له صفر عند x = "+h+".","القيمة الصغرى = 0 "+signed(k)+" = "+k+"."],"سهل");},
+function(){const a=randInt(2,9);
+ return makeQ("calculus","مشتقة مثلثية","إذا كانت f(x) = "+a+" sin x، فما قيمة f′(0)؟",a,dNum(a,[-2*a,1,-1]),
+ ["مشتقة sin x هي cos x، فـ f′(x) = "+a+" cos x.","f′(0) = "+a+"×cos(0) = "+a+"×1 = "+a+"."],"سهل");},
+function(){const a=randInt(2,9);
+ return makeQ("calculus","تكامل مثلثي محدد","ما قيمة ∫ من 0 إلى π/2 للدالة "+a+" cos x dx؟",a,dNum(a,[-2*a,1,-1]),
+ ["الدالة الأصلية "+a+" sin x.","نعوّض: "+a+"×sin(π/2) − "+a+"×sin(0) = "+a+"."],"متوسط");},
+function(){const a=randInt(2,6),x1=randInt(0,4),x2=x1+pick([2,3,4]),rate=a*(x1+x2);
+ return makeQ("calculus","معدل تغير متوسط","إذا كانت f(x) = "+a+"x²، فما معدل تغيره المتوسط من x="+x1+" إلى x="+x2+"؟",rate,dNum(rate,[2*a,-2*a,a]),
+ ["المعدل المتوسط = (f("+x2+") − f("+x1+")) ÷ ("+x2+" − "+x1+").","= ("+(a*x2*x2)+" − "+(a*x1*x1)+") ÷ "+(x2-x1)+" = "+rate+"."],"متوسط");}
+],
+stats:[
+function(){const m=randInt(3,15);let vals=[m,m,m,randInt(1,20),randInt(1,20)];vals=shuffle(vals);
+ return makeQ("stats","المنوال","ما منوال القيم: "+vals.join("، ")+"؟",m,dNum(m,[1,-1,2]),
+ ["المنوال هو القيمة الأكثر تكرارًا.","القيمة "+m+" تكررت ثلاث مرات، فهي المنوال."],"سهل");},
+function(){const base=randInt(2,10),vals=[base,base+2,base+4,base+6,base+8];
+ return makeQ("stats","المدى الربيعي","للقيم: "+vals.join("، ")+"، ما المدى الربيعي (الربيع الأعلى − الربيع الأدنى)؟",6,dNum(6,[2,-2,1]),
+ ["الوسيط "+(base+4)+"، الربيع الأدنى متوسط "+base+" و"+(base+2)+" = "+(base+1)+"، والأعلى متوسط "+(base+6)+" و"+(base+8)+" = "+(base+7)+".","المدى الربيعي = "+(base+7)+" − "+(base+1)+" = 6."],"صعب");},
+function(){const v=pick([4,9,16,25,36,49]);
+ return makeQ("stats","الانحراف المعياري","إذا كان تباين مجموعة قيم "+v+"، فما انحرافها المعياري؟",Math.sqrt(v),dNum(Math.sqrt(v),[1,-1,2]),
+ ["الانحراف المعياري هو الجذر التربيعي للتباين.","√"+v+" = "+Math.sqrt(v)+"."],"سهل");},
+function(){const p=pick([[1,2,1,3],[1,2,1,4],[1,3,1,3],[2,3,1,2]]);
+ return makeQ("stats","حدثان مستقلان","احتمال حدث أول "+frac(p[0],p[1])+" وحدث ثانٍ مستقل عنه "+frac(p[2],p[3])+". ما احتمال وقوعهما معًا؟",frac(p[0]*p[2],p[1]*p[3]),
+ [frac(p[0],p[1]),frac(p[2],p[3]),frac(p[0]+p[2],p[1]+p[3])],
+ ["للمستقلين نضرب الاحتمالين.","= "+frac(p[0],p[1])+" × "+frac(p[2],p[3])+" = "+frac(p[0]*p[2],p[1]*p[3])+"."],"متوسط");},
+function(){const red=randInt(3,7),blue=randInt(2,6),tot=red+blue;
+ return makeQ("stats","سحب دون إرجاع","كيس فيه "+red+" حمراء و"+blue+" زرقاء. سحبنا كرتين دون إرجاع، ما احتمال أن تكونا حمراوين؟",frac(red*(red-1),tot*(tot-1)),
+ [frac(red,tot),frac(red*red,tot*tot),frac(blue*(blue-1),tot*(tot-1))],
+ ["الأولى حمراء باحتمال "+frac(red,tot)+"، ثم الثانية "+frac(red-1,tot-1)+" لأن كرة نقصت.","نضرب: "+frac(red,tot)+" × "+frac(red-1,tot-1)+" = "+frac(red*(red-1),tot*(tot-1))+"."],"صعب");},
+function(){const win=pick([10,20,30]);
+ return makeQ("stats","القيمة المتوقعة","لعبة: تربح "+win+" ريالًا باحتمال 1/5، ولا تربح شيئًا غير ذلك. ما القيمة المتوقعة للربح؟",win/5,dNum(win/5,[1,-1,2]),
+ ["القيمة المتوقعة = مجموع (القيمة × احتمالها).","= "+win+"×(1/5) + 0×(4/5) = "+(win/5)+" ريالات."],"متوسط");},
+function(){const mean=pick([50,60,70]),sd=pick([5,10]),z=pick([-2,-1,1,2]),x=mean+z*sd;
+ return makeQ("stats","الدرجة المعيارية","متوسط درجات "+mean+" وانحرافها المعياري "+sd+". ما الدرجة المعيارية لدرجة "+x+"؟",z,dNum(z,[1,-1,-2*z]),
+ ["الدرجة المعيارية = (القيمة − المتوسط) ÷ الانحراف المعياري.","= ("+x+" − "+mean+") ÷ "+sd+" = "+z+"."],"متوسط");},
+function(){const t=pick([["يقترب من 1","علاقة طردية قوية"],["يقترب من −1","علاقة عكسية قوية"],["يقترب من 0","علاقة ضعفة جدًا"]]);
+ const pool=["علاقة طردية قوية","علاقة عكسية قوية","علاقة ضعفة جدًا","علاقة مستحيلة"].filter(function(v){return v!==t[1];});
+ return makeQ("stats","معامل الارتباط","معامل ارتباط بين متغيرون "+t[0]+". ماذا يعني ذلك؟",t[1],pool.slice(0,3),
+ ["إشارة المعامل تدل على اتجاه العلاقة، وقربه من 1 أو −1 على قوتها.","إذن: "+t[1]+"."],"سهل");},
+function(){const a=randInt(3,8),b=randInt(2,7),c=randInt(2,6);
+ return makeQ("stats","مبدأ العد","وجبة تختارها من "+a+" أطباق رئيسة و"+b+" مشروبات و"+c+" حلويات. كم وجبة مختلفة ممكنة؟",a*b*c,
+ dNum(a*b*c,[a+b+c-(a*b*c),a,-a]),
+ ["بمبدأ العد نضرب عدد خيارات كل مرحلة.","= "+a+" × "+b+" × "+c+" = "+(a*b*c)+"."],"سهل");},
+function(){const p=pick([[1,4,1,3],[1,5,2,5],[1,6,1,3],[1,8,3,8]]);
+ const ans=frac(p[0]*p[3]+p[2]*p[1],p[1]*p[3]);
+ return makeQ("stats","اتحاد متنافيين","حدثان متنافيان احتمالاهما "+frac(p[0],p[1])+" و"+frac(p[2],p[3])+". ما احتمال وقوع أحدهما؟",ans,
+ [frac(p[0]*p[2],p[1]*p[3]),frac(p[0],p[1]),frac(p[2],p[3])],
+ ["للمتنافيين نجمع الاحتمالين.","= "+frac(p[0],p[1])+" + "+frac(p[2],p[3])+" = "+ans+"."],"متوسط");}
+]
+};
+Object.keys(EXTRA_GENERATORS).forEach(function(k){GENERATORS[k]=GENERATORS[k].concat(EXTRA_GENERATORS[k]);});
+
+// قوالب إضافية أصلية (توسيع 25 ديسمبر 2026)
+const MORE_GENERATORS={
+algebra:[
+function(){const a=randInt(2,6),x=randInt(2,7);const v=Math.pow(a,x);
+ return makeQ("algebra","معادلة أسية","إذا كان "+a+"^س = "+v+" فما قيمة س؟",x,dNum(x,[1,-1,2]),
+ ["نكتب "+v+" قوة للعدد "+a+": "+a+"^"+x+" = "+v+".","إذن س = "+x+"."],"متوسط");},
+function(){const r1=randInt(-6,6);let r2=randInt(-6,7);if(r2===r1)r2++;
+ const b=-(r1+r2),c=r1*r2;
+ return makeQ("algebra","مجموع جذري تربيعية","مجموع جذري المعادلة: س² "+signed(b)+"س "+signed(c)+" = 0",r1+r2,
+ dNum(r1+r2,[1,-1,2*(r1+r2)||2]),
+ ["مجموع الجذرين = −ب/أ حيث ب = "+b+".","المجموع = "+(r1+r2)+"."],"متوسط");},
+function(){const a=randInt(2,9),d=randInt(2,8),n=randInt(6,15);const v=a+(n-1)*d;
+ return makeQ("algebra","الحد النوني","متتابعة حسابية حدها الأول "+a+" وأساسها "+d+". ما حدها رقم "+n+"؟",v,
+ dNum(v,[d,-d,a]),
+ ["الحد النوني = أ + (ن−1)د.","= "+a+" + "+(n-1)+"×"+d+" = "+v+"."],"متوسط");},
+function(){const k=randInt(2,9),m=pick([2,3,5,6,7]);const v=k*k*m;
+ return makeQ("algebra","تبسيط الجذور","بسّط: √"+v,k+"√"+m,
+ [(k+1)+"√"+m,k+"√"+(m+1),String(k*m)],
+ ["نفكك "+v+" = "+(k*k)+" × "+m+".","√"+v+" = "+k+"√"+m+"."],"متوسط");},
+function(){const a=randInt(2,9),b=a*randInt(2,6),c=randInt(3,12);const v=b*c/a;
+ return makeQ("algebra","التناسب","إذا كانت "+a+" طلاب ينهون العمل في "+c+" ساعات بمعدل ثابت، فكم ساعة تحتاج "+b+" طالب بنفس المعدل الكلي؟ (تناسب عكسي)",fmt(v),
+ dNum(v,[1,-1,2]),
+ ["حاصل الضرب ثابت: "+a+"×"+c+" = "+(a*c)+".","الزمن = "+(a*c)+" ÷ "+b+" = "+fmt(v)+"."],"صعب");},
+function(){const m=randInt(-5,6)||3,b=randInt(-8,8),x=randInt(-6,9);const y=m*x+b;
+ return makeQ("algebra","معادلة مستقيم","مستقيم ميله "+m+" ويمر بالنقطة (0، "+b+"). ما قيمة ص عندما س = "+x+"؟",y,
+ dNum(y,[m,-m,b||2]),
+ ["المعادلة: ص = "+m+"س "+signed(b)+".","عند س = "+x+": ص = "+y+"."],"سهل");}
+],
+geometry:[
+function(){const r=randInt(2,12);const v=r*r;
+ return makeQ("geometry","مساحة الدائرة","مساحة دائرة نصف قطرها "+r+" بدلالة π هي:",v+"π",
+ [(2*r)+"π",(v+r)+"π",String(v)],
+ ["المساحة = π نق².","= π × "+v+" = "+v+"π."],"سهل");},
+function(){const r=pick([3,6,9]);const v=4*r*r*r/3;
+ return makeQ("geometry","حجم الكرة","حجم كرة نصف قطرها "+r+" بدلالة π هو:",v+"π",
+ [(v/2)+"π",(2*v)+"π",String(v)],
+ ["الحجم = (4/3)π نق³.","= (4/3)π × "+(r*r*r)+" = "+v+"π."],"متوسط");},
+function(){const a=randInt(30,80),b=randInt(30,80);const v=a+b;
+ return makeQ("geometry","زاوية خارجية","في مثلث، زاويتان داخليتان قياسهما "+a+"° و"+b+"°. ما قياس الزاوية الخارجية المقابلة للثالثة؟",v,
+ dNum(v,[10,-10,180-2*v||5]),
+ ["الزاوية الخارجية = مجموع الزاويتين الداخليتين البعيدتين.","= "+a+" + "+b+" = "+v+"°."],"سهل");},
+function(){const l=randInt(4,15),w=randInt(3,12);const v=2*(l+w);
+ return makeQ("geometry","محيط مستطيل","محيط مستطيل طوله "+l+" وعرضه "+w+" يساوي:",v,
+ dNum(v,[l+w,-(l+w),2]),
+ ["المحيط = 2(الطول + العرض).","= 2("+l+" + "+w+") = "+v+"."],"سهل");},
+function(){const s=pick([2,4,5,6,8,10]);const v=s*s;
+ return makeQ("geometry","مساحة مربع","مساحة مربع طول ضلعه "+s+" تساوي:",v,
+ dNum(v,[2*s,-s,s]),
+ ["المساحة = الضلع².","= "+s+"² = "+v+"."],"سهل");},
+function(){const b=randInt(4,14),h=randInt(3,11);const v=b*h;
+ return makeQ("geometry","مساحة متوازي أضلاع","مساحة متوازي أضلاع قاعدته "+b+" وارتفاعه "+h+" تساوي:",v,
+ dNum(v,[b,-h,Math.round(v/2)]),
+ ["المساحة = القاعدة × الارتفاع.","= "+b+" × "+h+" = "+v+"."],"سهل");}
+],
+trig:[
+function(){const t=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
+ return makeQ("trig","نسبة من مثلث قائم","مثلث قائم أضلاعه "+t[0]+" و"+t[1]+" ووتره "+t[2]+". ما قيمة جيب الزاوية المقابلة للضلع "+t[0]+"؟",
+ frac(t[0],t[2]),[frac(t[1],t[2]),frac(t[0],t[1]),frac(t[2],t[0])],
+ ["الجيب = المقابل ÷ الوتر.","= "+t[0]+"/"+t[2]+" = "+frac(t[0],t[2])+"."],"سهل");},
+function(){const a=pick([30,45,60]);const v=180-a;
+ return makeQ("trig","زاوية مرجعية","الزاوية المرجعية للزاوية "+v+"° هي:",a+"°",
+ [v+"°",(90-a)+"°",(a+30)+"°"],
+ ["في الربع الثاني: المرجعية = 180 − الزاوية.","= 180 − "+v+" = "+a+"°."],"متوسط");},
+function(){const a=pick([30,45,60]);
+ const vals={30:"1/√3",45:"1",60:"√3"};
+ return makeQ("trig","ظل زاوية خاصة","قيمة ظل الزاوية "+a+"° تساوي:",vals[a],
+ [vals[a===30?60:30],a===45?"√3":"1","1/2"],
+ ["من جدول الزوايا الخاصة.","ظا "+a+"° = "+vals[a]+"."],"سهل");},
+function(){const hyp=pick([10,13,17,20,26]);const a=pick([30,60]);
+ const opp=a===30?hyp/2:Math.round(hyp*0.866*100)/100;
+ return makeQ("trig","ضلع مقابل","مثلث قائم وتره "+hyp+" وإحدى زواياه "+a+"°. طول الضلع المقابل لها يساوي تقريبًا:",fmt(opp),
+ dNum(opp,[2,-2,Math.round(hyp/2)]),
+ ["المقابل = الوتر × جا الزاوية.","= "+hyp+" × جا"+a+"° ≈ "+fmt(opp)+"."],"متوسط");}
+],
+calculus:[
+function(){const a=randInt(2,6),b=randInt(2,6),x=randInt(1,5);
+ const v=2*a*x+b; // d/dx (ax+b)(x) approx simple product (ax+b)*x = ax^2+bx
+ return makeQ("calculus","مشتقة حاصل ضرب","إذا كانت د(س) = ("+a+"س + "+b+")(س) فإن د′("+x+") تساوي:",v,
+ dNum(v,[a,-b,2]),
+ ["نفك: د(س) = "+a+"س² + "+b+"س.","د′(س) = "+(2*a)+"س + "+b+"، وعند س="+x+": "+v+"."],"متوسط");},
+function(){const a=randInt(2,8),x=randInt(1,6);const v=2*a*x;
+ return makeQ("calculus","معدل تغير لحظي","موضع جسم: ف(ن) = "+a+"ن². سرعته اللحظية عند ن = "+x+" تساوي:",v,
+ dNum(v,[a,-a,2*a]),
+ ["السرعة = مشتقة الموضع = "+(2*a)+"ن.","عند ن="+x+": "+v+"."],"متوسط");},
+function(){const a=randInt(2,7),b=randInt(1,9);const v=a+b;
+ return makeQ("calculus","نهاية بالتعويض","نهاية (س + "+b+") عندما س تقترب من "+a+" تساوي:",v,
+ dNum(v,[1,-1,b]),
+ ["الدالة متصلة فنعوض مباشرة.","= "+a+" + "+b+" = "+v+"."],"سهل");},
+function(){const a=pick([4,9,16,25]);const r=Math.sqrt(a);const v=frac(1,2*r);
+ return makeQ("calculus","مشتقة جذر","مشتقة √س عند س = "+a+" تساوي:",v,
+ [frac(1,r),String(r),frac(1,a)],
+ ["مشتقة √س = 1/(2√س).","عند س="+a+": 1/(2×"+r+") = "+v+"."],"صعب");},
+function(){const a=randInt(2,6);const v=a*a*a/3;
+ return makeQ("calculus","مساحة تحت منحنى","المساحة تحت منحنى ص = س² من س=0 إلى س="+a+" تساوي:",fmt(v),
+ dNum(v,[a,-a,Math.round(v/2)]),
+ ["المساحة = تكامل س² من 0 إلى "+a+" = س³/3.","= "+(a*a*a)+"/3 = "+fmt(v)+"."],"صعب");},
+function(){const a=randInt(3,9);const v=a;
+ return makeQ("calculus","تكامل ثابت","تكامل العدد "+a+" بالنسبة إلى س من 0 إلى 1 يساوي:",v,
+ dNum(v,[1,-1,a-1]),
+ ["تكامل الثابت = الثابت × س.","من 0 إلى 1: "+a+"×1 = "+v+"."],"سهل");}
+],
+stats:[
+function(){const a=randInt(1,5),b=a+randInt(2,6);
+ return makeQ("stats","احتمال شرطي","كيس فيه "+a+" كرات حمراء و"+(b-a)+" زرقاء. سحبت كرة فكانت حمراء دون إرجاع، ما احتمال أن تكون الثانية حمراء أيضًا؟",
+ frac(a-1,b-1),[frac(a,b),frac(a-1,b),frac(a,b-1)],
+ ["بعد سحب حمراء يبقى "+(a-1)+" حمراء من أصل "+(b-1)+".","الاحتمال = "+frac(a-1,b-1)+"."],"صعب");},
+function(){const base=randInt(2,9);const d=[base,base+2,base+5,base+9].sort((x,y)=>x-y);
+ const v=(d[1]+d[2])/2;
+ return makeQ("stats","وسيط زوجي","وسيط البيانات: "+d.join("، ")+" يساوي:",fmt(v),
+ dNum(v,[1,-1,2]),
+ ["عدد البيانات زوجي فالوسيط متوسط الوسطيين "+d[1]+" و"+d[2]+".","= "+fmt(v)+"."],"سهل");},
+function(){const w1=randInt(1,4),w2=randInt(1,4),x1=randInt(60,90),x2=randInt(60,95);
+ const v=Math.round((w1*x1+w2*x2)/(w1+w2)*100)/100;
+ return makeQ("stats","متوسط مرجح","درجتان: "+x1+" بوزن "+w1+" و"+x2+" بوزن "+w2+". المتوسط المرجح يساوي تقريبًا:",fmt(v),
+ dNum(v,[2,-2,5]),
+ ["المتوسط المرجح = مجموع (الدرجة×الوزن) ÷ مجموع الأوزان.","= ("+(w1*x1)+" + "+(w2*x2)+") ÷ "+(w1+w2)+" ≈ "+fmt(v)+"."],"متوسط");},
+function(){const k=randInt(1,6);
+ return makeQ("stats","احتمال نرد","عند رمي حجر نرد مرة واحدة، احتمال ظهور العدد "+k+" يساوي:","1/6",
+ ["1/3","1/2",k+"/6"],
+ ["للنرد 6 أوجه متساوية.","احتمال أي وجه = 1/6."],"سهل");},
+function(){const n=randInt(5,9),r=2;const v=n*(n-1)/2;
+ return makeQ("stats","اختيار لجنة","بكم طريقة نختار طالبين من "+n+" طلاب دون ترتيب؟",v,
+ dNum(v,[n,-n,n*(n-1)-v]),
+ ["توافيق "+n+" اختر 2 = "+n+"×"+(n-1)+"÷2.","= "+v+"."],"متوسط");},
+function(){const m=randInt(4,10);const d=[m-2,m,m+2];const v=8/3;
+ return makeQ("stats","تباين بيانات","تباين البيانات: "+d.join("، ")+" يساوي تقريبًا:",fmt(v),
+ ["2","4",fmt(v+1)],
+ ["المتوسط = "+m+"، ومربعات الانحرافات: 4، 0، 4.","التباين = 8÷3 ≈ "+fmt(v)+"."],"صعب");}
+]
+};
+Object.keys(MORE_GENERATORS).forEach(function(k){GENERATORS[k]=GENERATORS[k].concat(MORE_GENERATORS[k]);});
+
+// تصنيف صعوبة القوالب الأصلية حسب موضوعها
+const DIFFICULTY_BY_TOPIC={"معادلة خطية":"سهل","معادلة تربيعية":"متوسط","الأسس":"سهل","اللوغاريتمات":"متوسط","قيمة دالة":"سهل","ميل مستقيم":"سهل","متتابعة حسابية":"متوسط","متتابعة هندسية":"متوسط","زوايا المثلث":"سهل","Pythagorean Theorem":"سهل","محيط الدائرة":"سهل","المضلع المنتظم":"متوسط","التشابه":"سهل","نقطة المنتصف":"سهل","المسافة بين نقطتين":"متوسط","حجم الأسطوانة":"متوسط","زوايا خاصة":"سهل","النسب المثلثية":"سهل","Pythagorean Identity":"سهل","الزوايا بالراديان":"متوسط","سعة الدالة الدورية":"سهل","دورة الدالة":"متوسط","إيجاد الزاوية":"سهل","مقلوب النسب":"متوسط","مشتقة قوة":"سهل","مشتقة عند نقطة":"متوسط","نهاية كثيرة حدود":"سهل","نهاية بالتحليل":"صعب","تكامل قوة":"متوسط","تكامل محدد":"متوسط","نقطة حرجة":"متوسط","ميل المماس":"متوسط","المتوسط الحسابي":"سهل","الوسيط":"سهل","المدى":"سهل","احتمال بسيط":"سهل","التوافيق":"متوسط","التباديل":"متوسط","التباين":"صعب","احتمال المتممة":"سهل"};
+// تصنيف القوالب حسب السنة الدراسية من منهج الرياضيات السعد
+const GRADE_NAMES={1:"أول ثانوي",2:"ثاني ثانوي",3:"ثالث ثانوي"};
+const GRADE_BY_TOPIC={
+"معادلة خطية":1,"معادلة تربيعية":1,"قيمة دالة":1,"ميل مستقيم":1,"نظام معادلتين":1,"متباينة خطية":1,
+"الأسس":2,"اللوغاريتمات":2,"خواص اللوغاريتمات":2,"متتابعة حسابية":2,"متتابعة هندسية":2,"مجموع متتابعة حسابية":2,"مجموع متتابعة هندسية":2,
+"قيمة مطلقة":2,"تبسيط كسر جبري":2,"مجال دالة جذرية":2,"تركيب دوال":2,"الدالة العكسية":2,"محدد مصفوفة":2,
+"زوايا المثلث":1,"Pythagorean Theorem":1,"محيط الدائرة":1,"التشابه":1,"نقطة المنتصف":1,"المسافة بين نقطتين":1,
+"مساحة مثلث":1,"مساحة شبه منحرف":1,"مساحة سطح مكعب":1,"مجموع زوايا مضلع":1,
+"المضلع المنتظم":2,"حجم الأسطوانة":2,"زاوية محيطية":2,"طول قوس":2,"مساحة قطاع دائري":2,"حجم مخروط":2,"ميلان متعامدان":2,"معادلة دائرة":2,
+"زوايا خاصة":1,"النسب المثلثية":1,"إيجاد الزاوية":1,"من sin إلى tan":1,"زاوية ارتفاع":1,
+"Pythagorean Identity":2,"الزوايا بالراديان":2,"سعة الدالة الدورية":2,"دورة الدالة":2,"مقلوب النسب":2,"Law of Sines":2,"Law of Cosines":2,
+"زوايا الربع الثاني":2,"زوايا سالبة":2,"حلول معادلة مثلثية":2,"من راديان لدرجات":2,"متطابقة مع قيمة":2,"قيمة عظمى لدالة":2,
+"المتوسط الحسابي":1,"الوسيط":1,"المدى":1,"احتمال بسيط":1,"احتمال المتممة":1,"المنوال":1,"مبدأ العد":1,
+"التباين":2,"المدى الربيعي":2,"الانحراف المعياري":2,"معامل الارتباط":2,
+"التوافيق":3,"التباديل":3,"حدثان مستقلان":3,"سحب دون إرجاع":3,"القيمة المتوقعة":3,"الدرجة المعيارية":3,"اتحاد متنافيين":3};
+
+Object.assign(GRADE_BY_TOPIC,{"معادلة أسية":2,"مجموع جذري تربيعية":2,"الحد النوني":2,"تبسيط الجذور":1,"التناسب":1,"معادلة مستقيم":1,
+"مساحة الدائرة":1,"حجم الكرة":2,"زاوية خارجية":1,"محيط مستطيل":1,"مساحة مربع":1,"مساحة متوازي أضلاع":1,
+"نسبة من مثلث قائم":1,"زاوية مرجعية":2,"ظل زاوية خاصة":1,"ضلع مقابل":2,
+"احتمال شرطي":3,"وسيط زوجي":1,"متوسط مرجح":2,"احتمال نرد":1,"اختيار لجنة":3,"تباين بيانات":2});
+Object.keys(GENERATORS).forEach(function(k){
+ GENERATORS[k]=GENERATORS[k].map(function(fn){
+  return function(){const q=fn();if(!q.difficulty)q.difficulty=DIFFICULTY_BY_TOPIC[q.topic]||"متوسط";
+   q.grade=(q.section==="calculus")?3:(GRADE_BY_TOPIC[q.topic]||2);q.gradeName=GRADE_NAMES[q.grade];return q;};
+ });
+});
+function templatesFor(sectionId,grade){
+  if(!grade)return GENERATORS[sectionId].slice();
+  return GENERATORS[sectionId].filter(function(fn){return fn().grade===grade;});
+}
+function gradeCounts(){
+  const out={1:0,2:0,3:0};
+  Object.keys(GENERATORS).forEach(function(k){GENERATORS[k].forEach(function(fn){out[fn().grade]++;});});
+  return out;
+}
+
+function generateQuestion(sectionId,grade,difficulty){
+  let list=templatesFor(sectionId,grade||0);
+  if(!list.length)return null;
+  if(difficulty){
+    const f=list.filter(function(fn){return fn().difficulty===difficulty;});
+    if(f.length)list=f;
+  }
+  return list[Math.floor(Math.random()*list.length)]();
+}
+function mixedQuestions(count,grade){
+  grade=grade||0;
+  const ids=SECTIONS.map(function(s){return s.id;}).filter(function(id){return templatesFor(id,grade).length;});
+  const qs=[];const seen=new Set();
+  for(let i=0;i<count;i++){
+    // تدرج الصعوبة داخل الجلسة: سهل ثم متوسط ثم صعب
+    const diff=i<count/3?"سهل":(i<2*count/3?"متوسط":"صعب");
+    let q=generateQuestion(ids[i%ids.length],grade,diff);let tries=0;
+    while(q&&seen.has(q.text)&&tries<25){q=generateQuestion(ids[i%ids.length],grade,diff);tries++;}
+    if(q){seen.add(q.text);qs.push(q);}
+  }
+  return qs;
+}
+// أسئلة قسم واحد ومستوى سنة واحد فقط، بلا تكرار نصي، وبتدرج صعوبة
+function sectionQuestions(sectionId,grade,count){
+  grade=grade||0;
+  const list=templatesFor(sectionId,grade);
+  if(!list.length||!count)return [];
+  const qs=[];const seen=new Set();
+  let pool=shuffle(list);
+  for(let i=0;i<count;i++){
+    if(!pool.length)pool=shuffle(list);
+    let q=null;
+    // جرّب قوالب القسم/المستوى بالتناوب حتى يأتي نص غير مكرر
+    for(let t=0;t<list.length*3&&!q;t++){
+      if(!pool.length)pool=shuffle(list);
+      const cand=pool.pop()();
+      if(cand.section===sectionId&&(!grade||cand.grade===grade)&&!seen.has(cand.text))q=cand;
+    }
+    if(!q){ // نصوص هذا القسم/المستوى محدودة جدًا: خذ أي سؤال منه
+      for(let t=0;t<60&&!q;t++){const cand=generateQuestion(sectionId,grade);if(cand&&!seen.has(cand.text))q=cand;}
+    }
+    if(q){seen.add(q.text);qs.push(q);}
+  }
+  const rank={"سهل":0,"متوسط":1,"صعب":2};
+  qs.sort(function(a,b){return (rank[a.difficulty]||1)-(rank[b.difficulty]||1);});
+  return qs;
+}
+// درجة تقديرية من 100 مرجحة بصعوبة الأسئلة (ليست درجة رسمية)
+function estimatedScore(questions,answers){
+  const w={"سهل":0.8,"متوسط":1,"صعب":1.3};
+  let got=0,full=0;
+  questions.forEach(function(q,i){
+    const weight=w[q.difficulty]||1;full+=weight;
+    if(answers[i]===q.correctIndex)got+=weight;
+  });
+  return full?Math.round(got/full*100):0;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={SECTIONS:SECTIONS,GENERATORS:GENERATORS,generateQuestion:generateQuestion,mixedQuestions:mixedQuestions,sectionQuestions:sectionQuestions,estimatedScore:estimatedScore,templatesFor:templatesFor,gradeCounts:gradeCounts,GRADE_BY_TOPIC:GRADE_BY_TOPIC,GRADE_NAMES:GRADE_NAMES};}
+// === GENERATORS END ===
+
+const LESSONS={
+algebra:{points:["System of Equations: add or subtract the equations to eliminate one variable. Absolute Value: |x - a| = b has solutions x = a + b and x = a - b.","Domain of a Square Root: the expression under the root must be at least 0. Function Composition: apply the inner function first; an inverse function returns the output to its input.","Linear Equation: isolate x by moving constants first, then divide by its coefficient.","Quadratic Factoring: for x² + bx + c, find two numbers whose product is c and whose sum is b.","Product of Powers: add exponents when multiplying powers with the same base. Logarithm: log_a(v) is the exponent to which a is raised to get v.","Slope Formula: m = (y2 - y1) / (x2 - x1). Arithmetic Sequence: a_n = a_1 + (n - 1)d. Geometric Sequence: a_n = a_1 · r^(n - 1)."],formula:"Slope Formula: m = (y2 - y1) / (x2 - x1)<br>Quadratic Formula: x = (-b ± √(b² - 4ac)) / (2a)"},
+geometry:{points:["Area of a Triangle: A = (1/2)bh. Area of a Trapezoid: A = (1/2)(b1 + b2)h.","Inscribed Angle Theorem: an inscribed angle is half the central angle on the same arc. Perpendicular Lines: their slopes are negative reciprocals.","Triangle Angle Sum: the angles add to 180°. Pythagorean Theorem: c² = a² + b².","Circle: Circumference C = 2πr and Area A = πr². Cylinder Volume: V = πr²h.","Polygon Interior Angles: the sum for an n-sided polygon is (n - 2) × 180°.","Midpoint Formula: average the coordinates. Distance Formula: d = √((x2 - x1)² + (y2 - y1)²)."],formula:"Pythagorean Theorem: c² = a² + b²<br>Distance Formula: d = √((x2 - x1)² + (y2 - y1)²)"},
+trig:{points:["Tangent Identity: tan θ = sin θ / cos θ. In Quadrant II, sine is positive while cosine and tangent are negative.","Even and Odd Functions: cosine is even; sine and tangent are odd. Maximum Value: the maximum of a·sin(bx) + c is a + c.","Right-Triangle Ratios: sin θ = opposite / hypotenuse, cos θ = adjacent / hypotenuse, tan θ = opposite / adjacent.","Special Angles: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2; cosine values reverse this order.","Pythagorean Identity: sin²θ + cos²θ = 1.","Radians: multiply degrees by π/180 to convert to radians. Amplitude and Period: for a·sin(bx), amplitude = |a| and period = 2π/b."],formula:"Pythagorean Identity: sin²θ + cos²θ = 1<br>Law of Sines: a / sin A = b / sin B = c / sin C<br>Law of Cosines: c² = a² + b² - 2ab·cos C"},
+calculus:{points:["Chain Rule: differentiate the outer function, then multiply by the derivative of the inner function.","Limits at Infinity: compare the leading coefficients when the degrees are equal. Increasing Function: a function increases where its derivative is positive.","Power Rule for Derivatives: d/dx (x^n) = n·x^(n - 1).","Limits of Polynomials: substitute directly; if the result is 0/0, factor and simplify first.","Power Rule for Integrals: ∫x^n dx = x^(n + 1)/(n + 1) + C, for n ≠ -1.","Critical Points: set the derivative equal to 0. Tangent Slope: the derivative value at the point."],formula:"Power Rule: d/dx (x^n) = n·x^(n - 1)<br>Integral Power Rule: ∫x^n dx = x^(n + 1)/(n +  1) + C"},
+stats:{points:["Mode: the most frequent value. Standard Deviation: the square root of the variance.","Independent Events: multiply the probabilities. Mutually Exclusive Events: add the probabilities. Without Replacement: the total count decreases after each draw.","Mean: sum of values divided by their count. Median: the middle value after ordering. Range: maximum - minimum.","Probability: P(A) = n(A) / n(S). Complement Rule: P(A') = 1 - P(A).","Permutations: use P when order matters. Combinations: use C when order does not matter.","Variance: the mean of the squared deviations from the mean."],formula:"Probability: P(A) = n(A) / n(S)<br>Complement Rule: P(A') = 1 - P(A)"}
+};
+
+const LESSON_POINT_GRADES={
+algebra:[[1,2],[2],[1],[1,2],[2],[1,2]],
+geometry:[[1],[2],[1],[1,2],[1],[1]],
+trig:[[2],[2],[1],[1],[1,2],[2]],
+calculus:[[3],[3],[3],[3],[3],[3]],
+stats:[[2,3],[3],[1],[1],[3],[2,3]]};
+
+/* ===== شرح مبسط أسهل لكل قسم وسؤال (25 ديسمبر 2026) ===== */
+const SIMPLE_LESSONS={
+algebra:{idea:"الجبر يعني أن المجهول x رقم مخفي، وكل خطوة صحيحة على الطرفين تقرّبنا منه حتى يبقى وحده.",easier:"اعزل x تدريجيًا: انقل الثوابت أولًا ثم اقسم على معامل x، وعوّض في النهاية للتأكد.",steps:["حدّد المطلوب: قيمة x أم قيمة دالة أم مجال؟","انقل الحدود بعيدًا عن x مع تغيير الإشارة عند النقل.","اقسم أو حلّل بحسب نوع المعادلة، خطوة واحدة في كل مرة.","عوّض بالناتج في السؤال الأصلي للتأكد."],example:"2x + 6 = 14 ← 2x = 8 ← x = 4، وبالتعويض: 2×4 + 6 = 14 ✓",mistake:"نقل العدد للطرف الآخر دون تغيير إشارته، أو القسمة على معامل x قبل نقل الثوابت."},
+geometry:{idea:"الهندسة صورة قبل أن تكون حسابًا: حدّد الشكل وعناصره، والقانون يأتي وحده بعدها.",easier:"ارسم رسمًا سريعًا واكتب المعطيات على الشكل، وفرّق دائمًا: محيط حول الشكل ومساحة داخله.",steps:["ارسم الشكل وعلّم الأطوال والزوايا المعطاة.","اسأل: المطلوب طول أم زاوية أم مساحة أم حجم؟","اختر قانونًا واحدًا يناسب المطلوب وعوّض فيه.","تأكد من الوحدة: طول بوحدة، ومساحة بمربعها، وحجم بمكعبها."],example:"مثلث قاعدته 10 وارتفاعه 6: المساحة = (1/2)×10×6 = 30.",mistake:"استخدام قطر الدائرة مكان نصف قطرها، أو الخلط بين المساحة والمحيط."},
+trig:{idea:"النسب المثلثية مقارنة أضلاع في مثلث قائم: sin مقابل/وتر، وcos مجاور/وتر، وtan مقابل/مجاور.",easier:"احفظها بجملة واحدة «مقابل، مجاور، وتر» وحدّد الضلعين من الزاوية المعطاة قبل أي قانون.",steps:["حدّد الزاوية والضلعين المرتبطين بها في المثلث.","اختر النسبة التي تجمع المعطى والمطلوب.","عوّض وحل للمجهول.","انتبه للربع وإشارة النسبة إن كانت الزاوية أكبر من 90°."],example:"إذا كان المقابل 3 والوتر 5 فإن sin = 3/5 = 0.6.",mistake:"تبديل المقابل والمجاور، أو نسيان إشارة النسبة في الأرباع المختلفة."},
+calculus:{idea:"المشتقة سرعة التغير وميل المماس، والتكامل عكسها: يجمع المساحة تحت المنحنى.",easier:"للقوة x^n: في الاشتقاق اضرب في الأس وأنقصه 1، وفي التكامل زد الأس 1 واقسم عليه.",steps:["حدّد: نهاية أم مشتقة أم تكامل أم نقطة حرجة؟","طبّق قاعدة واحدة في كل خطوة وبسّط قبل التعويض.","للنقطة الحرجة: اشتق وساوِ المشتقة بصفر.","تأكد بإشارة المشتقة: موجبة تزايد وسالبة تناقص."],example:"مشتقة x^3 هي 3x^2، وتكامل x^2 هو x^3/3 + C.",mistake:"نسيان قاعدة السلسلة عند وجود دالة داخل دالة، أو نسيان +C في التكامل غير المحدد."},
+stats:{idea:"الإحصاء يلخّص البيانات برقم واحد، والاحتمال يقيس فرصة حدوث شيء من كل الحالات الممكنة.",easier:"اسأل أولًا: هل الترتيب يهم؟ نعم تباديل، لا توافيق. وللاحتمال: مواتية ÷ كلية دائمًا.",steps:["رتّب البيانات قبل الوسيط والمنوال.","المتوسط = المجموع ÷ العدد، والمدى = الأكبر − الأصغر.","للاحتمال عد الحالات المواتية ثم كل الحالات.","دون إرجاع ينقص العدد الكلي بعد كل سحب."],example:"متوسط 4 و6 و8 هو (4+6+8)÷3 = 6.",mistake:"حساب الوسيط قبل الترتيب، أو نسيان نقصان العدد الكلي عند السحب دون إرجاع."}
+};
+function simpleLessonHtml(sectionId){
+ const s=SIMPLE_LESSONS[sectionId];if(!s)return "";
+ return "<div class='simple-box'><h4>🧩 الفكرة ببساطة</h4><p>"+s.idea+"</p>"
+ +"<h4>⚡ طريقة أسهل</h4><p>"+s.easier+"</p>"
+ +"<h4>👣 خطوات الحل القصيرة</h4><ol>"+s.steps.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>"
+ +"<h4>✏️ مثال محلول</h4><p>"+s.example+"</p>"
+ +"<div class='mistake'><b>⚠️ خطأ شائع:</b> "+s.mistake+"</div></div>";
+}
+function simpleQuestionHtml(q,answered){
+ const s=SIMPLE_LESSONS[q.section]||{idea:"حدّد المطلوب والمعطيات أولًا.",easier:"خطوة واحدة صغيرة في كل مرة.",mistake:"البدء بالحساب قبل فهم المطلوب."};
+ let h="<h4>🧩 اشرح لي ببساطة — "+sectionName(q.section)+" • "+q.topic+"</h4><ol>"
+ +"<li><b>وش المطلوب؟</b> موضوع السؤال «"+q.topic+"»، اقرأ آخره أولًا وحدّد الناتج المطلوب.</li>"
+ +"<li><b>الفكرة ببساطة:</b> "+s.idea+"</li>"
+ +"<li><b>طريقة أسهل:</b> "+s.easier+"</li>"
+ +"<li><b>ثم:</b> نفّذ خطوة واحدة، اكتب ناتجها، وبعدها انتقل للتالية وقارن بالاختيارات.</li></ol>";
+ if(answered&&q.steps&&q.steps.length){
+   h+="<b>الحل مبسطًا خطوة بخطوة:</b><ol>"+q.steps.map(function(st){return "<li>"+st+"</li>";}).join("")+"</ol>"
+   +"<p><b>الإجابة:</b> "+q.answer+"</p>";
+ }
+ h+="<div class='mistake'><b>⚠️ خطأ شائع:</b> "+s.mistake+"</div>";
+ return h;
+}
+
+const $=function(id){return document.getElementById(id);};
+const sectionName=function(id){return SECTIONS.find(function(s){return s.id===id;}).name;};
+
+const grid=$("sectionGrid");
+let currentGrade=0;
+try{currentGrade=Number(localStorage.getItem("atheer-tachseeli-grade")||0)||0;}catch(e){}
+const GRADE_NOTES={
+0:"كل المستويات: من منهج أول ثانوي إلى ثالث ثانوي، بتدرج صعوبة داخل كل جلسة (سهل ← متوسط ← صعب).",
+1:"المستوى الأول — أول ثانوي: أساسيات الجبر والهندسة والمثلثات الأولية والإحصاء الأساسي.",
+2:"المستوى الثاني — ثاني ثانوي: الدوال واللوغاريتمات والمتتابعات والهندسة والمثلثات المتقدمة والإحصاء.",
+3:"المستوى الثالث — ثالث ثانوي: التفاضل والتكامل والنهايات والاحتمالات المتقدمة."};
+function renderSections(){
+  grid.innerHTML="";
+  const counts=gradeCounts();
+  $("levelNote").textContent=GRADE_NOTES[currentGrade]+(currentGrade?" ("+counts[currentGrade]+" قالب سؤال في هذا المستوى)":" ("+SECTIONS.reduce(function(a,s){return a+templatesFor(s.id,0).length;},0)+" قالب سؤال)");
+  document.querySelectorAll("#levelPicker button").forEach(function(b){
+    b.classList.toggle("on",Number(b.getAttribute("data-grade"))===currentGrade);
+  });
+  SECTIONS.forEach(function(sec,i){
+    const n=templatesFor(sec.id,currentGrade).length;
+    if(currentGrade&&!n)return; // قسم غير موجود في هذا المستوى (مثل التفاضل في أول/ثاني)
+    const card=document.createElement("section");
+    card.className="card"+(i%2?" gold":"");card.id=sec.id;
+    card.setAttribute("aria-labelledby","h-"+sec.id);
+    const lesson=LESSONS[sec.id];
+    const pts=lesson.points.filter(function(pt,idx){
+      return !currentGrade||(LESSON_POINT_GRADES[sec.id][idx]||[]).indexOf(currentGrade)>=0;
+    });
+    card.innerHTML="<div aria-hidden='true' style='font-size:30px;font-weight:900;color:#c98f04'>"+sec.icon+"</div>"+
+     "<h3 id='h-"+sec.id+"'>"+sec.name+"</h3><p>"+sec.topics+"</p>"+
+     "<span class='badge'>"+(currentGrade?GRADE_NAMES[currentGrade]:"كل المستويات")+"</span>"+
+     "<span class='badge'>"+n+" قالب سؤال</span>"+
+     "<details><summary>درس تأسيس قصير — القوانين بالإنجليزية (Formulas in English)</summary><ul class='law-en' lang='en' dir='ltr'>"+
+     pts.map(function(pt){return "<li>"+pt+"</li>";}).join("")+
+     "</ul><div class='formula' lang='en' dir='ltr'>"+lesson.formula+"</div>"+simpleLessonHtml(sec.id)+"</details>"+
+     "<button type='button' data-train='"+sec.id+"'>✏️ تدرّب على "+sec.name+(currentGrade?" — "+GRADE_NAMES[currentGrade]:"")+"</button>"+
+     "<p class='note' style='margin:10px 0 0'>بعد القسم: اختبار مستوى قصير (10 أسئلة) ومحاكاة مؤقتة (15 سؤالًا في 20 دقيقة) من أسئلة "+sec.name+(currentGrade?" — "+GRADE_NAMES[currentGrade]:"")+" فقط، بنتيجة وتحليل ودرجة تقديرية وخطة.</p>"+
+     "<button type='button' class='gold' data-seclevel='"+sec.id+"'>🎯 اختبار مستوى قسم "+sec.name+"</button>"+
+     "<button type='button' data-secsim='"+sec.id+"'>⏱️ محاكاة قسم "+sec.name+"</button>";
+    grid.appendChild(card);
+  });
+}
+$("levelPicker").addEventListener("click",function(e){
+  const g=e.target.getAttribute&&e.target.getAttribute("data-grade");
+  if(g===null||g===undefined)return;
+  currentGrade=Number(g)||0;
+  try{localStorage.setItem("atheer-tachseeli-grade",String(currentGrade));}catch(err){}
+  renderSections();
+});
+renderSections();
+function startSectionTest(kind,sectionId,grade){
+  const isLevel=kind==="section-level";
+  const count=isLevel?10:15,minutes=isLevel?12:20;
+  const qs=sectionQuestions(sectionId,grade,count);
+  if(qs.length)startSession(kind,sectionId,qs,minutes,grade);
+}
+grid.addEventListener("click",function(e){
+  if(!e.target.getAttribute)return;
+  const id=e.target.getAttribute("data-train");
+  if(id){const q=generateQuestion(id,currentGrade);if(q)startSession("training",id,[q],0);return;}
+  const lv=e.target.getAttribute("data-seclevel");
+  if(lv){startSectionTest("section-level",lv,currentGrade);return;}
+  const sm=e.target.getAttribute("data-secsim");
+  if(sm)startSectionTest("section-exam",sm,currentGrade);
+});
+
+let S=null;
+function fmtTime(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");}
+function startSession(mode,sectionId,questions,minutes,grade){
+  stopTimer();
+  S={mode:mode,sectionId:sectionId,grade:grade||0,minutes:minutes||0,questions:questions,idx:0,answers:new Array(questions.length).fill(null),
+     revealed:new Array(questions.length).fill(false),correct:0,answered:0,
+     startAt:Date.now(),deadline:minutes?Date.now()+minutes*60000:0,qStartAt:Date.now(),finished:false};
+  $("resultBox").style.display="none";
+  $("quizBox").style.display="block";
+  $("quizBox").scrollIntoView({behavior:"smooth",block:"start"});
+  renderQ();
+  S.timer=setInterval(tick,500);tick();
+}
+function stopTimer(){if(S&&S.timer)clearInterval(S.timer);}
+function tick(){
+  if(!S||S.finished)return;
+  const qElapsed=(Date.now()-S.qStartAt)/1000;
+  $("questionTimer").textContent="⏱️ زمن السؤال: "+fmtTime(qElapsed);
+  if(S.deadline){
+    const left=(S.deadline-Date.now())/1000;
+    $("sessionTimer").textContent="⏳ المتبقي: "+fmtTime(left);
+    $("sessionTimer").className="pill"+(left<=60?" warn":"");
+    if(left<=0)finish(true);
+  }else{
+    $("sessionTimer").textContent="⏳ زمن الجلسة: "+fmtTime((Date.now()-S.startAt)/1000);
+    $("sessionTimer").className="pill";
+  }
+}
+function renderQ(){
+  const q=S.questions[S.idx];
+  S.qStartAt=Date.now();
+  $("qProgress").textContent="السؤال "+(S.idx+1)+" من "+S.questions.length+(S.mode==="training"?" (تدريب مفتوح)":"");
+  $("qSection").textContent=sectionName(q.section)+" — "+q.topic+(q.difficulty?" • "+q.difficulty:"")+(q.gradeName?" • "+q.gradeName:"");
+  $("scorePill").textContent=S.mode==="training"?("✅ صح: "+S.correct+" من "+S.answered):("أُجيب عن "+S.answers.filter(function(a){return a!==null;}).length+" من "+S.questions.length);
+  $("qText").textContent=q.text;
+  const box=$("qOpts");box.innerHTML="";
+  q.options.forEach(function(opt,i){
+    const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=opt;
+    if(S.answers[S.idx]===i)b.classList.add("sel");
+    if(S.revealed[S.idx]){
+      if(i===q.correctIndex)b.classList.add("right");
+      else if(S.answers[S.idx]===i)b.classList.add("wrong");
+      b.disabled=true;
+    }
+    b.addEventListener("click",function(){choose(i);});
+    box.appendChild(b);
+  });
+  const sx=$("simpleBox");if(sx){sx.style.display="none";sx.innerHTML="";}
+  const sb=$("simpleBtn");if(sb)sb.style.display=S.mode==="training"?"":"none";
+  const fb=$("feedback");
+  if(S.revealed[S.idx]){
+    const ok=S.answers[S.idx]===q.correctIndex;
+    fb.className=ok?"ok":"no";fb.style.display="block";
+    fb.innerHTML="<b>"+(ok?"✅ أحسنت، إجابة صحيحة!":"❌ ليست الإجابة الصحيحة — الصحيحة: "+q.answer)+"</b><br>الحل خطوة بخطوة:<ol>"+
+      q.steps.map(function(st){return "<li>"+st+"</li>";}).join("")+"</ol>";
+  }else{fb.style.display="none";fb.innerHTML="";}
+  $("prevBtn").disabled=S.mode==="training"||S.idx===0;
+  $("nextBtn").textContent=S.mode==="training"?"سؤال جديد ↻":(S.idx===S.questions.length-1?"آخر سؤال":"التالي");
+  $("nextBtn").disabled=S.mode!=="training"&&S.idx===S.questions.length-1;
+  $("finishBtn").style.display=S.mode==="training"?"none":"";
+  tick();
+}
+function choose(i){
+  if(!S||S.finished||S.revealed[S.idx])return;
+  S.answers[S.idx]=i;
+  if(S.mode==="training"){
+    S.revealed[S.idx]=true;S.answered++;
+    if(i===S.questions[S.idx].correctIndex)S.correct++;
+    try{var _q=S.questions[S.idx],_sec=(SECTIONS.find(function(s){return s.id===_q.section})||{}).name||_q.topic;
+      var _p=JSON.parse(localStorage.getItem('atheer-tachseeli-progress-v1')||'{}');_p.attempts=_p.attempts||{};
+      var _a=_p.attempts[_sec]=_p.attempts[_sec]||{total:0,correct:0};_a.total++;if(i===_q.correctIndex)_a.correct++;
+      localStorage.setItem('atheer-tachseeli-progress-v1',JSON.stringify(_p));
+      if(i!==_q.correctIndex){var _mk=JSON.parse(localStorage.getItem('atheer-mistakes-v1')||'[]');
+        if(!_mk.some(function(m){return m.q===_q.text})){_mk.unshift({q:_q.text,skill:_sec,chosen:_q.options[i],correct:_q.answer,explain:(_q.steps||[]).join(' '),date:new Date().toISOString().slice(0,10)});
+        localStorage.setItem('atheer-mistakes-v1',JSON.stringify(_mk.slice(0,100)))}}}catch(e){}
+  }
+  renderQ();
+}
+$("nextBtn").addEventListener("click",function(){
+  if(!S)return;
+  if(S.mode==="training"){
+    S.questions.push(generateQuestion(S.sectionId,currentGrade));
+    S.answers.push(null);S.revealed.push(false);S.idx=S.questions.length-1;
+  }else if(S.idx<S.questions.length-1)S.idx++;
+  renderQ();
+});
+
+$("simpleBtn").addEventListener("click",function(){
+  if(!S||S.mode!=="training")return;
+  const q=S.questions[S.idx];
+  const sx=$("simpleBox");
+  sx.innerHTML=simpleQuestionHtml(q,!!S.revealed[S.idx]);
+  sx.style.display="block";
+  sx.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("prevBtn").addEventListener("click",function(){if(S&&S.idx>0){S.idx--;renderQ();}});
+$("quitBtn").addEventListener("click",function(){stopTimer();S=null;$("quizBox").style.display="none";});
+$("finishBtn").addEventListener("click",function(){finish(false);});
+$("startLevel").addEventListener("click",function(){startSession("level",null,mixedQuestions(15,currentGrade),23);});
+$("startSim").addEventListener("click",function(){
+  startSession("exam",null,mixedQuestions(Number($("simCount").value),currentGrade),Number($("simMinutes").value));
+});
+function finish(timedOut){
+  if(!S||S.finished)return;
+  S.finished=true;stopTimer();
+  const total=S.questions.length;
+  let correct=0;const per={};
+  SECTIONS.forEach(function(s){per[s.id]={total:0,correct:0};});
+  S.questions.forEach(function(q,i){
+    per[q.section].total++;
+    if(S.answers[i]===q.correctIndex){correct++;per[q.section].correct++;}
+  });
+  const pct=Math.round(correct/total*100);
+  const mins=fmtTime((Date.now()-S.startAt)/1000);
+  const isSection=S.mode==="section-level"||S.mode==="section-exam";
+  const title=S.mode==="level"?"🎯 نتيجة تحديد المستوى":
+    S.mode==="section-level"?"🎯 نتيجة اختبار مستوى قسم "+sectionName(S.sectionId)+(S.grade?" — "+GRADE_NAMES[S.grade]:""):
+    S.mode==="section-exam"?"⏱️ نتيجة محاكاة قسم "+sectionName(S.sectionId)+(S.grade?" — "+GRADE_NAMES[S.grade]:""):
+    "⏱️ نتيجة المحاكاة";
+  const est=estimatedScore(S.questions,S.answers);
+  const verdict=pct>=85?"مستوى ممتاز — ركّز على السرعة والدقة.":pct>=70?"مستوى جيد جدًا — عالج الأقسام الأضعف بالتدريب.":pct>=50?"مستوى متوسط — ابدأ بدروس التأسيس ثم تدريب كل قسم.":"تحتاج تأسيسًا — ابدأ بدروس التأسيس قسمًا قسمًا ثم أعد القياس.";
+  let html="<h3 style='margin:0;color:#162c48;font-size:26px'>"+title+"</h3>"+
+   (timedOut?"<p>انتهى الوقت، وسُلّمت إجاباتك تلقائيًا.</p>":"")+
+   "<p style='font-size:22px'><b>نتيجتك: "+correct+" من "+total+" ("+pct+"٪)</b> — الزمن المستغرق "+mins+"</p>"+
+   "<p style='font-size:20px'><b>درجتك التقديرية: "+est+" من 100</b> <span class='note'>(تقديرية تقريبية لمستواك مرجحة بصعوبة الأسئلة، ليست درجة رسمية)</span></p>"+
+   "<p>"+verdict+"</p><h4>التحليل حسب القسم</h4><table><tr><th>القسم</th><th>الصحيح</th><th>النسبة</th><th></th></tr>";
+  SECTIONS.forEach(function(s){
+    const p=per[s.id];if(!p.total)return;
+    const pc=Math.round(p.correct/p.total*100);
+    html+="<tr><td>"+s.name+"</td><td>"+p.correct+" / "+p.total+"</td><td>"+pc+"٪</td>"+
+     "<td><div class='bar'><i style='width:"+pc+"%'></i></div></td></tr>";
+  });
+  html+="</table>";
+  if(isSection){
+    const perTopic={};
+    S.questions.forEach(function(q,i){
+      if(!perTopic[q.topic])perTopic[q.topic]={total:0,correct:0};
+      perTopic[q.topic].total++;
+      if(S.answers[i]===q.correctIndex)perTopic[q.topic].correct++;
+    });
+    const topics=Object.keys(perTopic).sort(function(a,b){
+      return (perTopic[a].correct/perTopic[a].total)-(perTopic[b].correct/perTopic[b].total);});
+    html+="<h4>التحليل حسب موضوعات قسم "+sectionName(S.sectionId)+"</h4><table><tr><th>الموضوع</th><th>الصحيح</th><th>النسبة</th><th></th></tr>";
+    topics.forEach(function(t){
+      const p=perTopic[t],pc=Math.round(p.correct/p.total*100);
+      html+="<tr><td>"+t+"</td><td>"+p.correct+" / "+p.total+"</td><td>"+pc+"٪</td>"+
+       "<td><div class='bar'><i style='width:"+pc+"%'></i></div></td></tr>";
+    });
+    html+="</table><h4>خطتك لرفع درجتك في "+sectionName(S.sectionId)+"</h4><ol>";
+    const weak=topics.filter(function(t){return perTopic[t].correct<perTopic[t].total;}).slice(0,3);
+    if(weak.length){
+      weak.forEach(function(t){
+        html+="<li>راجع درس تأسيس "+sectionName(S.sectionId)+" وركّز على «"+t+"»، ثم تدرّب على القسم حتى تتقنها.</li>";
+      });
+      html+="<li>بعد التدريب أعد "+(S.mode==="section-level"?"اختبار مستوى القسم":"محاكاة القسم")+" وقارن درجتك التقديرية بـ"+est+".</li>";
+    }else{
+      html+="<li>أتقنت موضوعات هذا الاختبار — انتقل لمحاكاة أطول أو للمستوى التالي، وحافظ على السرعة والدقة.</li>";
+    }
+    html+="</ol>";
+  }
+  html+="<h4>مراجعة الأسئلة والحلول</h4>";
+  S.questions.forEach(function(q,i){
+    const ok=S.answers[i]===q.correctIndex;
+    html+="<div class='review'><b>"+(i+1)+". ["+sectionName(q.section)+" — "+q.topic+"] "+(ok?"✅":"❌")+"</b><br>"+
+     q.text.replace(/\n/g,"<br>")+"<br>إجابتك: <b>"+(S.answers[i]===null?"لم تُجب":q.options[S.answers[i]])+"</b> — الصحيحة: <b>"+q.answer+"</b>"+
+     "<ol>"+q.steps.map(function(st){return "<li>"+st+"</li>";}).join("")+"</ol>"+simpleQuestionHtml(q,true)+"</div>";
+  });
+  html+="<div class='controls'><button type='button' class='gold' id='againBtn'>إعادة بنفس النوع</button>"+
+        "<a href='#lessons'><button type='button' class='ghost'>العودة لدروس التأسيس</button></a></div>";
+  const mode=S.mode,secId=S.sectionId,secGrade=S.grade;
+  $("quizBox").style.display="none";
+  const rb=$("resultBox");rb.innerHTML=html;rb.style.display="block";
+  rb.scrollIntoView({behavior:"smooth",block:"start"});
+  $("againBtn").addEventListener("click",function(){
+    if(mode==="section-level"||mode==="section-exam")startSectionTest(mode,secId,secGrade);
+    else if(mode==="level")startSession("level",null,mixedQuestions(15,currentGrade),23);
+    else startSession("exam",null,mixedQuestions(Number($("simCount").value),currentGrade),Number($("simMinutes").value));
+  });
+  S=null;
+}
+if(location.hash==="#level")$("startLevel").focus();
+
+// === فصلي داخل التحصيلي: بوابة رمز فقط، وفتح بملء الشاشة ===
+(function(){
+var overlay=$("tClassroomOverlay"),frame=$("tClassroomFrame");
+var codeEl=$("tGateCode"),nameEl=$("tGateName"),msg=$("tGateMsg");
+if(!overlay||!frame||!codeEl||!nameEl)return;
+var pending=null;
+function showMsg(t){msg.textContent=t;msg.style.display=t?"block":"none";}
+function openClassroom(mode){
+ var code=(codeEl.value||"").trim().toUpperCase(),name=(nameEl.value||"").trim();
+ if(!code){showMsg("أدخل رمز الفصل أولًا — تعطيك إياه معلمك أثير.");codeEl.focus();return;}
+ if(mode!=="teacher"&&!name){showMsg("أدخل اسم الطالب كما سجلته معلمك.");nameEl.focus();return;}
+ showMsg("");pending={mode:mode,code:code,name:name};
+ overlay.classList.remove("hidden");document.body.classList.add("focus-open");
+ if(!frame.getAttribute("src"))frame.src="classroom.html#register";
+ else prefill();
+}
+function prefill(){
+ if(!pending)return;
+ try{var d=frame.contentDocument;if(!d)return;
+  var set=function(id,val){var el=d.getElementById(id);if(el&&val)el.value=val;};
+  if(pending.mode==="teacher"){set("teacherCode",pending.code);var tp=d.getElementById("teacherLoginPass");if(tp)tp.focus();}
+  else{set("regCode",pending.code);set("regName",pending.name);var rp=d.getElementById("regPass");if(rp)rp.focus();}
+  var reg=d.getElementById("register");if(reg)reg.scrollIntoView();
+ }catch(e){}
+}
+frame.addEventListener("load",prefill);
+$("tGateStudentLogin").addEventListener("click",function(){openClassroom("student");});
+$("tGateStudentJoin").addEventListener("click",function(){openClassroom("join");});
+$("tGateTeacherLogin").addEventListener("click",function(){openClassroom("teacher");});
+$("tClassroomClose").addEventListener("click",function(){
+ overlay.classList.add("hidden");document.body.classList.remove("focus-open");
+ var sec=document.getElementById("classroom");if(sec&&sec.scrollIntoView)sec.scrollIntoView({behavior:"smooth"});});
+if(location.hash==="#classroom"){var sec2=document.getElementById("classroom");if(sec2&&sec2.scrollIntoView)sec2.scrollIntoView();codeEl.focus();}
+})();
+</script>
+
+<!-- ATHEER LABS: وضع دون إنترنت © 2026 أثير محمد عبدالله قاسم -->
+<div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;background:#1e3a5f;color:#fff;border:2px solid #b8862b;border-radius:14px;padding:12px 14px;font-family:inherit;line-height:1.8;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<p style="margin:0 0 8px">التدريب العام يعمل دون إنترنت بعد أول تحميل. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت.</p>
+<button id="atheerInstallBtn" hidden style="background:#f3d98b;color:#162c48;border:0;border-radius:10px;padding:8px 16px;font-weight:800;font-family:inherit;cursor:pointer">ثبّت المنصة</button>
+<button id="atheerOfflineClose" style="background:transparent;color:#fff;border:1px solid #dde5ef;border-radius:10px;padding:8px 14px;font-family:inherit;cursor:pointer">حسنًا</button>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('atheerOfflineBar');
+  var installBtn=document.getElementById('atheerInstallBtn');
+  var closeBtn=document.getElementById('atheerOfflineClose');
+  var dismissed=false;
+  try{dismissed=localStorage.getItem('atheer-offline-note-v1')==='1';}catch(e){}
+  if(bar&&!dismissed)bar.hidden=false;
+  if(closeBtn)closeBtn.addEventListener('click',function(){
+    if(bar)bar.hidden=true;
+    try{localStorage.setItem('atheer-offline-note-v1','1');}catch(e){}
+  });
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(ev){
+    ev.preventDefault();deferred=ev;
+    if(bar)bar.hidden=false;
+    if(installBtn)installBtn.hidden=false;
+  });
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){deferred=null;installBtn.hidden=true;});
+  });
+  window.addEventListener('appinstalled',function(){
+    if(installBtn)installBtn.hidden=true;
+  });
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+    var reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(reloaded)return;reloaded=true;location.reload();
+    });
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').then(function(reg){
+        reg.update();
+        window.addEventListener('online',function(){reg.update();});
+      }).catch(function(){/* الصفحة تعمل طبيعيًا دون وضع دون إنترنت */});
+    });
+  }
+})();
+</script>
+</body>
+</html>
