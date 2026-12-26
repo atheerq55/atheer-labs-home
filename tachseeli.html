@@ -3031,5 +3031,153 @@ html[data-atheer-theme=dark] h1,html[data-atheer-theme=dark] h2,html[data-atheer
 html[data-atheer-theme=dark] a{color:#F7EC9B!important}
 html[data-atheer-theme=dark] button,html[data-atheer-theme=dark] .btn{color:#2E2A06!important}
 </style>
+
+<!-- atheer-mydata-v1 -->
+<script>
+
+/* ===== atheer-mydata-v1: per-lab storage separation + «بياناتي وتقدّمي» (qudrat/tachseeli) =====
+   - Storage fully separated per lab: progress / mistakes / favorites / achievement use
+     lab-prefixed keys (atheer-<lab>-...). Legacy shared keys are migrated by copy only.
+   - Auto-save: the labs already persist progress after every answer; this module keeps
+     a per-lab attempts log by diffing the lab's OWN progress totals.
+   - Resume: button re-triggers the existing session-resume banner or scrolls to the quiz.
+   - NEVER touches فصلي/classroom or Supabase keys. No forced registration. */
+(function () {
+  if (window.__atheerMyData) return; window.__atheerMyData = true;
+  var LAB = 'tachseeli', LABNAME = 'معمل التحصيلي رياضيات';
+  var ACCENT = '#8A6D00', ACCENT_TX = '#FFFDE7';
+  var P = 'atheer-' + LAB + '-';
+  var EXACT = [P + 'progress-v1', P + 'progress-v2', P + 'mistakes-v1', P + 'favorites-v1',
+    P + 'laws-v1', P + 'path-v1', P + 'active-session-v1', P + 'attempts-v1', P + 'grade'];
+  var PREFIXES = ['atheer-plan-' + LAB];
+  var LEGACY = { 'atheer-mistakes-v1': P + 'mistakes-v1', 'atheer-favorites-v1': P + 'favorites-v1',
+    'atheer-laws-v1': P + 'laws-v1', 'atheer-path-v1': P + 'path-v1' };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function readJSON(k, d) { try { var v = JSON.parse(lsGet(k)); return v == null ? d : v; } catch (e) { return d; } }
+  /* --- migration: copy legacy shared data into this lab's own keys (legacy kept as archive) --- */
+  Object.keys(LEGACY).forEach(function (oldK) {
+    var newK = LEGACY[oldK];
+    if (lsGet(newK) == null && lsGet(oldK) != null) lsSet(newK, lsGet(oldK));
+  });
+  function labKeys() {
+    var out = [], seen = {};
+    EXACT.forEach(function (k) { if (lsGet(k) != null && !seen[k]) { seen[k] = 1; out.push(k); } });
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && !seen[k] && PREFIXES.some(function (p) { return k.indexOf(p) === 0; })) { seen[k] = 1; out.push(k); }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function totals() {
+    var total = 0, correct = 0;
+    [P + 'progress-v2', P + 'progress-v1'].forEach(function (k) {
+      var pr = readJSON(k, {}), at = (pr && pr.attempts) || {};
+      Object.keys(at).forEach(function (s) { total += (at[s] || {}).total || 0; correct += (at[s] || {}).correct || 0; });
+    });
+    return { total: total, correct: correct };
+  }
+  /* --- attempts log: diff own progress totals (progress itself is saved after every answer) --- */
+  var AK = P + 'attempts-v1';
+  function logAttempts() {
+    var st = readJSON(AK, { lastTotal: -1, lastCorrect: 0, log: [] });
+    var t = totals();
+    if (st.lastTotal < 0) { st.lastTotal = t.total; st.lastCorrect = t.correct; }
+    else if (t.total > st.lastTotal) {
+      st.log.unshift({ t: Date.now(), n: t.total - st.lastTotal, c: t.correct - st.lastCorrect });
+      st.log = st.log.slice(0, 300); st.lastTotal = t.total; st.lastCorrect = t.correct;
+    }
+    lsSet(AK, JSON.stringify(st));
+    return st;
+  }
+  function fmtDate(ts) { try { return new Date(ts).toLocaleString('ar-EG'); } catch (e) { return ''; } }
+  function build() {
+    if (!document.body || document.getElementById('atheerMyData')) return;
+    var t = totals();
+    var mk = readJSON(P + 'mistakes-v1', []); if (!Array.isArray(mk)) mk = [];
+    var fv = readJSON(P + 'favorites-v1', []); if (!Array.isArray(fv)) fv = [];
+    var sec = document.createElement('section');
+    sec.id = 'atheerMyData'; sec.setAttribute('dir', 'rtl');
+    sec.style.cssText = 'max-width:1100px;margin:26px auto;padding:20px 18px;border:2px solid ' + ACCENT + ';border-radius:18px;background:rgba(127,127,127,.07);font:600 16px/1.9 system-ui;color:inherit';
+    sec.innerHTML =
+      '<h2 style="margin:0 0 6px;font-size:22px">💾 بياناتي وتقدّمي — ' + LABNAME + '</h2>' +
+      '<p style="margin:0 0 12px">بيانات هذا المعمل محفوظة على جهازك فقط، ومستقلة تمامًا عن بقية المعامل. تُحفظ تلقائيًا بعد كل إجابة، ولا تحتاج أي تسجيل.' +
+      '<br>إجمالي المحاولات: <b>' + t.total + '</b> · الصحيحة: <b>' + t.correct + '</b> · أخطاء محفوظة: <b>' + mk.length + '</b> · عناصر مفضلة: <b>' + fv.length + '</b></p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button type="button" id="amdResume" style="min-height:52px;padding:10px 18px;border-radius:14px;border:0;background:' + ACCENT + ';color:' + ACCENT_TX + ';font:inherit;cursor:pointer">▶️ استكمال التدريب</button>' +
+      '<button type="button" id="amdLog" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">📋 سجل المحاولات</button>' +
+      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تنزيل نسخة احتياطية</button>' +
+      '<label style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';cursor:pointer;display:inline-flex;align-items:center">⬆️ استعادة نسخة<input type="file" id="amdImport" accept="application/json,.json" style="display:none"></label>' +
+      '<button type="button" id="amdSpace" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">🗂️ إدارة المساحة</button>' +
+      '<button type="button" id="amdClear" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid #B3261E;background:transparent;color:inherit;font:inherit;cursor:pointer">🗑️ مسح بيانات هذا المعمل</button>' +
+      '</div><div id="amdBox" style="margin-top:12px"></div>';
+    document.body.appendChild(sec);
+    var box = sec.querySelector('#amdBox');
+    sec.querySelector('#amdResume').onclick = function () {
+      var b = document.querySelector('#atheerResumeBar button');
+      if (b) { b.click(); return; }
+      var q = document.getElementById('quiz') || document.querySelector('main') || document.body;
+      q.scrollIntoView({ behavior: 'smooth' });
+      box.innerHTML = lsGet(P + 'active-session-v1') ? 'لديك جلسة محفوظة — تابع من حيث توقفت.' : 'لا توجد جلسة اختبار محفوظة حاليًا؛ تقدّمك في التدريب محفوظ ويظهر هنا.';
+    };
+    sec.querySelector('#amdLog').onclick = function () {
+      var st = logAttempts();
+      if (!st.log.length) { box.innerHTML = 'لا توجد محاولات مسجلة بعد في هذا المعمل.'; return; }
+      box.innerHTML = '<b>آخر المحاولات في ' + LABNAME + ':</b>' + st.log.slice(0, 30).map(function (e) {
+        return '<div>• ' + fmtDate(e.t) + ' — أجبت عن ' + e.n + ' سؤالًا (' + e.c + ' صحيحة)</div>';
+      }).join('');
+    };
+    sec.querySelector('#amdExport').onclick = function () {
+      var data = {};
+      labKeys().forEach(function (k) { data[k] = lsGet(k); });
+      var payload = { app: 'ATHEER LABS', kind: 'lab-backup', lab: LAB, exportedAt: new Date().toISOString(), data: data };
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      a.download = 'atheer-' + LAB + '-backup.json'; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    };
+    sec.querySelector('#amdImport').onchange = function (ev) {
+      var f = ev.target.files && ev.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var p = JSON.parse(r.result);
+          if (!p || p.lab !== LAB || !p.data) { box.innerHTML = '⚠️ هذا الملف ليس نسخة احتياطية لهذا المعمل.'; return; }
+          Object.keys(p.data).forEach(function (k) {
+            if (EXACT.indexOf(k) >= 0 || PREFIXES.some(function (x) { return k.indexOf(x) === 0; })) lsSet(k, p.data[k]);
+          });
+          box.innerHTML = '✅ تمت الاستعادة. تُحدّث الصفحة الآن…';
+          setTimeout(function () { location.reload(); }, 900);
+        } catch (e) { box.innerHTML = '⚠️ تعذّرت قراءة الملف.'; }
+      };
+      r.readAsText(f);
+    };
+    sec.querySelector('#amdSpace').onclick = function () {
+      var bytes = 0; labKeys().forEach(function (k) { bytes += (k.length + (lsGet(k) || '').length) * 2; });
+      var msg = 'مساحة بيانات ' + LABNAME + ' على هذا الجهاز: نحو ' + Math.max(1, Math.round(bytes / 1024)) + ' كيلوبايت.';
+      if (navigator.storage && navigator.storage.estimate) {
+        navigator.storage.estimate().then(function (e) {
+          box.innerHTML = msg + '<br>إجمالي ما تستخدمه المنصة على هذا المتصفح: نحو ' + Math.round((e.usage || 0) / 1024) + ' كيلوبايت.';
+        }, function () { box.innerHTML = msg; });
+      } else box.innerHTML = msg;
+    };
+    sec.querySelector('#amdClear').onclick = function () {
+      if (!window.confirm('سيتم مسح بيانات ' + LABNAME + ' فقط من هذا الجهاز (التقدم والأخطاء والمفضلة وسجل المحاولات). بقية المعامل لن تتأثر. متابعة؟')) return;
+      labKeys().forEach(lsDel);
+      box.innerHTML = 'تم مسح بيانات هذا المعمل. تُحدّث الصفحة الآن…';
+      setTimeout(function () { location.reload(); }, 900);
+    };
+  }
+  logAttempts();
+  setInterval(logAttempts, 3000);
+  window.addEventListener('beforeunload', logAttempts);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  setInterval(build, 4000);
+})();
+
+</script>
 </body>
 </html>
