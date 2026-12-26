@@ -881,6 +881,56 @@ function score(q,entry){
  });
  return s;
 }
+
+/* atheer-visitor-fix: solve the ENTERED question itself, step by step, with the
+   student's own numbers — shown first, before the general rule. */
+var ATHEER_DIG='en';
+function sPrep(q){return String(q||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/٪/g,'%').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');}
+function sFmt(n){if(!isFinite(n))return '—';var r=Math.round(n*1000)/1000;return String(r);}
+function sGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+function sDigits(s){if(ATHEER_DIG!=='ar')return s;return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}).replace(/\./g,'٫');}
+function sNums(t){var m=t.match(/\d+(?:\.\d+)?/g);return m?m.map(Number):[];}
+function solveEntered(q){
+ var t=sPrep(q), out=null, m, nums=sNums(t);
+ /* 1) linear equation aس ± b = c / س ± b = c / aس = c (س or x) */
+ m=t.match(/(\d+(?:\.\d+)?)\s*[سx]\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*(\d+(?:\.\d+)?)/);
+ if(m){var a=+m[1],sg=m[2],b=+m[3],c=+m[4],rhs=sg==='+'?c-b:c+b,x=rhs/a;
+   out='معادلتك: '+sFmt(a)+'س '+sg+' '+sFmt(b)+' = '+sFmt(c)+'.<br>١) انقل '+sFmt(b)+' للطرف الآخر بعكس الإشارة: '+sFmt(a)+'س = '+sFmt(c)+' '+(sg==='+'?'−':'+')+' '+sFmt(b)+' = '+sFmt(rhs)+'.<br>٢) اقسم الطرفين على '+sFmt(a)+': س = '+sFmt(rhs)+' ÷ '+sFmt(a)+' = <b>'+sFmt(x)+'</b>.<br>تحقق: '+sFmt(a)+' × '+sFmt(x)+' '+sg+' '+sFmt(b)+' = '+sFmt(a*x+(sg==='+'?b:-b))+' ✓';}
+ if(!out){m=t.match(/[سx]\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*(\d+(?:\.\d+)?)/);
+  if(m){var sg2=m[1],b2=+m[2],c2=+m[3],x2=sg2==='+'?c2-b2:c2+b2;
+   out='معادلتك: س '+sg2+' '+sFmt(b2)+' = '+sFmt(c2)+'.<br>١) انقل '+sFmt(b2)+' بعكس الإشارة: س = '+sFmt(c2)+' '+(sg2==='+'?'−':'+')+' '+sFmt(b2)+' = <b>'+sFmt(x2)+'</b>.<br>تحقق بالتعويض في المعادلة الأصلية ✓';}}
+ if(!out){m=t.match(/(\d+(?:\.\d+)?)\s*[سx]\s*=\s*(\d+(?:\.\d+)?)/);
+  if(m){var a3=+m[1],c3=+m[2];out='معادلتك: '+sFmt(a3)+'س = '+sFmt(c3)+'.<br>اقسم الطرفين على '+sFmt(a3)+': س = '+sFmt(c3)+' ÷ '+sFmt(a3)+' = <b>'+sFmt(c3/a3)+'</b>.';}}
+ /* 2) discount: price + percent */
+ if(!out&&/خصم|تخفيض/.test(t)){var pm=t.match(/(\d+(?:\.\d+)?)\s*%/);var others=nums.filter(function(n){return !pm||n!==+pm[1];});
+  if(pm&&others.length){var price=Math.max.apply(null,others),pct=+pm[1],disc=price*pct/100;
+   out='سعرك '+sFmt(price)+' والخصم '+sFmt(pct)+'%.<br>١) قيمة الخصم = '+sFmt(price)+' × '+sFmt(pct)+' ÷ ١٠٠ = '+sFmt(disc)+'.<br>٢) السعر بعد الخصم = '+sFmt(price)+' − '+sFmt(disc)+' = <b>'+sFmt(price-disc)+'</b>.';}}
+ /* 3) percent of a number */
+ if(!out){m=t.match(/(\d+(?:\.\d+)?)\s*%\s*من\s*(\d+(?:\.\d+)?)/);
+  if(m){var p2=+m[1],w=+m[2];out=sFmt(p2)+'% من '+sFmt(w)+' بنفس أرقامك:<br>١) '+sFmt(p2)+'% تعني '+sFmt(p2)+' ÷ ١٠٠ = '+sFmt(p2/100)+'.<br>٢) '+sFmt(p2/100)+' × '+sFmt(w)+' = <b>'+sFmt(p2/100*w)+'</b>.';}}
+ /* 4) what percent is X of Y */
+ if(!out&&/نسبه/.test(t)&&nums.length>=2){var x4=nums[0],y4=nums[1];
+  out='النسبة المئوية لـ'+sFmt(x4)+' من '+sFmt(y4)+':<br>١) اقسم الجزء على الكل: '+sFmt(x4)+' ÷ '+sFmt(y4)+' = '+sFmt(x4/y4)+'.<br>٢) اضرب في ١٠٠: = <b>'+sFmt(x4/y4*100)+'%</b>.';}
+ /* 5) average of the entered numbers */
+ if(!out&&/متوسط|معدل|وسط حسابي/.test(t)&&nums.length>=2){var sum=nums.reduce(function(s2,n){return s2+n;},0);
+  out='أرقامك: '+nums.map(sFmt).join(' ، ')+'.<br>١) المجموع = '+nums.map(sFmt).join(' + ')+' = '+sFmt(sum)+'.<br>٢) المتوسط = المجموع ÷ العدد = '+sFmt(sum)+' ÷ '+nums.length+' = <b>'+sFmt(sum/nums.length)+'</b>.';}
+ /* 6) fraction add/subtract */
+ if(!out){m=t.match(/(\d+)\s*\/\s*(\d+)\s*([+\-])\s*(\d+)\s*\/\s*(\d+)/);
+  if(m){var A=+m[1],B=+m[2],op=m[3],C=+m[4],D=+m[5],den=B*D,n1=A*D,n2=C*B,res=op==='+'?n1+n2:n1-n2,g=sGcd(res,den);
+   out='كسراك: '+sFmt(A)+'/'+sFmt(B)+' '+op+' '+sFmt(C)+'/'+sFmt(D)+'.<br>١) وحّد المقامات إلى '+sFmt(den)+': تصبح '+sFmt(n1)+'/'+sFmt(den)+' '+op+' '+sFmt(n2)+'/'+sFmt(den)+'.<br>٢) الناتج = '+sFmt(res)+'/'+sFmt(den)+(g>1?' = بعد التبسيط <b>'+sFmt(res/g)+'/'+sFmt(den/g)+'</b>':'')+'.';}}
+ /* 7) sequence next term */
+ if(!out&&/متتابع|التالي|النمط/.test(t)&&nums.length>=3){var d1=nums[1]-nums[0],d2=nums[2]-nums[1];
+  if(d1===d2){out='متتابعتك: '+nums.map(sFmt).join(' ، ')+'.<br>الفرق ثابت = '+sFmt(d1)+'، إذن الحد التالي = '+sFmt(nums[nums.length-1])+' + '+sFmt(d1)+' = <b>'+sFmt(nums[nums.length-1]+d1)+'</b>.';}
+  else if(nums[0]&&nums[2]&&nums[1]/nums[0]===nums[2]/nums[1]){var rr=nums[1]/nums[0];out='متتابعتك: '+nums.map(sFmt).join(' ، ')+'.<br>النسبة ثابتة = ×'+sFmt(rr)+'، إذن الحد التالي = '+sFmt(nums[nums.length-1])+' × '+sFmt(rr)+' = <b>'+sFmt(nums[nums.length-1]*rr)+'</b>.';}}
+ /* 8) rectangle area/perimeter */
+ if(!out&&/مستطيل/.test(t)&&nums.length>=2){var L=nums[0],W=nums[1];
+  out='مستطيلك طوله '+sFmt(L)+' وعرضه '+sFmt(W)+':<br>المساحة = الطول × العرض = '+sFmt(L)+' × '+sFmt(W)+' = <b>'+sFmt(L*W)+'</b>.<br>المحيط = ٢ × (الطول + العرض) = ٢ × '+sFmt(L+W)+' = <b>'+sFmt(2*(L+W))+'</b>.';}
+ /* 9) speed = distance / time */
+ if(!out&&/سرعه/.test(t)&&nums.length>=2){var dist=nums[0],time=nums[1];
+  if(time){out='مسافتك '+sFmt(dist)+' وزمنك '+sFmt(time)+':<br>السرعة = المسافة ÷ الزمن = '+sFmt(dist)+' ÷ '+sFmt(time)+' = <b>'+sFmt(dist/time)+'</b> (بوحدة المسافة لكل وحدة زمن).';}}
+ return out?sDigits(out):null;
+}
+
 function arithmetic(q){
  var t=norm(q).replace(/٪/g,'%');
  var m=t.match(/(\d+(?:\.\d+)?)\s*%\s*من\s*(\d+(?:\.\d+)?)/);
@@ -899,16 +949,17 @@ function explain(){
  var all=KB.concat(domLessons());
  var ranked=all.map(function(e){return [score(q,e),e];}).sort(function(a,b){return b[0]-a[0];});
  var arith=arithmetic(q);
+ var solved=solveEntered(q);
  if(/%|٪/.test(q)){var pi=all.findIndex(function(e){return /مئوية|Percentages/.test(e[0]);});if(pi>-1)ranked.unshift([99,all[pi]]);}
  var html='', speech='';
  if(ranked.length&&ranked[0][0]>=3){
    var e=ranked[0][1];
-   html='<h3>🧩 '+e[0]+'</h3><p>'+e[2]+'</p>'+(arith?'<p><b>سؤالك بالأرقام:</b> '+arith+'</p>':'')+'<p><b>طريقة أسهل:</b> '+e[3]+'</p>';
-   speech=e[0]+'. '+e[2]+(arith?' '+arith:'')+' طريقة أسهل: '+e[3];
+   html=(solved?'<h3>✍️ سؤالك نفسه — خطوة بخطوة</h3><p>'+solved+'</p>':'')+'<h3>🧩 '+e[0]+'</h3><p>'+e[2]+'</p>'+(!solved&&arith?'<p><b>سؤالك بالأرقام:</b> '+arith+'</p>':'')+'<p><b>طريقة أسهل:</b> '+e[3]+'</p>';
+   speech=(solved?'سؤالك نفسه: '+solved.replace(/<[^>]+>/g,'')+' ':'')+e[0]+'. '+e[2]+(!solved&&arith?' '+arith:'')+' طريقة أسهل: '+e[3];
  }else{
    var near=ranked.length?ranked[0][1][0]:'دروس التأسيس';
-   html='<h3>🧩 طريقة التفكير</h3><p>لم أجد درسًا مطابقًا تمامًا لسؤالك في هذا المعمل، فابدأ هكذا: ١) حدّد المعطيات والمطلوب بدقة. ٢) ابحث عن القانون أو الفكرة التي تربطهما. ٣) عوّض خطوة خطوة دون استعجال. ٤) تحقق من الناتج بالتعويض أو التقدير.</p>'+(arith?'<p><b>سؤالك بالأرقام:</b> '+arith+'</p>':'')+'<p><b>أقرب درس في المعمل:</b> '+near+' — راجعه ثم تدرّب على أسئلته.</p>';
-   speech='طريقة التفكير: حدد المعطيات والمطلوب، ثم ابحث عن القانون الذي يربطهما، وعوض خطوة خطوة، وتحقق من الناتج.'+(arith?' '+arith:'')+' أقرب درس في المعمل: '+near;
+   html=(solved?'<h3>✍️ سؤالك نفسه — خطوة بخطوة</h3><p>'+solved+'</p>':'')+'<h3>🧩 طريقة التفكير</h3><p>لم أجد درسًا مطابقًا تمامًا لسؤالك في هذا المعمل، فابدأ هكذا: ١) حدّد المعطيات والمطلوب بدقة. ٢) ابحث عن القانون أو الفكرة التي تربطهما. ٣) عوّض خطوة خطوة دون استعجال. ٤) تحقق من الناتج بالتعويض أو التقدير.</p>'+(!solved&&arith?'<p><b>سؤالك بالأرقام:</b> '+arith+'</p>':'')+'<p><b>أقرب درس في المعمل:</b> '+near+' — راجعه ثم تدرّب على أسئلته.</p>';
+   speech=(solved?'سؤالك نفسه: '+solved.replace(/<[^>]+>/g,'')+' ':'')+'طريقة التفكير: حدد المعطيات والمطلوب، ثم ابحث عن القانون الذي يربطهما، وعوض خطوة خطوة، وتحقق من الناتج.'+(!solved&&arith?' '+arith:'')+' أقرب درس في المعمل: '+near;
  }
  box.innerHTML=html; box.style.display='block'; lastAnswer=speech;
 }
