@@ -147,7 +147,7 @@ button:active,.btn:active{filter:brightness(.94)}
 button:disabled,.btn:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.3)}
 .opt,.choice{background:var(--lab-soft)!important;color:var(--lab-text)!important;border:2px solid var(--lab-border)!important;border-radius:12px}
 .opt:hover,.choice:hover{border-color:var(--lab-accent)!important}
-.opt.correct,.choice.correct,.correct{background:#E6F5EC!important;border-color:var(--lab-success)!important;color:#14532D!important}
+.opt.correct,.choice.correct,.correct,.opt.right{background:#CDEEDD!important;border-color:#1E7D46!important;color:#0B3D22!important;box-shadow:inset 0 0 0 2px #1E7D46}
 .opt.wrong,.choice.wrong,.wrong{background:#FDECEC!important;border-color:var(--lab-error)!important;color:#7A1610!important}
 input,select,textarea{background:#fff;color:var(--lab-text);border:1.5px solid var(--lab-border)!important;border-radius:10px}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--lab-accent);outline-offset:1px;border-color:var(--lab-primary)!important}
@@ -402,25 +402,41 @@ pre{overflow-x:auto!important}
  .q-text,.question,[class*=question]{font-size:1.16rem!important}
 }
 @media print{body{font-size:12pt!important}}
-</style><style id="atheer-tachfix-v2">/* header: light lemon gradient bg: all header text dark and readable, day and night */header .name{color:#4A3F0A!important}header h1{color:#4A3F0A!important}header p{color:#4A3F0A!important}header .logo{color:#66590C!important;border-color:#66590C!important;background:rgba(255,255,255,.35)!important}/* quick-training banner: light lemon section, dark text, horizontal full buttons */.live-banner{background:#FEF9D2!important;border:3px solid #DCC84E!important;color:#2E2A06!important}.live-banner h2{color:#66590C!important}.live-banner p,.live-banner .live-best{color:#2E2A06!important}.live-banner .row{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px!important;justify-content:center!important}.live-banner .live-btn{width:auto!important;flex:1 1 230px!important;max-width:100%!important;white-space:normal!important;writing-mode:horizontal-tb!important;min-height:56px!important;background:#F7EC9B!important;color:#3F3607!important;border:2px solid #B7A521!important}.live-banner .live-btn.ghost{background:#FFFFFF!important;color:#66590C!important}/* dark mode: banner dark lemon-brown with light text; header stays light with dark text */html[data-atheer-theme=dark] .live-banner{background:#3B360F!important;color:#FEF9D2!important}html[data-atheer-theme=dark] .live-banner h2{color:#F7EC9B!important}html[data-atheer-theme=dark] .live-banner p,html[data-atheer-theme=dark] .live-banner .live-best{color:#FEF9D2!important}html[data-atheer-theme=dark] .live-banner .live-btn{background:#F7EC9B!important;color:#3F3607!important}html[data-atheer-theme=dark] .live-banner .live-btn.ghost{background:transparent!important;color:#F7EC9B!important;border-color:#F7EC9B!important}</style></head>
+</style><style id="atheer-tachfix-v2">/* header: light lemon gradient bg: all header text dark and readable, day and night */header .name{color:#4A3F0A!important}header h1{color:#4A3F0A!important}header p{color:#4A3F0A!important}header .logo{color:#66590C!important;border-color:#66590C!important;background:rgba(255,255,255,.35)!important}/* quick-training banner: light lemon section, dark text, horizontal full buttons */.live-banner{background:#FEF9D2!important;border:3px solid #DCC84E!important;color:#2E2A06!important}.live-banner h2{color:#66590C!important}.live-banner p,.live-banner .live-best{color:#2E2A06!important}.live-banner .row{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px!important;justify-content:center!important}.live-banner .live-btn{width:auto!important;flex:1 1 230px!important;max-width:100%!important;white-space:normal!important;writing-mode:horizontal-tb!important;min-height:56px!important;background:#F7EC9B!important;color:#3F3607!important;border:2px solid #B7A521!important}.live-banner .live-btn.ghost{background:#FFFFFF!important;color:#66590C!important}/* dark mode: banner dark lemon-brown with light text; header stays light with dark text */html[data-atheer-theme=dark] .live-banner{background:#3B360F!important;color:#FEF9D2!important}html[data-atheer-theme=dark] .live-banner h2{color:#F7EC9B!important}html[data-atheer-theme=dark] .live-banner p,html[data-atheer-theme=dark] .live-banner .live-best{color:#FEF9D2!important}html[data-atheer-theme=dark] .live-banner .live-btn{background:#F7EC9B!important;color:#3F3607!important}html[data-atheer-theme=dark] .live-banner .live-btn.ghost{background:transparent!important;color:#F7EC9B!important;border-color:#F7EC9B!important}</style><style id="atheer-fix-20261226">
+.secnav{flex-wrap:wrap!important;white-space:normal!important;overflow-x:visible!important}
+section[id],h2[id],div[id]{scroll-margin-top:96px}
+.opt.right{background:#CDEEDD!important;border-color:#1E7D46!important;color:#0B3D22!important;box-shadow:inset 0 0 0 2px #1E7D46}
+.opt.wrong{background:#FDECEC!important;border-color:#B3261E!important;color:#7A1610!important}
+html[data-atheer-theme=dark] header{background:#3B360F!important;color:#FEF9D2!important}
+html[data-atheer-theme=dark] header h1,html[data-atheer-theme=dark] header p{color:#FEF9D2!important}
+html[data-atheer-theme=dark] a{color:#F7EC9B!important}
+html[data-atheer-theme=dark] .card a,html[data-atheer-theme=dark] section a{color:#F7EC9B!important}
+html[data-atheer-theme=dark] #qText,html[data-atheer-theme=dark] .qtext{color:#FEF9D2!important}
+html[data-atheer-theme=dark] #feedback,html[data-atheer-theme=dark] .simple-box,html[data-atheer-theme=dark] .atheer-smart,html[data-atheer-theme=dark] .atheer-path,html[data-atheer-theme=dark] .atheer-lpc,html[data-atheer-theme=dark] .atheer-level,html[data-atheer-theme=dark] .atheer-found,html[data-atheer-theme=dark] .atheer-benefit,html[data-atheer-theme=dark] .gate{background:#FEF9D2!important;color:#2E2A06!important}
+html[data-atheer-theme=dark] #feedback p,html[data-atheer-theme=dark] #feedback li,html[data-atheer-theme=dark] .simple-box p,html[data-atheer-theme=dark] .simple-box li,html[data-atheer-theme=dark] .atheer-smart p,html[data-atheer-theme=dark] .atheer-smart h2,html[data-atheer-theme=dark] .atheer-path p,html[data-atheer-theme=dark] .atheer-path span,html[data-atheer-theme=dark] .atheer-path h2,html[data-atheer-theme=dark] .atheer-lpc p,html[data-atheer-theme=dark] .atheer-lpc h2,html[data-atheer-theme=dark] .atheer-level p,html[data-atheer-theme=dark] .atheer-level h2,html[data-atheer-theme=dark] .atheer-found p,html[data-atheer-theme=dark] .atheer-found h2,html[data-atheer-theme=dark] .gate label,html[data-atheer-theme=dark] .gate p,html[data-atheer-theme=dark] .gate h3{color:#2E2A06!important}
+html[data-atheer-theme=dark] .opt{background:#FEF9D2!important;color:#2E2A06!important}
+html[data-atheer-theme=dark] .opt.right{background:#CDEEDD!important;color:#0B3D22!important;border-color:#1E7D46!important}
+html[data-atheer-theme=dark] .opt.wrong{background:#FDECEC!important;color:#7A1610!important;border-color:#B3261E!important}
+html[data-atheer-theme=dark] .sec,html[data-atheer-theme=dark] .sec small{color:#F7EC9B!important}
+</style></head>
 <body>
 <header>
-<div class="logo" aria-label="شعار ATHEER LABS">ATHEER LABS</div>
+<div class="logo" style="display:inline-flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:none;padding:0"><img class="brand-logo" src="https://atheerq55.github.io/atheer-python-lab/icon-192.png" alt="شعار ATHEER LABS" width="192" height="192" decoding="async"><span style="border:2px solid #F2E394;border-radius:14px;padding:6px 22px;background:rgba(255,255,255,.35)">ATHEER LABS</span></div>
 <div class="lab-hero-icon" aria-hidden="true"><img class="lab3d" src="data:image/webp;base64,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" alt="" aria-hidden="true" width="260" loading="lazy" decoding="async"></div><h1>معمل التحصيلي رياضيات</h1><div style="display:inline-block;background:#F0E08A;color:#66590C;font-weight:800;border-radius:999px;padding:4px 14px;margin:6px auto;font-size:.95rem">نسخة تجريبية · ATHEER LABS Beta 1.0</div>
 <div class="name">أثير محمد عبدالله قاسم</div>
 <p>تأسيس قصير واضح، وتمارين أصلية مولّدة بقوالب من منهج رياضيات الثانوي — بخيارات وحل خطوة بخطوة وتغذية فورية ومؤقّت، وتحديد مستوى ومحاكاة بتحليل حسب القسم. مفتوح للجميع دون تسجيل.</p>
 <nav class="top" aria-label="روابط المنصة">
 <a href="https://atheer-labs.com/">🏠 الرئيسية</a>
-<a href="qudrat.html">🧮 معمل القدرات الكمي</a>
+<a href="https://atheer-labs.com/qudrat.html">🧮 معمل القدرات الكمي</a>
 <a href="#lessons">📚 دروس التأسيس</a>
 <a href="#level">🎯 تحديد المستوى</a>
 <a href="#exam">⏱️ المحاكاة</a>
 <a href="#classroom">🚪 الانضمام للفصل</a>
 </nav>
+<p style="margin:0;text-align:center"><button type="button" id="atheerGuideBtn">📖 دليل الاستخدام والمميزات</button></p>
 </header>
 
 <main>
-<div class="card gold" style="text-align:center"><a href="#classroom" style="display:inline-block;background:#F0E08A;color:#3F3607;text-decoration:none;padding:14px 28px;border-radius:14px;font-weight:800;font-size:1.15rem">🚪 الانضمام للفصل</a><p class="note" style="margin:8px 0 0">فصلي داخل هذا المعمل: حصص مباشرة وتنبيهات وتمارين من أثير، برمز الفصل فقط. التدريب والمذاكرة وتحديد المستوى والمحاكاة مفتوحة للجميع دون تسجيل.</p></div>
 <h2 class="sec" id="lessons">أقسام المنهج ودروس التأسيس<small>اقرأ الدرس القصير أولًا، ثم تدرّب على أسئلة مولّدة جديدة في كل مرة — لا أسئلة منسوخة من أي تجميعات.</small></h2>
 <div class="levels" id="levelPicker" role="group" aria-label="اختيار المستوى الدراسي">
 <button type="button" data-grade="0">🌐 كل المستويات</button>
@@ -431,7 +447,7 @@ pre{overflow-x:auto!important}
 <p class="level-note" id="levelNote"></p>
 <div class="grid" id="sectionGrid"></div>
 
-<h2 class="sec" id="level">تحديد المستوى<small>15 سؤالًا مختلطًا (3 من كل قسم) بمؤقّت جلسة، ثم نتيجة وتحليل حسب القسم يبيّن أين تركّز.</small></h2>
+<h2 class="sec" id="level">تحديد المستوى<small>15 سؤالًا مختلطًا موزعة بالتناوب على أقسام مستواك الدراسي المختار (عند «كل المستويات»: 3 من كل قسم من الأقسام الخمسة) بمؤقّت جلسة، ثم نتيجة وتحليل حسب القسم يبيّن أين تركّز.</small></h2>
 <div class="card gold">
 <p>ابدأ دون مراجعة سريعة قبله حتى تعكس النتيجة مستواك الحقيقي، ثم راجع حلول الأسئلة بعد الانتهاء خطوة بخطوة.</p>
 <button type="button" class="gold" id="startLevel">🎯 ابدأ تحديد المستوى (15 سؤالًا)</button>
@@ -476,7 +492,7 @@ pre{overflow-x:auto!important}
 <input id="tGateCode" dir="ltr" placeholder="ATH-XXXXXX" autocomplete="off">
 <label for="tGateName">اسم الطالب (لدخول الطالب أو انضمامه)</label>
 <input id="tGateName" placeholder="مثال: محمد أحمد" autocomplete="name">
-<p class="note">كلمة المرور تُدخلها داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ هنا ولا تمر بالرابط. انضمام الطالب الجديد يبقى بانتظار موافقة المعلم، ولا تظهر أي بيانات طلاب قبل تسجيل الدخول.</p>
+<p class="note">كلمة المرور تُدخلها داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ هنا ولا تمر بالرابط. انضمام الطالب الجديد يبقى بانتظار موافقة المعلم، ولا تظهر أي بيانات طلاب قبل تسجيل الدخول. إذا سجلت دخولك طالبًا في فصلي وبقيت جلستك في هذا المتصفح، تُرسل نتيجة إتمام التدريب أو المحاكاة أو تحديد المستوى إلى سجل فصلي؛ ودون جلسة فصلي يبقى تقدمك على جهازك فقط ولا يصل إلى المعلم.</p>
 <div class="gate-actions">
 <button class="gold" id="tGateStudentLogin" type="button">🎓 دخول الطالب</button>
 <button id="tGateStudentJoin" type="button">✍️ انضمام طالب جديد</button>
@@ -502,7 +518,6 @@ pre{overflow-x:auto!important}
 <button type="button" id="planMake">اصنع خطتي</button>
 <div id="planBox" style="margin-top:12px"></div>
 </section>
-<script>try{if(!localStorage.getItem('atheer-tachseeli-mistakes-v1')){var _lg=localStorage.getItem('atheer-mistakes-v1');if(_lg)localStorage.setItem('atheer-tachseeli-mistakes-v1',_lg);}}catch(e){}</script>
 <script>
 (function(){
 var TOPICS=["الجبر","الهندسة","حساب المثلثات","التفاضل والتكامل","الإحصاء والاحتمال"];var LAB="tachseeli";
@@ -576,12 +591,20 @@ document.getElementById('printHw').onclick=function(){
  var body=items.map(function(it,i){return '<div style="page-break-inside:avoid;margin:18px 0"><p><b>'+(i+1)+'.</b> '+it.q+'</p>'+it.svg+'<p>'+it.options.map(function(o,j){return '○ '+o}).join('&nbsp;&nbsp;&nbsp;')+'</p><p>الحل: ______________________</p></div>'}).join('');
  var keyHtml=key?'<div style="page-break-before:always"><h2>مفتاح الإجابة — للمعلم فقط</h2>'+items.map(function(it,i){return '<p>'+(i+1)+'. '+it.answer+' — '+it.exp+'</p>'}).join('')+'</div>':'';
  var w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
- w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+body+keyHtml+'<p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button></body></html>');
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+body+keyHtml+'<p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button><script>window.__atheerSyncOnly=true;<\/script><script src="atheer-sync.js" data-lab="tachseeli"><\/script></body></html>');
  w.document.close();w.focus();
 };
 window.__ideas2={genShape:genShape,topics:TOPICS};
 })();
 </script>
+<script>
+(function(){function go(id){if(!id)return;var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function fromHash(){try{go(decodeURIComponent((location.hash||'').slice(1)))}catch(e){}}
+window.addEventListener('load',function(){setTimeout(fromHash,60);setTimeout(fromHash,500);setTimeout(fromHash,1200)});
+window.addEventListener('hashchange',fromHash);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);setTimeout(function(){go(id)},80)});})();
+</script>
+
 
 <script>
 /* ===== 🔥 تدريب سريع — ATHEER LABS: تدريب بسلسلة ونقاط ===== */
@@ -759,7 +782,7 @@ function answerLive(i,btn){
  var nx=document.getElementById("liveNext");
  nx.textContent=S.idx+1>=S.qs.length?"عرض النتيجة 🏁":"السؤال التالي ➡";
  nx.style.display="";
- if(ok)setTimeout(function(){if(S&&!S.done&&S.locked)nextQ()},1400);
+ if(ok){var _s=S,_i=S.idx;setTimeout(function(){if(S===_s&&!S.done&&S.locked&&S.idx===_i)nextQ()},1400);}
 }
 function nextQ(){
  if(!S||S.done)return;
@@ -860,7 +883,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </section>
 <script>
 (function(){
-var KB=[["ميل الخط المستقيم", "ميل خط مستقيم slope انحدار", "الميل m = (y2 − y1) ÷ (x2 − x1). مثال: عبر النقطتين (1،2) و(3،6): m = (6−2) ÷ (3−1) = 2.", "رتّب النقاط: فرق الصادات على فرق السينات بنفس الترتيب."], ["القانون العام للمعادلة التربيعية", "معادله تربيعيه قانون عام جذور quadratic مميز", "القانون العام: x = (−b ± √(b² − 4ac)) ÷ (2a)، والمميّز هو b² − 4ac: إن كان موجبًا فجذران حقيقيان مختلفان، وإن كان صفرًا فجذر حقيقي مكرر، وإن كان سالبًا فلا جذور حقيقية.", "حدّد a وb وc بإشاراتها قبل التعويض."], ["نظرية فيثاغورس", "فيثاغورس وتر مثلث قائم hypotenuse", "في المثلث القائم: c² = a² + b² حيث c طول الوتر. مثال: قائمتان 3 و4 تعطيان وترًا 5.", "الوتر هو أطول ضلع ومقابل للزاوية القائمة."], ["النسب المثلثية", "مثلثات جا جتا ظا sin cos tan زاويه", "في المثلث القائم: sin = المقابل ÷ الوتر، وcos = المجاور ÷ الوتر، وtan = المقابل ÷ المجاور.", "ارسم المثلث وسمِّ المقابل والمجاور بالنسبة للزاوية."], ["قواعد الاشتقاق", "مشتقه تفاضل اشتقاق derivative", "مشتقة القوة: d/dx (x^n) = n·x^(n−1). مثال: مشتقة x³ هي 3x²، ومشتقة الثابت تساوي صفرًا.", "أنزل الأس واضرب، ثم نقص الأس واحدًا."], ["قواعد التكامل", "تكامل integral مساحه تحت منحنى", "تكامل القوة: ∫x^n dx = x^(n+1) ÷ (n+1) + C، بشرط n ≠ −1. مثال: ∫x² dx = x³/3 + C.", "زد الأس واحدًا واقسم عليه، ولا تنسَ +C."], ["المتوسط والوسيط", "متوسط وسيط منوال احصاء mean median mode", "المتوسط = مجموع القيم ÷ عددها. الوسيط هو القيمة الوسطى بعد ترتيب القيم.", "رتّب القيم أولًا قبل إيجاد الوسيط."], ["الاحتمال", "احتمال probability فرصه حدث", "احتمال حدث = عدد النواتج المناسبة ÷ عدد النواتج الكلية. مثال: ظهور عدد زوجي عند رمي نرد = 3/6 = 1/2.", "عدّ كل الحالات الممكنة أولًا."], ["قوانين الدائرة", "دائره محيط مساحه نصف قطر circle radius", "مساحة الدائرة = πr²، ومحيطها = 2πr، حيث r نصف القطر.", "انتبه: القطر = ضعف نصف القطر."], ["المتتابعات", "متتابعه حسابيه هندسيه sequence حد عام", "الحد النوني للحسابية: a_n = a_1 + (n−1)d. وللهندسية: a_n = a_1 × r^(n−1).", "فرق ثابت = حسابية، ونسبة ثابتة = هندسية."], ["اللوغاريتمات", "لوغاريتم log اسس", "log_أ(س) = ص تعني أ^ص = س، بشرط أن يكون الأساس أ موجبًا ولا يساوي 1، وأن تكون س موجبة. مثال: log_2(8) = 3 لأن 2³ = 8.", "حوّل اللوغاريتم لصورة أسية لتفهمه."], ["الدوال والمجال", "داله مجال مدى function domain range", "المجال هو قيم x المسموحة: لا قسمة على صفر، ولا جذر تربيعي لعدد سالب في الأعداد الحقيقية.", "ابحث عن القيم الممنوعة أولًا."], ["المصفوفات", "مصفوفه مصفوفات محدد matrix determinant معكوس", "محدد المصفوفة [[a,b],[c,d]] يساوي ad − bc. ضرب المصفوفات: صف في عمود.", "تأكد من توافق الأبعاد قبل الضرب."], ["المتجهات", "متجه متجهات vector مقدار اتجاه", "طول المتجه v = (x, y) هو |v| = √(x² + y²). جمع المتجهات بجمع المركبات المتناظرة.", "المركبة الأفقية مع الأفقية، والرأسية مع الرأسية."], ["النسب المئوية", "نسبه مئويه خصم زياده percent", "النسبة المئوية = (الجزء ÷ الكل) × 100. مثال: 30% من 200 تساوي 60.", "حدّد الجزء والكل قبل الحساب."]];
+var KB=[["Slope of a line", "ميل خط مستقيم slope انحدار", "Formulas in English: Slope m = (y2 - y1) / (x2 - x1). Example: through (1,2) and (3,6), m = (6-2)/(3-1) = 2.", "رتب النقاط: فرق الصادات على فرق السينات بنفس الترتيب."], ["Quadratic formula", "معادله تربيعيه قانون عام جذور quadratic مميز", "Formulas in English: x = (-b ± √(b² - 4ac)) / (2a), and the discriminant is b² - 4ac.", "حدّد a وb وc بإشاراتها قبل التعويض."], ["Pythagorean theorem", "فيثاغورس وتر مثلث قائم hypotenuse", "Formulas in English: c² = a² + b², where c is the hypotenuse. Example: legs 3 and 4 give hypotenuse 5.", "الوتر هو أطول ضلع ومقابل للزاوية القائمة."], ["Trigonometry ratios", "مثلثات جا جتا ظا sin cos tan زاويه", "Formulas in English: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.", "ارسم المثلث وسمِّ المقابل والمجاور بالنسبة للزاوية."], ["Derivative rules", "مشتقه تفاضل اشتقاق derivative", "Formulas in English: d/dx (xⁿ) = n·xⁿ⁻¹. Example: derivative of x³ is 3x², and derivative of a constant is 0.", "أنزل الأس واضرب، ثم نقص الأس واحدًا."], ["Integral rules", "تكامل integral مساحه تحت منحنى", "Formulas in English: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C. Example: ∫x² dx = x³/3 + C.", "زد الأس واحدًا واقسم عليه، ولا تنسَ +C."], ["Mean and median", "متوسط وسيط منوال احصاء mean median mode", "Formulas in English: Mean = sum of values / number of values. Median is the middle value after ordering.", "رتّب القيم أولًا قبل إيجاد الوسيط."], ["Probability", "احتمال probability فرصه حدث", "Formulas in English: P(event) = favorable outcomes / total outcomes. Example: even number on a die = 3/6 = 1/2.", "عدّ كل الحالات الممكنة أولًا."], ["Circle formulas", "دائره محيط مساحه نصف قطر circle radius", "Formulas in English: Area = πr², Circumference = 2πr, where r is the radius.", "انتبه: القطر = ضعف نصف القطر."], ["Sequences", "متتابعه حسابيه هندسيه sequence حد عام", "Formulas in English: Arithmetic nth term aₙ = a₁ + (n-1)d. Geometric aₙ = a₁·rⁿ⁻¹.", "فرق ثابت = حسابية، ونسبة ثابتة = هندسية."], ["Logarithms", "لوغاريتم log اسس", "Formulas in English: logₐ(x) = y means aʸ = x. Example: log₂(8) = 3 because 2³ = 8.", "حوّل اللوغاريتم لصورة أسية لتفهمه."], ["Functions and domain", "داله مجال مدى function domain range", "المجال هو قيم x المسموحة: لا قسمة على صفر، ولا جذر تربيعي لعدد سالب في الأعداد الحقيقية.", "ابحث عن القيم الممنوعة أولًا."], ["Matrices", "مصفوفه مصفوفات محدد matrix determinant معكوس", "Formulas in English: det [[a,b],[c,d]] = ad - bc. ضرب المصفوفات: صف في عمود.", "تأكد من توافق الأبعاد قبل الضرب."], ["Vectors", "متجه متجهات vector مقدار اتجاه", "Formulas in English: |v| = √(x² + y²) for v = (x, y). جمع المتجهات بجمع المركبات المتناظرة.", "المركبة الأفقية مع الأفقية، والرأسية مع الرأسية."], ["Percentages", "نسبه مئويه خصم زياده percent", "Formulas in English: Percentage = (part / whole) × 100. Example: 30% of 200 = 60.", "حدّد الجزء والكل قبل الحساب."]];
 function norm(s){return String(s||'').toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[^a-z0-9\u0600-\u06FF ]/g,' ');}
 var STOP={'اشرح':1,'لي':1,'كيف':1,'ما':1,'هو':1,'هي':1,'في':1,'من':1,'على':1,'ان':1,'احل':1,'حل':1,'سوال':1,'عندي':1,'ابغى':1,'ابي':1,'وش':1,'قانون':1,'قوانين':1,'يعني':1,'the':1,'what':1,'how':1,'is':1,'a':1,'of':1};
 function tokens(s){return norm(s).split(/\s+/).map(function(w){return w.length>4&&w.indexOf('ال')===0?w.slice(2):w;}).filter(function(w){return w.length>2&&!STOP[w];});}
@@ -1224,29 +1247,11 @@ function frac(a,b){const g=gcd(a,b);a/=g;b/=g;return b===1?String(a):a+"/"+b;}
 function signed(n){return n>=0?"+"+n:"−"+Math.abs(n);}
 function term(coef,variable){if(coef===0)return "0";const c=Math.abs(coef)===1&&variable?"":String(Math.abs(coef));return (coef<0?"−":"")+c+variable;}
 function poly(terms){let s="";terms.forEach(function(t){if(t[0]===0)return;const piece=term(t[0],t[1]);if(!s)s=piece;else s+=piece.startsWith("−")?" − "+piece.slice(1):" + "+piece;});return s||"0";}
-function varyAns(ans,k){var s=String(ans);var m=s.match(/^(-?\d+(?:\.\d+)?)([\s\S]*)$/);if(m){var base=parseFloat(m[1]);var f=[2,3,0.5,-1,4,1.5,5][(k-1)%7];var v=(f===-1)?-base:base*f;if(v===base||!isFinite(v))v=base+k;return fmt(v)+m[2];}var fr=s.match(/^(\d+)\/(\d+)([\s\S]*)$/);if(fr){return (parseInt(fr[1])+k)+"/"+fr[2]+fr[3];}var pool=["2"+s,"3"+s,s+"/2","4"+s,s+"/3","5"+s];return pool[(k-1)%pool.length];}function _qval(s){if(typeof s!=="string")s=String(s);s=s.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/−/g,"-").trim();s=s.replace(/%/g,"").replace(/°/g,"").trim();var m;
- if((m=s.match(/^(-?[\d.]+)π\s*\/\s*(-?[\d.]+)$/)))return parseFloat(m[1])*Math.PI/parseFloat(m[2]);
- if((m=s.match(/^π\s*\/\s*(-?[\d.]+)$/)))return Math.PI/parseFloat(m[1]);
- if((m=s.match(/^(-?[\d.]+)\s*π$/)))return parseFloat(m[1])*Math.PI;
- if(s==="π")return Math.PI;
- if((m=s.match(/^(-?[\d.]+)\s*\/\s*(-?[\d.]+)\s*π$/)))return parseFloat(m[1])/parseFloat(m[2])*Math.PI;
- if((m=s.match(/^(-?[\d.]+)\s*\/\s*(-?[\d.]+)$/)))return parseFloat(m[1])/parseFloat(m[2]);
- if((m=s.match(/^√([\d.]+)\s*\/\s*(-?[\d.]+)$/)))return Math.sqrt(parseFloat(m[1]))/parseFloat(m[2]);
- if((m=s.match(/^√([\d.]+)$/)))return Math.sqrt(parseFloat(m[1]));
- if(/^-?\d+(?:\.\d+)?$/.test(s))return parseFloat(s);
- return null;}
-function makeQ(section,topic,text,answer,distractors,steps,difficulty){
-  const ans=String(answer);const seen=new Set([ans]);const seenVals=new Set();const ds=[];
-  function key(v){return Math.round(v*1e9)/1e9;}
-  const av=_qval(ans);if(av!==null)seenVals.add(key(av));
-  function ok(s){if(!s||seen.has(s))return false;const v=_qval(s);if(v!==null&&seenVals.has(key(v)))return false;return true;}
-  function push(s){seen.add(s);const v=_qval(s);if(v!==null)seenVals.add(key(v));ds.push(s);}
-  distractors.forEach(function(d){const s=String(d);if(ok(s))push(s);});
+function varyAns(ans,k){var s=String(ans);var m=s.match(/^(-?\d+(?:\.\d+)?)([\s\S]*)$/);if(m){var base=parseFloat(m[1]);var f=[2,3,0.5,-1,4,1.5,5][(k-1)%7];var v=(f===-1)?-base:base*f;if(v===base||!isFinite(v))v=base+k;return fmt(v)+m[2];}var fr=s.match(/^(\d+)\/(\d+)([\s\S]*)$/);if(fr){return (parseInt(fr[1])+k)+"/"+fr[2]+fr[3];}var pool=["2"+s,"3"+s,s+"/2","4"+s,s+"/3","5"+s];return pool[(k-1)%pool.length];}function makeQ(section,topic,text,answer,distractors,steps,difficulty){
+  const ans=String(answer);const seen=new Set([ans]);const ds=[];
+  distractors.forEach(function(d){const s=String(d);if(!seen.has(s)){seen.add(s);ds.push(s);}});
   let k=1;const numeric=!isNaN(Number(ans));
-  while(ds.length<3){var cand=numeric?fmt(Number(ans)+k*(k%2?1:-1)*Math.max(1,Math.round(Math.abs(Number(ans))*0.1))):varyAns(ans,k);if(ok(cand))push(cand);k++;if(k>60)break;}
-  const fm=ans.match(/^(-?\d+)\s*\/\s*(\d+)$/);let f=1;
-  while(ds.length<3&&fm&&f<40){const n0=+fm[1],d0=+fm[2];const cands=[(n0+f)+"/"+d0,n0+"/"+(d0+f),(n0-f>0?(n0-f)+"/"+d0:null),(n0+f)+"/"+(d0+f),(d0-f>1?n0+"/"+(d0-f):null)];
-   for(let ci=0;ci<cands.length&&ds.length<3;ci++){const c=cands[ci];if(c&&ok(c))push(c);}f++;}
+  while(ds.length<3){var cand=numeric?fmt(Number(ans)+k*(k%2?1:-1)*Math.max(1,Math.round(Math.abs(Number(ans))*0.1))):varyAns(ans,k);if(cand&&!seen.has(cand)){seen.add(cand);ds.push(cand);}k++;if(k>40)break;}
   const options=shuffle([ans].concat(ds.slice(0,3)));
   return {section:section,topic:topic,text:text,options:options,correctIndex:options.indexOf(ans),answer:ans,steps:steps,difficulty:difficulty||null};
 }
@@ -1284,7 +1289,7 @@ function(){const a=randInt(30,80),b=randInt(30,150-a),c=180-a-b;
  return makeQ("geometry","زوايا المثلث","زاويتا مثلث قياساهما "+a+"° و"+b+"°. ما قياس الزاوية الثالثة؟",c+"°",[fmt(c+10)+"°",fmt(Math.abs(c-10))+"°",fmt(180-a)+"°"],
  ["مجموع زوايا المثلث 180°.","الثالثة = 180 − "+a+" − "+b+" = "+c+"°."]);},
 function(){const t=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]]);
- return makeQ("geometry","نظرية فيثاغورس","مثلث قائم الزاوية طولا ضلعي القائمة فيه "+t[0]+" و"+t[1]+". ما طول الوتر؟",t[2],dNum(t[2],[1,-1,t[0]+t[1]-t[2]]),
+ return makeQ("geometry","Pythagorean Theorem","مثلث قائم الزاوية طولا ضلعي القائمة فيه "+t[0]+" و"+t[1]+". ما طول الوتر؟",t[2],dNum(t[2],[1,-1,t[0]+t[1]-t[2]]),
  ["الوتر² = "+t[0]+"² + "+t[1]+"² = "+(t[0]*t[0]+t[1]*t[1])+".","الوتر = √"+(t[0]*t[0]+t[1]*t[1])+" = "+t[2]+"."]);},
 function(){const r=randInt(3,15);
  return makeQ("geometry","محيط الدائرة","ما محيط دائرة نصف قطرها "+r+"؟ (بدلالة π)",(2*r)+"π",[fmt(r*r)+"π",fmt(r)+"π",fmt(4*r)+"π"],
@@ -1316,7 +1321,7 @@ function(){const t=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17]]);const fn=pick(["
  return makeQ("trig","النسب المثلثية","مثلث قائم الزاوية: المقابل لزاوية θ طوله "+t[0]+"، والمجاور "+t[1]+"، والوتر "+t[2]+". ما قيمة "+fn+"(θ)؟",ans,others.slice(0,3),
  ["sin = المقابل÷الوتر، cos = المجاور÷الوتر، tan = المقابل÷المجاور.","بالتعويض: "+fn+"(θ) = "+ans+"."]);},
 function(){const a=randInt(15,75);
- return makeQ("trig","المتطابقة الأساسية","ما قيمة sin²("+a+"°) + cos²("+a+"°)؟",1,[0,2,"1/2"],
+ return makeQ("trig","Pythagorean Identity","ما قيمة sin²("+a+"°) + cos²("+a+"°)؟",1,[0,2,"1/2"],
  ["المتطابقة الأساسية: sin²θ + cos²θ = 1 لأي زاوية θ.","إذن القيمة = 1."]);},
 function(){const t=pick([[30,"π/6"],[45,"π/4"],[60,"π/3"],[90,"π/2"],[180,"π"],[270,"3π/2"]]);
  const pool=["π/6","π/4","π/3","π/2","π","3π/2","2π"].filter(function(v){return v!==t[1];});
@@ -1358,12 +1363,12 @@ function(){const n=randInt(2,7);
  return makeQ("calculus","تكامل قوة","ما تكامل x^"+n+" بالنسبة إلى x؟",ans,
  ["x^"+(n-1)+"/"+(n-1)+" + C",n+"x^"+(n-1)+" + C","x^"+(n+1)+" + C"],
  ["في التكامل نزيد الأس واحدًا ونقسم على الأس الجديد.","∫x^"+n+" dx = x^"+(n+1)+"/"+(n+1)+" + C."]);},
-function(){const a=randInt(2,6),b=pick([2,4,6,8]),v=a*b*b/2;
- return makeQ("calculus","تكامل محدد","ما قيمة ∫ من 0 إلى "+b+" للدالة "+a+"x dx؟",v,[a*b,a*b*b,a*b/2],
- ["الدالة الأصلية لدالة التكامل: "+fmt(a/2)+"x².","نعوّض الحدين: "+fmt(a/2)+"×"+b+"² − 0 = "+v+"."]);},
+function(){const a=randInt(2,6),b=randInt(2,8),v=a*b;
+ return makeQ("calculus","تكامل محدد","ما قيمة ∫ من 0 إلى "+b+" للدالة "+a+"x dx؟",v,dNum(v,[a*b/2-v||a,a,-a]),
+ ["الدالة الأصلية: "+fmt(a/2)+"x².","نعوّض الحدين: "+fmt(a/2)+"×"+b+"² − 0 = "+v+"."]);},
 function(){const r=randInt(-6,8),a=randInt(1,5);
  return makeQ("calculus","نقطة حرجة","إذا كانت f′(x) = "+a+"(x "+signed(-r)+")، فما قيمة x عند النقطة الحرجة؟",r,dNum(r,[1,-1,-2*r||2]),
- ["النقطة الحرجة حيث f′(x) = 0 أو لا توجد المشتقة؛ والمشتقة هنا موجودة في كل مكان، فنحل f′(x) = 0.","إذن x "+signed(-r)+" = 0، فيكون x = "+r+"."]);},
+ ["النقطة الحرجة حيث f′(x) = 0.","إذن x "+signed(-r)+" = 0، فيكون x = "+r+"."]);},
 function(){const a=randInt(2,7),b=randInt(-9,9),x=randInt(-4,5),y=2*a*x;
  return makeQ("calculus","ميل المماس","ما ميل مماس منحنى f(x) = "+a+"x² "+signed(b)+" عند x = "+x+"؟",y,dNum(y,[2*a,-2*a,a*x*x+b-y||3]),
  ["ميل المماس هو قيمة المشتقة عند النقطة.","f′(x) = "+(2*a)+"x، إذن f′("+x+") = "+y+"."]);}
@@ -1480,14 +1485,15 @@ function(){const t=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
  return makeQ("trig","من sin إلى tan","إذا كانت θ حادة و sin θ = "+frac(t[0],t[2])+" و cos θ = "+frac(t[1],t[2])+"، فما tan θ؟",frac(t[0],t[1]),
  [frac(t[1],t[0]),frac(t[0],t[2]),frac(t[1],t[2])],
  ["tan θ = sin θ ÷ cos θ.","= "+frac(t[0],t[2])+" ÷ "+frac(t[1],t[2])+" = "+frac(t[0],t[1])+"."],"سهل");},
-function(){const a=randInt(3,15);
- return makeQ("trig","قانون الجيوب","في مثلث، ضلع طوله "+a+" يقابل زاوية 30°، وضلع آخر يقابل زاوية 90°. ما طول الضلع المقابل للزاوية القائمة؟",2*a,
- [a/2,a,3*a],
- ["بقانون الجيوب: "+a+" ÷ sin(30°) = الضلع ÷ sin(90°).","sin(30°) = 1/2 وsin(90°) = 1، فيكون الضلع = "+a+" ÷ (1/2) = "+(2*a)+"."],"صعب");},
+function(){const a=pick([6,8,10,12]),ang=pick([30,90]);
+ const ans=ang===30?a/2:a;
+ return makeQ("trig","Law of Sines","في مثلث، ضلع طوله "+a+" يقابل زاوية "+ang+"°، وضلع آخر يقابل زاوية 90°. ما طول الضلع المقابل للزاوية القائمة؟",ans,
+ dNum(ans,[ans/2,-ans/2||2,2]),
+ ["Law of Sines: "+a+" ÷ sin("+ang+"°) = الضلع ÷ sin(90°).","sin("+ang+"°) = "+(ang===30?"1/2":"1")+"، فيكون الضلع = "+ans+"."],"صعب");},
 function(){const a=randInt(3,9),b=randInt(3,9);
- return makeQ("trig","قانون جيب التمام","مثلث فيه ضلعان طولاهما "+a+" و"+b+" والزاوية بينهما 90°. ما مربع طول الضلع الثالث؟",a*a+b*b,
+ return makeQ("trig","Law of Cosines","مثلث فيه ضلعان طولاهما "+a+" و"+b+" والزاوية بينهما 90°. ما مربع طول الضلع الثالث؟",a*a+b*b,
  dNum(a*a+b*b,[2*a*b,-2*a*b||4,1]),
- ["بقانون جيب التمام: c² = a² + b² − 2ab·cos(90°)، وcos(90°) = 0.","c² = "+(a*a)+" + "+(b*b)+" = "+(a*a+b*b)+"."],"متوسط");},
+ ["Law of Cosines: c² = a² + b² − 2ab·cos(90°)، وcos90 = 0.","c² = "+(a*a)+" + "+(b*b)+" = "+(a*a+b*b)+"."],"متوسط");},
 function(){const t=pick([["sin","150°","1/2"],["cos","120°","−1/2"],["sin","180°","0"],["cos","180°","−1"],["tan","135°","−1"]]);
  const pool=["0","1/2","−1/2","1","−1","√3/2"].filter(function(v){return v!==t[2];});
  return makeQ("trig","زوايا الربع الثاني","ما قيمة "+t[0]+"("+t[1]+")؟",t[2],shuffle(pool).slice(0,3),
@@ -1555,11 +1561,9 @@ function(){const a=randInt(2,6),x1=randInt(0,4),x2=x1+pick([2,3,4]),rate=a*(x1+x
  ["المعدل المتوسط = (f("+x2+") − f("+x1+")) ÷ ("+x2+" − "+x1+").","= ("+(a*x2*x2)+" − "+(a*x1*x1)+") ÷ "+(x2-x1)+" = "+rate+"."],"متوسط");}
 ],
 stats:[
-function(){const m=randInt(3,15);const pool=[];for(let v=1;v<=20;v++)if(v!==m)pool.push(v);
- const x=pick(pool);let y=pick(pool);if(y===x)y=pool[(pool.indexOf(x)+5)%pool.length];
- let vals=[m,m,m,x,y];vals=shuffle(vals);
+function(){const m=randInt(3,15);let vals=[m,m,m,randInt(1,20),randInt(1,20)];vals=shuffle(vals);
  return makeQ("stats","المنوال","ما منوال القيم: "+vals.join("، ")+"؟",m,dNum(m,[1,-1,2]),
- ["المنوال هو القيمة الأكثر تكرارًا.","القيمة "+m+" تكررت ثلاث مرات، وكل قيمة أخرى ظهرت مرة واحدة، فهي المنوال."],"سهل");},
+ ["المنوال هو القيمة الأكثر تكرارًا.","القيمة "+m+" تكررت ثلاث مرات، فهي المنوال."],"سهل");},
 function(){const base=randInt(2,10),vals=[base,base+2,base+4,base+6,base+8];
  return makeQ("stats","المدى الربيعي","للقيم: "+vals.join("، ")+"، ما المدى الربيعي (الربيع الأعلى − الربيع الأدنى)؟",6,dNum(6,[2,-2,1]),
  ["الوسيط "+(base+4)+"، الربيع الأدنى متوسط "+base+" و"+(base+2)+" = "+(base+1)+"، والأعلى متوسط "+(base+6)+" و"+(base+8)+" = "+(base+7)+".","المدى الربيعي = "+(base+7)+" − "+(base+1)+" = 6."],"صعب");},
@@ -1730,18 +1734,18 @@ function(){const m=randInt(4,10);const d=[m-2,m,m+2];const v=8/3;
 Object.keys(MORE_GENERATORS).forEach(function(k){GENERATORS[k]=GENERATORS[k].concat(MORE_GENERATORS[k]);});
 
 // تصنيف صعوبة القوالب الأصلية حسب موضوعها
-const DIFFICULTY_BY_TOPIC={"معادلة خطية":"سهل","معادلة تربيعية":"متوسط","الأسس":"سهل","اللوغاريتمات":"متوسط","قيمة دالة":"سهل","ميل مستقيم":"سهل","متتابعة حسابية":"متوسط","متتابعة هندسية":"متوسط","زوايا المثلث":"سهل","نظرية فيثاغورس":"سهل","محيط الدائرة":"سهل","المضلع المنتظم":"متوسط","التشابه":"سهل","نقطة المنتصف":"سهل","المسافة بين نقطتين":"متوسط","حجم الأسطوانة":"متوسط","زوايا خاصة":"سهل","النسب المثلثية":"سهل","المتطابقة الأساسية":"سهل","الزوايا بالراديان":"متوسط","سعة الدالة الدورية":"سهل","دورة الدالة":"متوسط","إيجاد الزاوية":"سهل","مقلوب النسب":"متوسط","مشتقة قوة":"سهل","مشتقة عند نقطة":"متوسط","نهاية كثيرة حدود":"سهل","نهاية بالتحليل":"صعب","تكامل قوة":"متوسط","تكامل محدد":"متوسط","نقطة حرجة":"متوسط","ميل المماس":"متوسط","المتوسط الحسابي":"سهل","الوسيط":"سهل","المدى":"سهل","احتمال بسيط":"سهل","التوافيق":"متوسط","التباديل":"متوسط","التباين":"صعب","احتمال المتممة":"سهل"};
+const DIFFICULTY_BY_TOPIC={"معادلة خطية":"سهل","معادلة تربيعية":"متوسط","الأسس":"سهل","اللوغاريتمات":"متوسط","قيمة دالة":"سهل","ميل مستقيم":"سهل","متتابعة حسابية":"متوسط","متتابعة هندسية":"متوسط","زوايا المثلث":"سهل","Pythagorean Theorem":"سهل","محيط الدائرة":"سهل","المضلع المنتظم":"متوسط","التشابه":"سهل","نقطة المنتصف":"سهل","المسافة بين نقطتين":"متوسط","حجم الأسطوانة":"متوسط","زوايا خاصة":"سهل","النسب المثلثية":"سهل","Pythagorean Identity":"سهل","الزوايا بالراديان":"متوسط","سعة الدالة الدورية":"سهل","دورة الدالة":"متوسط","إيجاد الزاوية":"سهل","مقلوب النسب":"متوسط","مشتقة قوة":"سهل","مشتقة عند نقطة":"متوسط","نهاية كثيرة حدود":"سهل","نهاية بالتحليل":"صعب","تكامل قوة":"متوسط","تكامل محدد":"متوسط","نقطة حرجة":"متوسط","ميل المماس":"متوسط","المتوسط الحسابي":"سهل","الوسيط":"سهل","المدى":"سهل","احتمال بسيط":"سهل","التوافيق":"متوسط","التباديل":"متوسط","التباين":"صعب","احتمال المتممة":"سهل"};
 // تصنيف القوالب حسب السنة الدراسية من منهج الرياضيات السعد
 const GRADE_NAMES={1:"أول ثانوي",2:"ثاني ثانوي",3:"ثالث ثانوي"};
 const GRADE_BY_TOPIC={
 "معادلة خطية":1,"معادلة تربيعية":1,"قيمة دالة":1,"ميل مستقيم":1,"نظام معادلتين":1,"متباينة خطية":1,
 "الأسس":2,"اللوغاريتمات":2,"خواص اللوغاريتمات":2,"متتابعة حسابية":2,"متتابعة هندسية":2,"مجموع متتابعة حسابية":2,"مجموع متتابعة هندسية":2,
 "قيمة مطلقة":2,"تبسيط كسر جبري":2,"مجال دالة جذرية":2,"تركيب دوال":2,"الدالة العكسية":2,"محدد مصفوفة":2,
-"زوايا المثلث":1,"نظرية فيثاغورس":1,"محيط الدائرة":1,"التشابه":1,"نقطة المنتصف":1,"المسافة بين نقطتين":1,
+"زوايا المثلث":1,"Pythagorean Theorem":1,"محيط الدائرة":1,"التشابه":1,"نقطة المنتصف":1,"المسافة بين نقطتين":1,
 "مساحة مثلث":1,"مساحة شبه منحرف":1,"مساحة سطح مكعب":1,"مجموع زوايا مضلع":1,
 "المضلع المنتظم":2,"حجم الأسطوانة":2,"زاوية محيطية":2,"طول قوس":2,"مساحة قطاع دائري":2,"حجم مخروط":2,"ميلان متعامدان":2,"معادلة دائرة":2,
 "زوايا خاصة":1,"النسب المثلثية":1,"إيجاد الزاوية":1,"من sin إلى tan":1,"زاوية ارتفاع":1,
-"المتطابقة الأساسية":2,"الزوايا بالراديان":2,"سعة الدالة الدورية":2,"دورة الدالة":2,"مقلوب النسب":2,"Law of Sines":2,"Law of Cosines":2,
+"Pythagorean Identity":2,"الزوايا بالراديان":2,"سعة الدالة الدورية":2,"دورة الدالة":2,"مقلوب النسب":2,"Law of Sines":2,"Law of Cosines":2,
 "زوايا الربع الثاني":2,"زوايا سالبة":2,"حلول معادلة مثلثية":2,"من راديان لدرجات":2,"متطابقة مع قيمة":2,"قيمة عظمى لدالة":2,
 "المتوسط الحسابي":1,"الوسيط":1,"المدى":1,"احتمال بسيط":1,"احتمال المتممة":1,"المنوال":1,"مبدأ العد":1,
 "التباين":2,"المدى الربيعي":2,"الانحراف المعياري":2,"معامل الارتباط":2,
@@ -1769,19 +1773,16 @@ function gradeCounts(){
 
 function generateQuestion(sectionId,grade,difficulty){
   let list=templatesFor(sectionId,grade||0);
-  if(!list.length)list=templatesFor(sectionId,0);
   if(!list.length)return null;
-  let best=null;
-  for(let t=0;t<50;t++){
-    const q=list[Math.floor(Math.random()*list.length)]();
-    if(!difficulty||q.difficulty===difficulty)return q;
-    if(!best)best=q;
+  if(difficulty){
+    const f=list.filter(function(fn){return fn().difficulty===difficulty;});
+    if(f.length)list=f;
   }
-  return best;
+  return list[Math.floor(Math.random()*list.length)]();
 }
 function mixedQuestions(count,grade){
   grade=grade||0;
-  const ids=SECTIONS.map(function(s){return s.id;}).filter(function(id){return templatesFor(id,0).length;});
+  const ids=SECTIONS.map(function(s){return s.id;}).filter(function(id){return templatesFor(id,grade).length;});
   const qs=[];const seen=new Set();
   for(let i=0;i<count;i++){
     // تدرج الصعوبة داخل الجلسة: سهل ثم متوسط ثم صعب
@@ -1790,8 +1791,6 @@ function mixedQuestions(count,grade){
     while(q&&seen.has(q.text)&&tries<25){q=generateQuestion(ids[i%ids.length],grade,diff);tries++;}
     if(q){seen.add(q.text);qs.push(q);}
   }
-  const _rank={"سهل":0,"متوسط":1,"صعب":2};
-  qs.sort(function(a,b){return (_rank[a.difficulty]==null?1:_rank[a.difficulty])-(_rank[b.difficulty]==null?1:_rank[b.difficulty]);});
   return qs;
 }
 // أسئلة قسم واحد ومستوى سنة واحد فقط، بلا تكرار نصي، وبتدرج صعوبة
@@ -1816,7 +1815,7 @@ function sectionQuestions(sectionId,grade,count){
     if(q){seen.add(q.text);qs.push(q);}
   }
   const rank={"سهل":0,"متوسط":1,"صعب":2};
-  qs.sort(function(a,b){return (rank[a.difficulty]==null?1:rank[a.difficulty])-(rank[b.difficulty]==null?1:rank[b.difficulty]);});
+  qs.sort(function(a,b){return (rank[a.difficulty]||1)-(rank[b.difficulty]||1);});
   return qs;
 }
 // درجة تقديرية من 100 مرجحة بصعوبة الأسئلة (ليست درجة رسمية)
@@ -1833,7 +1832,11 @@ if(typeof module!=="undefined"&&module.exports){module.exports={SECTIONS:SECTION
 // === GENERATORS END ===
 
 const LESSONS={
-algebra:{points:["نظام المعادلات: اجمع المعادلتين أو اطرحهما لحذف أحد المتغيرين. القيمة المطلقة: |س − أ| = ب حلّاها س = أ + ب و س = أ − ب، بشرط ب ≥ 0؛ فإن كان ب سالبًا فلا حل.","مجال الجذر التربيعي: ما تحت الجذر لا يقل عن صفر. تركيب الدوال: طبّق الدالة الداخلية أولًا، والدالة العكسية تعيد الناتج إلى قيمته الأصلية.","المعادلة الخطية: اعزل س بنقل الثوابت أولًا ثم اقسم على معاملها.","تحليل التربيعية: في س² + ب‌ س + جـ ابحث عن عددين حاصل ضربهما جـ ومجموعهما ب.","ضرب القوى: عند ضرب قوى لها الأساس نفسه نجمع الأسس. اللوغاريتم: log_أ(ص) هو الأس الذي يُرفع إليه الأساس أ ليعطي ص، بشرط أن يكون الأساس أ موجبًا ولا يساوي 1، وأن يكون ص موجبًا.","قانون الميل: m = (y2 − y1) ÷ (x2 − x1) بشرط اختلاف السينات. المتتابعة الحسابية: a_n = a_1 + (n − 1)d. المتتابعة الهندسية: a_n = a_1 × r^(n − 1)."],formula:"قانون الميل: m = (y2 − y1) ÷ (x2 − x1)<br>القانون العام للتربيعية: x = (−b ± √(b² − 4ac)) ÷ (2a)، ويحدّد المميّز b² − 4ac عدد الجذور الحقيقية"},geometry:{points:["مساحة المثلث: A = (1/2) × القاعدة × الارتفاع. مساحة شبه المنحرف: A = (1/2) × (القاعدة الأولى + القاعدة الثانية) × الارتفاع.","نظرية الزاوية المحيطية: الزاوية المحيطية تساوي نصف الزاوية المركزية المشتركة معها في القوس نفسه. المستقيمان المتعامدان: حاصل ضرب ميليهما يساوي −1.","مجموع زوايا المثلث 180°. نظرية فيثاغورس: c² = a² + b² حيث c الوتر في المثلث القائم.","الدائرة: المحيط C = 2πr والمساحة A = πr². حجم الأسطوانة: V = πr²h.","مجموع الزوايا الداخلية لمضلع عدد أضلاعه n يساوي (n − 2) × 180°.","نقطة المنتصف: متوسّط الإحداثيات. المسافة بين نقطتين: d = √((x2 − x1)² + (y2 − y1)²)."],formula:"نظرية فيثاغورس: c² = a² + b²<br>قانون المسافة: d = √((x2 − x1)² + (y2 − y1)²)"},trig:{points:["متطابقة الظل: tan θ = sin θ ÷ cos θ بشرط cos θ ≠ 0. في الربع الثاني: الجيب موجب، وجيب التمام والظل سالبان.","الدوال الزوجية والفردية: جيب التمام دالة زوجية، والجيب والظل دالتان فرديتان. القيمة العظمى للدالة a·sin(bx) + c هي |a| + c، والقيمة الصغرى هي −|a| + c.","النسب في المثلث القائم: sin θ = المقابل ÷ الوتر، وcos θ = المجاور ÷ الوتر، وtan θ = المقابل ÷ المجاور.","الزوايا الخاصة: sin 30° = 1/2، وsin 45° = √2/2، وsin 60° = √3/2؛ وقيم جيب التمام بالترتيب العكسي.","المتطابقة الأساسية: sin²θ + cos²θ = 1.","الراديان: للتحويل من الدرجات اضرب في π/180. السعة والدورة: في a·sin(bx) السعة = |a| والدورة = 2π/|b|."],formula:"المتطابقة الأساسية: sin²θ + cos²θ = 1<br>قانون الجيوب: a ÷ sin A = b ÷ sin B = c ÷ sin C<br>قانون جيب التمام: c² = a² + b² − 2ab·cos C"},calculus:{points:["قاعدة السلسلة: اشتق الدالة الخارجية ثم اضرب في مشتقة الدالة الداخلية.","النهايات عند اللانهاية: قارن معاملي أعلى قوة عندما تتساوى الدرجتان. الدالة المتزايدة: تكون الدالة متزايدة حيث مشتقتها موجبة.","قاعدة القوة للمشتقة: d/dx (x^n) = n·x^(n − 1).","نهايات كثيرات الحدود: عوّض مباشرة؛ فإن حصلت على 0/0 فحلّل وبسّط أولًا ثم عوّض.","قاعدة القوة للتكامل: ∫x^n dx = x^(n + 1) ÷ (n + 1) + C، بشرط n ≠ −1.","النقاط الحرجة: هي النقاط التي تكون عندها المشتقة صفرًا أو غير موجودة. ميل المماس: هو قيمة المشتقة عند النقطة."],formula:"قاعدة القوة للمشتقة: d/dx (x^n) = n·x^(n − 1)<br>قاعدة القوة للتكامل: ∫x^n dx = x^(n + 1) ÷ (n + 1) + C (بشرط n ≠ −1)"},stats:{points:["المنوال: القيمة الأكثر تكرارًا. الانحراف المعياري: الجذر التربيعي للتباين.","الحدثان المستقلان: نضرب احتماليهما. الحدثان المتنافيان: نجمع احتماليهما. السحب دون إرجاع: ينقص العدد الكلي بعد كل سحبة.","المتوسط: مجموع القيم مقسومًا على عددها. الوسيط: القيمة الوسطى بعد الترتيب. المدى: أكبر قيمة − أصغر قيمة.","الاحتمال: P(A) = عدد النواتج المناسبة ÷ عدد النواتج الكلية. قاعدة المتممة: P(A') = 1 − P(A).","التباديل: نستخدمها عندما يهمّ الترتيب. التوافيق: نستخدمها عندما لا يهمّ الترتيب.","التباين: متوسط مربعات انحرافات القيم عن متوسطها."],formula:"الاحتمال: P(A) = n(A) ÷ n(S)<br>قاعدة المتممة: P(A') = 1 − P(A)"}
+algebra:{points:["System of Equations: add or subtract the equations to eliminate one variable. Absolute Value: |x - a| = b has solutions x = a + b and x = a - b.","Domain of a Square Root: the expression under the root must be at least 0. Function Composition: apply the inner function first; an inverse function returns the output to its input.","Linear Equation: isolate x by moving constants first, then divide by its coefficient.","Quadratic Factoring: for x² + bx + c, find two numbers whose product is c and whose sum is b.","Product of Powers: add exponents when multiplying powers with the same base. Logarithm: log_a(v) is the exponent to which a is raised to get v.","Slope Formula: m = (y2 - y1) / (x2 - x1). Arithmetic Sequence: a_n = a_1 + (n - 1)d. Geometric Sequence: a_n = a_1 · r^(n - 1)."],formula:"Slope Formula: m = (y2 - y1) / (x2 - x1)<br>Quadratic Formula: x = (-b ± √(b² - 4ac)) / (2a)"},
+geometry:{points:["Area of a Triangle: A = (1/2)bh. Area of a Trapezoid: A = (1/2)(b1 + b2)h.","Inscribed Angle Theorem: an inscribed angle is half the central angle on the same arc. Perpendicular Lines: their slopes are negative reciprocals.","Triangle Angle Sum: the angles add to 180°. Pythagorean Theorem: c² = a² + b².","Circle: Circumference C = 2πr and Area A = πr². Cylinder Volume: V = πr²h.","Polygon Interior Angles: the sum for an n-sided polygon is (n - 2) × 180°.","Midpoint Formula: average the coordinates. Distance Formula: d = √((x2 - x1)² + (y2 - y1)²)."],formula:"Pythagorean Theorem: c² = a² + b²<br>Distance Formula: d = √((x2 - x1)² + (y2 - y1)²)"},
+trig:{points:["Tangent Identity: tan θ = sin θ / cos θ. In Quadrant II, sine is positive while cosine and tangent are negative.","Even and Odd Functions: cosine is even; sine and tangent are odd. Maximum Value: the maximum of a·sin(bx) + c is a + c.","Right-Triangle Ratios: sin θ = opposite / hypotenuse, cos θ = adjacent / hypotenuse, tan θ = opposite / adjacent.","Special Angles: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2; cosine values reverse this order.","Pythagorean Identity: sin²θ + cos²θ = 1.","Radians: multiply degrees by π/180 to convert to radians. Amplitude and Period: for a·sin(bx), amplitude = |a| and period = 2π/b."],formula:"Pythagorean Identity: sin²θ + cos²θ = 1<br>Law of Sines: a / sin A = b / sin B = c / sin C<br>Law of Cosines: c² = a² + b² - 2ab·cos C"},
+calculus:{points:["Chain Rule: differentiate the outer function, then multiply by the derivative of the inner function.","Limits at Infinity: compare the leading coefficients when the degrees are equal. Increasing Function: a function increases where its derivative is positive.","Power Rule for Derivatives: d/dx (x^n) = n·x^(n - 1).","Limits of Polynomials: substitute directly; if the result is 0/0, factor and simplify first.","Power Rule for Integrals: ∫x^n dx = x^(n + 1)/(n + 1) + C, for n ≠ -1.","Critical Points: set the derivative equal to 0. Tangent Slope: the derivative value at the point."],formula:"Power Rule: d/dx (x^n) = n·x^(n - 1)<br>Integral Power Rule: ∫x^n dx = x^(n + 1)/(n +  1) + C"},
+stats:{points:["Mode: the most frequent value. Standard Deviation: the square root of the variance.","Independent Events: multiply the probabilities. Mutually Exclusive Events: add the probabilities. Without Replacement: the total count decreases after each draw.","Mean: sum of values divided by their count. Median: the middle value after ordering. Range: maximum - minimum.","Probability: P(A) = n(A) / n(S). Complement Rule: P(A') = 1 - P(A).","Permutations: use P when order matters. Combinations: use C when order does not matter.","Variance: the mean of the squared deviations from the mean."],formula:"Probability: P(A) = n(A) / n(S)<br>Complement Rule: P(A') = 1 - P(A)"}
 };
 
 const LESSON_POINT_GRADES={
@@ -1848,7 +1851,7 @@ const SIMPLE_LESSONS={
 algebra:{idea:"الجبر يعني أن المجهول x رقم مخفي، وكل خطوة صحيحة على الطرفين تقرّبنا منه حتى يبقى وحده.",easier:"اعزل x تدريجيًا: انقل الثوابت أولًا ثم اقسم على معامل x، وعوّض في النهاية للتأكد.",steps:["حدّد المطلوب: قيمة x أم قيمة دالة أم مجال؟","انقل الحدود بعيدًا عن x مع تغيير الإشارة عند النقل.","اقسم أو حلّل بحسب نوع المعادلة، خطوة واحدة في كل مرة.","عوّض بالناتج في السؤال الأصلي للتأكد."],example:"2x + 6 = 14 ← 2x = 8 ← x = 4، وبالتعويض: 2×4 + 6 = 14 ✓",mistake:"نقل العدد للطرف الآخر دون تغيير إشارته، أو القسمة على معامل x قبل نقل الثوابت."},
 geometry:{idea:"الهندسة صورة قبل أن تكون حسابًا: حدّد الشكل وعناصره، والقانون يأتي وحده بعدها.",easier:"ارسم رسمًا سريعًا واكتب المعطيات على الشكل، وفرّق دائمًا: محيط حول الشكل ومساحة داخله.",steps:["ارسم الشكل وعلّم الأطوال والزوايا المعطاة.","اسأل: المطلوب طول أم زاوية أم مساحة أم حجم؟","اختر قانونًا واحدًا يناسب المطلوب وعوّض فيه.","تأكد من الوحدة: طول بوحدة، ومساحة بمربعها، وحجم بمكعبها."],example:"مثلث قاعدته 10 وارتفاعه 6: المساحة = (1/2)×10×6 = 30.",mistake:"استخدام قطر الدائرة مكان نصف قطرها، أو الخلط بين المساحة والمحيط."},
 trig:{idea:"النسب المثلثية مقارنة أضلاع في مثلث قائم: sin مقابل/وتر، وcos مجاور/وتر، وtan مقابل/مجاور.",easier:"احفظها بجملة واحدة «مقابل، مجاور، وتر» وحدّد الضلعين من الزاوية المعطاة قبل أي قانون.",steps:["حدّد الزاوية والضلعين المرتبطين بها في المثلث.","اختر النسبة التي تجمع المعطى والمطلوب.","عوّض وحل للمجهول.","انتبه للربع وإشارة النسبة إن كانت الزاوية أكبر من 90°."],example:"إذا كان المقابل 3 والوتر 5 فإن sin = 3/5 = 0.6.",mistake:"تبديل المقابل والمجاور، أو نسيان إشارة النسبة في الأرباع المختلفة."},
-calculus:{idea:"المشتقة سرعة التغير وميل المماس، والتكامل عكسها: يجمع المساحة تحت المنحنى.",easier:"للقوة x^n: في الاشتقاق اضرب في الأس وأنقصه 1، وفي التكامل زد الأس 1 واقسم عليه.",steps:["حدّد: نهاية أم مشتقة أم تكامل أم نقطة حرجة؟","طبّق قاعدة واحدة في كل خطوة وبسّط قبل التعويض.","للنقطة الحرجة: اشتق وساوِ المشتقة بصفر، وتذكّر أن النقطة التي لا توجد عندها المشتقة نقطة حرجة أيضًا.","تأكد بإشارة المشتقة: موجبة تزايد وسالبة تناقص."],example:"مشتقة x^3 هي 3x^2، وتكامل x^2 هو x^3/3 + C.",mistake:"نسيان قاعدة السلسلة عند وجود دالة داخل دالة، أو نسيان +C في التكامل غير المحدد."},
+calculus:{idea:"المشتقة سرعة التغير وميل المماس، والتكامل عكسها: يجمع المساحة تحت المنحنى.",easier:"للقوة x^n: في الاشتقاق اضرب في الأس وأنقصه 1، وفي التكامل زد الأس 1 واقسم عليه.",steps:["حدّد: نهاية أم مشتقة أم تكامل أم نقطة حرجة؟","طبّق قاعدة واحدة في كل خطوة وبسّط قبل التعويض.","للنقطة الحرجة: اشتق وساوِ المشتقة بصفر.","تأكد بإشارة المشتقة: موجبة تزايد وسالبة تناقص."],example:"مشتقة x^3 هي 3x^2، وتكامل x^2 هو x^3/3 + C.",mistake:"نسيان قاعدة السلسلة عند وجود دالة داخل دالة، أو نسيان +C في التكامل غير المحدد."},
 stats:{idea:"الإحصاء يلخّص البيانات برقم واحد، والاحتمال يقيس فرصة حدوث شيء من كل الحالات الممكنة.",easier:"اسأل أولًا: هل الترتيب يهم؟ نعم تباديل، لا توافيق. وللاحتمال: مواتية ÷ كلية دائمًا.",steps:["رتّب البيانات قبل الوسيط والمنوال.","المتوسط = المجموع ÷ العدد، والمدى = الأكبر − الأصغر.","للاحتمال عد الحالات المواتية ثم كل الحالات.","دون إرجاع ينقص العدد الكلي بعد كل سحب."],example:"متوسط 4 و6 و8 هو (4+6+8)÷3 = 6.",mistake:"حساب الوسيط قبل الترتيب، أو نسيان نقصان العدد الكلي عند السحب دون إرجاع."}
 };
 function simpleLessonHtml(sectionId){
@@ -1906,9 +1909,9 @@ function renderSections(){
      "<h3 id='h-"+sec.id+"'>"+sec.name+"</h3><p>"+sec.topics+"</p>"+
      "<span class='badge'>"+(currentGrade?GRADE_NAMES[currentGrade]:"كل المستويات")+"</span>"+
      "<span class='badge'>"+n+" قالب سؤال</span>"+
-     "<details><summary>درس تأسيس قصير — القوانين والصيغ الأساسية</summary><ul class='law-en' lang='ar' dir='rtl'>"+
+     "<details><summary>درس تأسيس قصير — القوانين بالإنجليزية (Formulas in English)</summary><ul class='law-en' lang='en' dir='ltr'>"+
      pts.map(function(pt){return "<li>"+pt+"</li>";}).join("")+
-     "</ul><div class='formula' lang='ar' dir='rtl'>"+lesson.formula+"</div>"+simpleLessonHtml(sec.id)+"</details>"+
+     "</ul><div class='formula' lang='en' dir='ltr'>"+lesson.formula+"</div>"+simpleLessonHtml(sec.id)+"</details>"+
      "<button type='button' data-train='"+sec.id+"'>✏️ تدرّب على "+sec.name+(currentGrade?" — "+GRADE_NAMES[currentGrade]:"")+"</button>"+
      "<p class='note' style='margin:10px 0 0'>بعد القسم: اختبار مستوى قصير (10 أسئلة) ومحاكاة مؤقتة (15 سؤالًا في 20 دقيقة) من أسئلة "+sec.name+(currentGrade?" — "+GRADE_NAMES[currentGrade]:"")+" فقط، بنتيجة وتحليل ودرجة تقديرية وخطة.</p>"+
      "<button type='button' class='gold' data-seclevel='"+sec.id+"'>🎯 اختبار مستوى قسم "+sec.name+"</button>"+
@@ -2028,7 +2031,7 @@ $("nextBtn").addEventListener("click",function(){
 });
 
 $("simpleBtn").addEventListener("click",function(){
-  if(!S||S.mode!=="training")return;
+  if(!S)return;
   const q=S.questions[S.idx];
   const sx=$("simpleBox");
   sx.innerHTML=simpleQuestionHtml(q,!!S.revealed[S.idx]);
@@ -2036,7 +2039,7 @@ $("simpleBtn").addEventListener("click",function(){
   sx.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 $("prevBtn").addEventListener("click",function(){if(S&&S.idx>0){S.idx--;renderQ();}});
-$("quitBtn").addEventListener("click",function(){stopTimer();S=null;$("quizBox").style.display="none";});
+$("quitBtn").addEventListener("click",function(){try{if(S&&S.mode==="training"&&S.answered>0&&window.atheerSyncProgress)window.atheerSyncProgress("tachseeli","تدريب التحصيلي",Math.round(S.correct/S.answered*100))}catch(e){}stopTimer();S=null;$("quizBox").style.display="none";});
 $("finishBtn").addEventListener("click",function(){finish(false);});
 $("startLevel").addEventListener("click",function(){startSession("level",null,mixedQuestions(15,currentGrade),23);});
 $("startSim").addEventListener("click",function(){
@@ -2053,12 +2056,14 @@ function finish(timedOut){
     if(S.answers[i]===q.correctIndex){correct++;per[q.section].correct++;}
   });
   const pct=Math.round(correct/total*100);
+  try{var _res=JSON.parse(localStorage.getItem('atheer-tachseeli-results-v1')||'[]');_res.unshift({mode:S.mode,section:S.sectionId||null,grade:S.grade||0,correct:correct,total:total,pct:pct,at:new Date().toISOString()});localStorage.setItem('atheer-tachseeli-results-v1',JSON.stringify(_res.slice(0,50)));var _p=JSON.parse(localStorage.getItem('atheer-tachseeli-progress-v1')||'{}');_p.attempts=_p.attempts||{};var _mk=JSON.parse(localStorage.getItem('atheer-tachseeli-mistakes-v1')||'[]');S.questions.forEach(function(q,i){var _sec=(SECTIONS.find(function(s){return s.id===q.section})||{}).name||q.topic;var _a=_p.attempts[_sec]=_p.attempts[_sec]||{total:0,correct:0};_a.total++;if(S.answers[i]===q.correctIndex)_a.correct++;else if(S.answers[i]!==null&&!_mk.some(function(m){return m.q===q.text}))_mk.unshift({q:q.text,skill:_sec,chosen:q.options[S.answers[i]],correct:q.answer,explain:(q.steps||[]).join(' '),date:new Date().toISOString().slice(0,10)});});localStorage.setItem('atheer-tachseeli-progress-v1',JSON.stringify(_p));localStorage.setItem('atheer-tachseeli-mistakes-v1',JSON.stringify(_mk.slice(0,100)));}catch(e){}
   const mins=fmtTime((Date.now()-S.startAt)/1000);
   const isSection=S.mode==="section-level"||S.mode==="section-exam";
   const title=S.mode==="level"?"🎯 نتيجة تحديد المستوى":
     S.mode==="section-level"?"🎯 نتيجة اختبار مستوى قسم "+sectionName(S.sectionId)+(S.grade?" — "+GRADE_NAMES[S.grade]:""):
     S.mode==="section-exam"?"⏱️ نتيجة محاكاة قسم "+sectionName(S.sectionId)+(S.grade?" — "+GRADE_NAMES[S.grade]:""):
     "⏱️ نتيجة المحاكاة";
+  try{if(window.atheerSyncProgress)window.atheerSyncProgress('tachseeli',title.replace(/^[^\u0600-\u06FF]+/,''),pct)}catch(e){}
   const est=estimatedScore(S.questions,S.answers);
   const verdict=pct>=85?"مستوى ممتاز — ركّز على السرعة والدقة.":pct>=70?"مستوى جيد جدًا — عالج الأقسام الأضعف بالتدريب.":pct>=50?"مستوى متوسط — ابدأ بدروس التأسيس ثم تدريب كل قسم.":"تحتاج تأسيسًا — ابدأ بدروس التأسيس قسمًا قسمًا ثم أعد القياس.";
   let html="<h3 style='margin:0;color:#66590C;font-size:26px'>"+title+"</h3>"+
@@ -2160,7 +2165,7 @@ if(location.hash==="#classroom"){var sec2=document.getElementById("classroom");i
 
 <!-- ATHEER LABS: وضع دون إنترنت © 2026 أثير محمد عبدالله قاسم -->
 <div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin-inline:auto;box-sizing:border-box;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:14px;padding:10px 14px;font-family:inherit;font-size:15px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.25)">
-<p style="margin:0 0 8px">التدريب العام يعمل يعمل هذا المعمل كاملًا دون إنترنت بعد أول تحميل ناجح — كل المحتوى والتمارين مخزّنة على جهازك. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت عند استخدامها.</p>
+<p style="margin:0 0 8px">يعمل هذا المعمل كاملًا دون إنترنت بعد أول تحميل ناجح — كل المحتوى والتمارين مخزّنة على جهازك. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت عند استخدامها.</p>
 <button id="atheerInstallBtn" hidden style="background:#FEFAD6;color:#66590C;border:0;border-radius:10px;padding:8px 16px;font-weight:800;font-family:inherit;cursor:pointer">ثبّت المنصة</button>
 <button id="atheerOfflineClose" style="background:transparent;color:#fff;border:1px solid #FEF9D2;border-radius:10px;padding:8px 14px;font-family:inherit;cursor:pointer">حسنًا</button>
 </div>
@@ -2502,8 +2507,8 @@ function build(){
  $('atheerToolsBtn').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open'))render()};
  $('atheerTabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;tab=b.getAttribute('data-tab');[].forEach.call($('atheerTabs').children,function(x){x.classList.toggle('on',x===b)});render()});
  function go(el){panel.classList.remove('open');if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('atheer-flash');setTimeout(function(){el.classList.remove('atheer-flash')},2200)}
- function favs(){var f=read('atheer-favorites-v1',[]);return Array.isArray(f)?f:[]}
- function addFav(title,url){var f=favs().filter(function(x){return x.url!==url});f.unshift({title:title.slice(0,120),url:url,at:today()});write('atheer-favorites-v1',f.slice(0,50))}
+ function favs(){var f=read('atheer-tachseeli-favorites-v1',[]);return Array.isArray(f)?f:[]}
+ function addFav(title,url){var f=favs().filter(function(x){return x.url!==url});f.unshift({title:title.slice(0,120),url:url,at:today()});write('atheer-tachseeli-favorites-v1',f.slice(0,50))}
  function mistakes(){var m=read('atheer-tachseeli-mistakes-v1',[]);return Array.isArray(m)?m:[]}
  function render(){
   var body=$('atheerTabBody');
@@ -2530,7 +2535,7 @@ function build(){
     +(f.length?f.map(function(x,i){return '<div class="atheer-item"><span>⭐ '+esc(x.title)+'</span><span><button type="button" data-open="'+i+'">افتح</button> <button type="button" data-del="'+i+'" aria-label="حذف">🗑</button></span></div>'}).join(''):'<p>لا مفضلة بعد. أضف درسًا أو قسمًا ترجع له كثيرًا.</p>');
    $('atheerFavAdd').onclick=function(){addFav(document.title,location.pathname+location.hash);render()};
    body.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){location.href=f[+b.getAttribute('data-open')].url}});
-   body.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var g=favs();g.splice(+b.getAttribute('data-del'),1);write('atheer-favorites-v1',g);render()}});
+   body.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var g=favs();g.splice(+b.getAttribute('data-del'),1);write('atheer-tachseeli-favorites-v1',g);render()}});
   }
   else if(tab==='mistakes'){
    var m=mistakes().slice(0,20);
@@ -2546,14 +2551,8 @@ function build(){
    var key='atheer-daily-check:'+today(),done=read(key,{});
    var tasks=['سؤال اليوم أو تدريب سريع (10 أسئلة)','تدريب على '+(weak?'أضعف مهارة: '+weak:'مهارة من اختيارك')+' — 10 أسئلة','مراجعة آخر 5 أخطاء من «أخطائي»','درس تأسيس واحد أو شرح «💡 اشرح لي» لسؤال صعب','محاكاة قصيرة أو تحديد مستوى عند الحاجة'];
    body.innerHTML='<p><b>خطة اليوم '+today()+'</b> — علّم على ما أنجزته، ويُحفظ تلقائيًا:</p>'
-    +tasks.map(function(t,i){return '<label class="atheer-check"><input type="checkbox" data-task="'+i+'"'+(done[i]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join('')
-    +'<div>'+(document.getElementById('dailyPlan')||document.getElementById('startDailyPlan')?'<button type="button" class="act" id="atheerGoPlan">📅 افتح خطة المعمل</button>':'')
-    +(document.getElementById('atheerFriends')?'<button type="button" class="act" id="atheerGoFriends">👥 تحدي الأصدقاء</button>':'')
-    +(document.getElementById('sugCertDownload')||document.getElementById('atheerSuggest')?'<button type="button" class="act" id="atheerGoCert">🏆 شهادة مستواي</button>':'')+'</div>';
+    +tasks.map(function(t,i){return '<label class="atheer-check"><input type="checkbox" data-task="'+i+'"'+(done[i]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join('');
    body.querySelectorAll('[data-task]').forEach(function(c){c.onchange=function(){var d=read(key,{});d[c.getAttribute('data-task')]=c.checked;write(key,d)}});
-   var gp=$('atheerGoPlan');if(gp)gp.onclick=function(){go(document.getElementById('dailyPlan')||document.getElementById('startDailyPlan'))};
-   var gf=$('atheerGoFriends');if(gf)gf.onclick=function(){go(document.getElementById('atheerFriends'))};
-   var gc=$('atheerGoCert');if(gc)gc.onclick=function(){go(document.getElementById('atheerSuggest'))};
   }
   else if(tab==='print'){
    body.innerHTML='<p>اطبع الصفحة الحالية نظيفة، أو ملخصك (مفضلة + أخطاء + خطة اليوم):</p>'
@@ -2587,7 +2586,7 @@ function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function weakest(){
  var rows=[];
- ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+ ['atheer-tachseeli-progress-v1'].forEach(function(k){
   var at=(read(k,{})||{}).attempts||{};
   Object.keys(at).forEach(function(s){var v=at[s]||{};if(v.total>=3)rows.push({skill:s,total:v.total,acc:v.correct/v.total})});
  });
@@ -2688,7 +2687,7 @@ setTimeout(add,1200);setTimeout(add,3500);
 if(window.__atheerPath)return;window.__atheerPath=true;
 if(/classroom|certificate/.test(location.pathname))return;
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function attempts(){var n=0;['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});var log=read('atheer-lab-progress-v1',[]);return n+(Array.isArray(log)?log.length:0)}
+function attempts(){var n=0;['atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});return n}
 function goTo(sel,texts){
  var el=sel&&document.querySelector(sel);
  if(!el)el=[].slice.call(document.querySelectorAll('button,a,h2,h3')).filter(function(b){return texts.test(b.textContent||'')})[0];
@@ -2696,14 +2695,14 @@ function goTo(sel,texts){
 }
 function build(){
  if(!document.body||document.getElementById('atheerPath'))return;
- var att=attempts(),mistakes=read('atheer-tachseeli-mistakes-v1',[]),state=read('atheer-path-v1',{});
+ var att=attempts(),mistakes=read('atheer-tachseeli-mistakes-v1',[]),state=read('atheer-tachseeli-path-v1',{});
  var steps=[
   {n:'١) تحديد المستوى',d:'اعرف مستواك وابدأ صح.',done:att>0,btn:'ابدأ تحديد المستوى',fn:function(){goTo('#level',/تحديد المستوى/)}},
-  {n:'٢) درس قصير',d:'فكرة بسيطة بمثال واحد.',done:!!state.lesson,btn:'افتح درسًا قصيرًا',fn:function(){state.lesson=true;try{localStorage.setItem('atheer-path-v1',JSON.stringify(state))}catch(e){}goTo('#lessons',/دروس التأسيس|درس قصير|دروس/)}},
-  {n:'٣) تدريب',d:'أسئلة وتصحيح فوري.',done:att>=10,btn:'ابدأ التدريب',fn:function(){goTo('#training',/ابدأ التدريب|تدريب حسب|تدريب مفتوح|خطة اليوم/)}},
+  {n:'٢) درس قصير',d:'فكرة بسيطة بمثال واحد.',done:!!state.lesson,btn:'افتح درسًا قصيرًا',fn:function(){state.lesson=true;try{localStorage.setItem('atheer-tachseeli-path-v1',JSON.stringify(state))}catch(e){}goTo('#lessons',/دروس التأسيس|درس قصير|دروس/)}},
+  {n:'٣) تدريب',d:'أسئلة وتصحيح فوري.',done:att>=10,btn:'ابدأ التدريب',fn:function(){var b=document.querySelector('[data-train]');if(b){b.scrollIntoView({behavior:'smooth',block:'center'});b.click()}else goTo('#lessons',/دروس التأسيس/)}},
   {n:'٤) مراجعة الأخطاء',d:'افهم سبب كل خطأ.',done:false,btn:'راجع أخطائي'+(Array.isArray(mistakes)&&mistakes.length?' ('+mistakes.length+')':''),fn:function(){var b=document.getElementById('atheerToolsBtn');if(b)b.click();var tab=document.querySelector('#atheerTabs [data-tab="mistakes"]');if(tab)tab.click()}},
-  {n:'٥) إعادة التدريب',d:'قوِّ أضعف مهارة عندك.',done:att>=20,btn:'أعد التدريب على ضعفي',fn:function(){goTo('#training',/خطة اليوم|ابدأ التدريب|تدريب حسب|تدريب مفتوح/)}},
-  {n:'٦) المحاكاة',d:'اختبار تجريبي بمؤقت.',done:!!state.sim,btn:'ابدأ المحاكاة',fn:function(){state.sim=true;try{localStorage.setItem('atheer-path-v1',JSON.stringify(state))}catch(e){}goTo('#exam',/محاكاة/)}}
+  {n:'٥) إعادة التدريب',d:'قوِّ أضعف مهارة عندك.',done:att>=20,btn:'أعد التدريب على ضعفي',fn:function(){var b=document.querySelector('[data-train]');if(b){b.scrollIntoView({behavior:'smooth',block:'center'});b.click()}else goTo('#lessons',/دروس التأسيس/)}},
+  {n:'٦) المحاكاة',d:'اختبار تجريبي بمؤقت.',done:!!state.sim,btn:'ابدأ المحاكاة',fn:function(){state.sim=true;try{localStorage.setItem('atheer-tachseeli-path-v1',JSON.stringify(state))}catch(e){}goTo('#exam',/محاكاة/)}}
  ];
  var sec=document.createElement('section');sec.className='atheer-path';sec.id='atheerPath';sec.setAttribute('aria-label','مسار المذاكرة');
  sec.innerHTML='<h2>🗺️ مسار مذاكرتك الواضح</h2><div class="atheer-steps">'
@@ -2736,51 +2735,40 @@ function formulas(){
 }
 function progress(){
  var total=0,correct=0;
- ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+ ['atheer-tachseeli-progress-v1'].forEach(function(k){
   var at=(read(k,{})||{}).attempts||{};
   Object.keys(at).forEach(function(s){total+=(at[s]||{}).total||0;correct+=(at[s]||{}).correct||0});
  });
- var log=read('atheer-lab-progress-v1',[]);if(Array.isArray(log))total+=log.length;
- var m=read('atheer-tachseeli-mistakes-v1',[]),f=read('atheer-favorites-v1',[]);
+ 
+ var m=read('atheer-tachseeli-mistakes-v1',[]),f=read('atheer-tachseeli-favorites-v1',[]);
  return{total:total,acc:total&&correct?Math.round(correct/total*100):null,mistakes:Array.isArray(m)?m.length:0,favs:Array.isArray(f)?f.length:0};
 }
 function build(){
  if(!document.body||document.getElementById('atheerLpc'))return;
- var p=progress(),laws=formulas(),saved=read('atheer-laws-v1',[]);
+ var p=progress(),laws=formulas(),saved=read('atheer-tachseeli-laws-v1',[]);
  var sec=document.createElement('section');sec.className='atheer-lpc';sec.id='atheerLpc';sec.setAttribute('aria-label','قوانيني وتقدمي وشهادتي');
  sec.innerHTML='<h2>📐 قوانيني وتقدمي وشهادتي</h2>'
   +'<p><b>متابعة تقدمي:</b> '+(p.total?('أنجزت '+p.total+' محاولة/تمرينًا على هذا الجهاز'+(p.acc!=null?' بدقة '+p.acc+'%':'')+'، وأخطاء محفوظة للمراجعة: '+p.mistakes+'، ومفضلة: '+p.favs+'.'):'ابدأ التدريب وستظهر متابعة تقدمك هنا تلقائيًا.')+'</p>'
   +'<div><button type="button" id="atheerSaveLaws">💾 احفظ قوانين هذا المعمل</button>'
   +'<button type="button" id="atheerPrintLaws">🖨️ اطبع قوانيني</button>'
-  +'<button type="button" id="atheerGoProgress">🗺️ خريطة تقدمي</button>'
-  +'<button type="button" id="atheerShareCert">🏆 شارك شهادة مستواي</button></div>'
+  +'</div>'
   +'<div id="atheerLawsList">'+(saved.length?'<p><b>قوانينك المحفوظة ('+saved.length+'):</b></p><ul>'+saved.slice(0,15).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p>اضغط «احفظ قوانين هذا المعمل» لحفظ قوانينه هنا على جهازك.</p>')+'</div>';
  var path=document.getElementById('atheerPath');
  if(path&&path.parentNode)path.parentNode.insertBefore(sec,path.nextSibling);
  else{var main=document.querySelector('main')||document.body;main.insertBefore(sec,main.firstChild)}
  document.getElementById('atheerSaveLaws').onclick=function(){
-  var all=read('atheer-laws-v1',[]);laws.forEach(function(x){if(all.indexOf(x)<0)all.push(x)});
+  var all=read('atheer-tachseeli-laws-v1',[]);laws.forEach(function(x){if(all.indexOf(x)<0)all.push(x)});
   if(!laws.length)all.push(document.title+' — راجع دروس التأسيس لقوانين هذا المعمل');
-  try{localStorage.setItem('atheer-laws-v1',JSON.stringify(all.slice(0,60)))}catch(e){}
+  try{localStorage.setItem('atheer-tachseeli-laws-v1',JSON.stringify(all.slice(0,60)))}catch(e){}
   document.getElementById('atheerLawsList').innerHTML='<p><b>تم الحفظ ✅ قوانينك المحفوظة ('+all.length+'):</b></p><ul>'+all.slice(0,15).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
  };
  document.getElementById('atheerPrintLaws').onclick=function(){
-  var all=read('atheer-laws-v1',[]);if(!all.length)all=laws;
+  var all=read('atheer-tachseeli-laws-v1',[]);if(!all.length)all=laws;
   var w=open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
   w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قوانيني — ATHEER LABS</title><style>body{font-family:system-ui;line-height:2;font-size:15pt}</style></head><body><h1>📐 قوانيني — ATHEER LABS</h1><ul>'
    +all.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')
    +'</ul><footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer><script>onload=function(){print()}<\/script></body></html>');
   w.document.close();
- };
- document.getElementById('atheerGoProgress').onclick=function(){
-  var el=document.getElementById('frMap')||document.getElementById('atheerFriends');
-  if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
-  else{var b=document.getElementById('atheerToolsBtn');if(b)b.click();var tab=document.querySelector('#atheerTabs [data-tab="plan"]');if(tab)tab.click()}
- };
- document.getElementById('atheerShareCert').onclick=function(){
-  var share=document.getElementById('sugCertShare'),host=document.getElementById('atheerSuggest');
-  if(host)host.scrollIntoView({behavior:'smooth',block:'center'});
-  if(share)setTimeout(function(){share.click()},700);
  };
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
@@ -2822,7 +2810,7 @@ function toast(){
  clearTimeout(timer);timer=setTimeout(function(){el.style.display='none'},2600);
 }
 document.addEventListener('click',function(e){
- var b=e.target.closest&&e.target.closest('#atheerPath [data-step],#atheerSmartGo,#atheerSaveLaws,#atheerShareCert');
+ var b=e.target.closest&&e.target.closest('#atheerPath [data-step],#atheerSmartGo,#atheerSaveLaws');
  if(b)setTimeout(toast,350);
 },true);
 document.addEventListener('change',function(e){
@@ -2839,11 +2827,11 @@ if(/classroom|certificate/.test(location.pathname))return;
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function stats(){
  var total=0,correct=0;
- ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+ ['atheer-tachseeli-progress-v1'].forEach(function(k){
   var at=(read(k,{})||{}).attempts||{};
   Object.keys(at).forEach(function(s){total+=(at[s]||{}).total||0;correct+=(at[s]||{}).correct||0});
  });
- var log=read('atheer-lab-progress-v1',[]);if(Array.isArray(log)){total+=log.length;correct+=log.length}
+ 
  return{total:total,correct:correct,acc:total?Math.round(correct/total*100):null};
 }
 var LEVELS=[[0,'🌱 بداية الطريق'],[40,'🌿 يتطور'],[60,'⭐ جيد جدًا'],[75,'🚀 متقدم'],[90,'🏆 متقن']];
@@ -2889,7 +2877,7 @@ setTimeout(build,1100);
 if(window.__atheerFoundation)return;window.__atheerFoundation=true;
 if(/classroom|certificate/.test(location.pathname))return;
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function attempts(){var n=0;['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});var log=read('atheer-lab-progress-v1',[]);return n+(Array.isArray(log)?log.length:0)}
+function attempts(){var n=0;['atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});return n}
 function build(){
  if(!document.body||document.getElementById('atheerFoundation'))return;
  var att=attempts(),isCode=/python|sql/i.test(location.pathname+document.title);
@@ -2926,10 +2914,7 @@ setTimeout(build,1300);
 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfWdUsWNTLD7cZsQrUNhcI9ItoeFKHpCIb0ivrY433_2s7qdA/viewform" target="_blank" rel="noopener" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:12px 22px;font:700 17px system-ui;text-decoration:none;min-height:48px;display:inline-flex;align-items:center">🛠️ الإبلاغ عن مشكلة أو تقديم اقتراح</a>
 </div>
 <div id="atheer-details-bar" dir="rtl" style="position:sticky;top:8px;z-index:999;margin:12px auto;max-width:980px;justify-content:center;display:flex;gap:6px;flex-wrap:wrap">
-<a href="https://atheer-labs.com/" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;text-decoration:none;font-size:14px">🏠 الرئيسية</a>
-<button onclick="alert('اختر درسًا أو تمرينًا، حلّ، اقرأ الشرح المكتوب، راجع أخطاءك، ثم أعد التدريب أو ادخل المحاكاة. تقدمك محفوظ على هذا الجهاز ويمكنك الاستكمال من حيث وقفت.')" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:14px">❓ كيف أستخدم المعمل؟</button>
-<button onclick="atheerFont(0.1)" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;cursor:pointer">A+</button>
-<button onclick="atheerFont(-0.1)" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;cursor:pointer">A-</button>
+<span dir="ltr" style="display:inline-flex;gap:6px"><button onclick="atheerFont(-0.1)" aria-label="تصغير الخط" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;cursor:pointer">A-</button><button onclick="atheerFont(0.1)" aria-label="تكبير الخط" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;cursor:pointer">A+</button></span>
 <span id="atheer-progress-chip" style="background:#FEFDE9;color:#66590C;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;font-size:14px">📈 تقدمي على هذا الجهاز</span></div>
 <script>(function(){var fs=parseFloat(localStorage.getItem('atheer-font-scale')||'1');document.documentElement.style.fontSize=(16*fs)+'px';window.atheerFont=function(d){fs=Math.min(1.4,Math.max(0.85,fs+d));localStorage.setItem('atheer-font-scale',fs);document.documentElement.style.fontSize=(16*fs)+'px'};var done=0;try{for(var i=0;i<localStorage.length;i++){if(/progress|attempt|score|completed|done/i.test(localStorage.key(i)))done++}}catch(e){}var c=document.getElementById('atheer-progress-chip');if(c)c.textContent='📈 تقدمي على هذا الجهاز: '+(done?done+' سجل تقدم':'ابدأ أول تمرين')})();</script><section dir="rtl" style="max-width:900px;margin:24px auto;padding:18px;background:#FEFDE9;border:2px solid #F0E08A;border-radius:16px;color:#66590C;line-height:1.9"><h2>المصداقية العلمية</h2><p>محتوى الكتاب من تأليف أثير محمد عبدالله قاسم ومميز بعبارة «من كتاب أثير». بقية الأسئلة أصلية مولّدة برمجيًا بقوالب من إعداد المنصة، وليست من اختبارات رسمية أو تجميعات. محاكاة قياس تدريبية غير رسمية، ودرجتها تقديرية وليست درجة قياس الرسمية. © 2026 أثير محمد عبدالله قاسم — ATHEER LABS، جميع الحقوق محفوظة.</p></section>
 <!-- ATHEER SESSION RESUME v1 -->
@@ -2978,7 +2963,7 @@ function resume(s){
 }
 function init(){var s=load();if(s&&!active())banner(s)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-setInterval(save,500);
+setInterval(function(){if(!document.hidden)save();},500);
 window.addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
 })();
@@ -3172,12 +3157,286 @@ html[data-atheer-theme=dark] button,html[data-atheer-theme=dark] .btn{color:#2E2
     };
   }
   logAttempts();
-  setInterval(logAttempts, 3000);
+  setInterval(function(){if(!document.hidden)logAttempts();}, 3000);
   window.addEventListener('beforeunload', logAttempts);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
-  setInterval(build, 4000);
+  setInterval(function(){if(!document.hidden)build();}, 4000);
 })();
 
 </script>
+
+<!-- ATHEER GUIDE v1: دليل الاستخدام والمميزات -->
+<style id="atheer-guide-vars">:root{--ag-btn-bg:#66590C;--ag-btn-fg:#FFFFFF;--ag-btn-border:#F0E08A;--ag-bg:#FEFDE9;--ag-text:#2E2A06;--ag-head:#66590C;--ag-border:#DCC84E;--ag-soft:#FEF9D2}html[data-atheer-theme=dark]{--ag-btn-bg:#F7EC9B;--ag-btn-fg:#3F3607;--ag-btn-border:#66590C;--ag-bg:#38330D;--ag-text:#FEF9D2;--ag-head:#F7EC9B;--ag-border:#66590C;--ag-soft:#3B360F}</style>
+
+<style id="atheer-guide-style">
+#atheerGuideBtn{display:inline-block;margin:12px auto 4px;background:var(--ag-btn-bg)!important;color:var(--ag-btn-fg)!important;border:2px solid var(--ag-btn-border)!important;border-radius:999px;padding:13px 28px!important;font:inherit;font-weight:800;font-size:1.08rem;cursor:pointer;min-height:54px;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+#atheerGuideBtn:hover{filter:brightness(1.1)}
+#atheerGuideDialog{width:min(94vw,880px);max-height:88vh;padding:0;border:3px solid var(--ag-border);border-radius:20px;background:var(--ag-bg);color:var(--ag-text);line-height:1.95;font-size:1.05rem}
+#atheerGuideDialog::backdrop{background:rgba(0,0,0,.55)}
+#atheerGuideDialog .ag-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ag-bg);border-bottom:2px solid var(--ag-border);padding:14px 20px;z-index:2}
+#atheerGuideDialog .ag-head b{font-size:1.3rem;color:var(--ag-head)}
+#atheerGuideDialog .ag-close{background:var(--ag-btn-bg)!important;color:var(--ag-btn-fg)!important;border:2px solid var(--ag-btn-border)!important;border-radius:999px;padding:10px 20px!important;font:inherit;font-weight:800;cursor:pointer;min-height:48px;flex:none}
+#atheerGuideDialog .ag-body{padding:6px 22px 24px;overflow-y:auto;max-height:calc(88vh - 84px)}
+#atheerGuideDialog h3{color:var(--ag-head);margin:22px 0 6px;font-size:1.22rem;border-inline-start:6px solid var(--ag-border);padding-inline-start:10px}
+#atheerGuideDialog ul,#atheerGuideDialog ol{margin:6px 0;padding-inline-start:26px}
+#atheerGuideDialog li{margin:6px 0}
+#atheerGuideDialog .ag-links{display:flex;flex-wrap:wrap;gap:8px}
+#atheerGuideDialog .ag-links a{background:var(--ag-soft);color:var(--ag-head);border:2px solid var(--ag-border);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:800;min-height:48px;display:inline-flex;align-items:center}
+@media(max-width:560px){#atheerGuideDialog{width:96vw;max-height:92vh}#atheerGuideDialog .ag-body{padding:6px 14px 20px;max-height:calc(92vh - 84px)}}
+@media print{#atheerGuideBtn,#atheerGuideDialog{display:none!important}}
+</style>
+
+<script>
+(function(){
+if(window.__atheerGuide)return;window.__atheerGuide=true;
+var TITLE='دليل استخدام معمل التحصيلي رياضيات ومميزاته';
+var CONTENT=`
+<h3>🚀 خطوات البدء</h3>
+<ol>
+<li>اختر مستواك الدراسي أعلى المعمل: «🌐 كل المستويات» أو «1️⃣ أول ثانوي» أو «2️⃣ ثاني ثانوي» أو «3️⃣ ثالث ثانوي»؛ يُحفظ اختيارك على جهازك وتتفلتر الأقسام والدروس والأسئلة عليه.</li>
+<li>ابدأ بـ«🎯 ابدأ تحديد المستوى (15 سؤالًا)»: 15 سؤالًا مختلطًا في 23 دقيقة، يعطيك نتيجتك ودرجتك التقديرية وتحليلك حسب القسم.</li>
+<li>راجع درس تأسيس القسم الأضعف في «أقسام المنهج ودروس التأسيس»، ثم اضغط «✏️ تدرّب على …» للتدريب المفتوح بتصحيح فوري.</li>
+<li>جرّب «🎯 اختبار مستوى قسم …» أو «⏱️ محاكاة قسم …» داخل بطاقة كل قسم، ثم «⏱️ ابدأ المحاكاة» العامة.</li>
+<li>راجع أخطاءك من «🔍 أدواتي ← 📒 أخطائي» أو «🤖 مساعد أخطائي». كل التدريب العام مفتوح دون تسجيل.</li>
+</ol>
+
+<h3>🧭 أقسام المعمل وأزراره الرئيسية</h3>
+<ul>
+<li><b>أقسام المنهج ودروس التأسيس:</b> خمسة أقسام — الجبر، الهندسة، حساب المثلثات، التفاضل والتكامل، الإحصاء والاحتمال. في بطاقة كل قسم: موضوعاته، وشارة بعدد قوالب أسئلته في مستواك المختار، و«درس تأسيس قصير — القوانين بالإنجليزية (Formulas in English)» يفتح نقاط الدرس والقوانين وشرحًا مبسطًا بالعربية (الفكرة ببساطة، طريقة أسهل، خطوات قصيرة، مثال محلول، خطأ شائع).</li>
+<li><b>✏️ تدرّب على (القسم):</b> تدريب مفتوح سؤالًا بسؤال بتصحيح فوري وحل خطوة بخطوة، وزر «سؤال جديد ↻» لمتابعة بلا عدد ثابت، و«خروج» للإنهاء. يظهر تقدمك و«✅ صح: … من …» وزمن السؤال وزمن الجلسة.</li>
+<li><b>🎯 اختبار مستوى قسم …:</b> 10 أسئلة من القسم وحده في 12 دقيقة. و<b>⏱️ محاكاة قسم …:</b> 15 سؤالًا من القسم وحده في 20 دقيقة. كلاهما بنتيجة ودرجة تقديرية وتحليل حسب موضوعات القسم وخطة لرفع درجتك ومراجعة حلول.</li>
+<li><b>تحديد المستوى:</b> «🎯 ابدأ تحديد المستوى (15 سؤالًا)» في 23 دقيقة، موزعة بالتناوب على أقسام مستواك المختار (عند «كل المستويات»: 3 أسئلة من كل قسم من الأقسام الخمسة)، وبصعوبة متدرجة داخل الجلسة. ابدأه دون مراجعة سريعة قبله لتعكس النتيجة مستواك الحقيقي.</li>
+<li><b>المحاكاة:</b> اختر «عدد الأسئلة» (10 أو 20 أو 30 أو 40) و«الوقت (دقيقة)» (15 أو 30 أو 45 أو 60؛ الافتراضي 20 سؤالًا في 30 دقيقة) ثم «⏱️ ابدأ المحاكاة». تجيب دون تغذية فورية كما في الاختبار، وتتنقل بـ«السابق / التالي»، و«إنهاء وعرض النتيجة» للتسليم، وعند انتهاء الوقت تُسلَّم إجاباتك تلقائيًا. النتيجة: درجتك ودرجة تقديرية تقريبية (ليست درجة رسمية) وتحليل حسب القسم ومراجعة الأسئلة والحلول، وزر «إعادة بنفس النوع».</li>
+<li><b>🎯 تدريب سريع بمؤقّت</b> (بانر أعلى المعمل): «🚀 ابدأ التدريب السريع» 10 أسئلة في 3 دقائق بنقاط سرعة وسلسلة إجابات، و«❓ سؤال اليوم» سؤال واحد في دقيقة، و«⏱️ تحدي 5 دقائق» 10 أسئلة في 5 دقائق.</li>
+<li><b>📅 خطتي اليومية الذكية</b> (في قسم الأشكال والطباعة): موعد الاختبار ودقائق المذاكرة يوميًا وأضعف قسم ثم «اصنع خطتي» لجدول يومي حتى 14 يومًا يركز على قسمك الأضعف.</li>
+
+<li><b>💬 اسأل واشرح لي:</b> اكتب سؤالك أو اضغط «🎙️ تكلّم» إن دعم متصفحك الميكروفون، ثم «🧩 اشرح لي». الشرح من دروس وقوانين مدمجة في المعمل، ويحل أنماطًا حسابية شائعة بأرقامك أنت؛ ليس ذكاءً اصطناعيًا عامًا، فقد لا يطابق سؤالًا خارج أنماطه — راجع الناتج دائمًا.</li>
+<li><b>📷 صوّر السؤال واشرحه:</b> اختر صورة سؤال، وستُقرأ على جهازك (أول مرة تحتاج إنترنت لتحميل أداة القراءة)، ثم راجع النص وصحّح أي كلمة قبل الضغط على «اشرح لي». الصورة الواضحة القريبة تعطي قراءة أدق.</li>
+<li><b>🤖 مساعد أخطائي:</b> ملخص محاولاتك ودقتك وأضعف مهارة/قسم وآخر أخطائك، مع زر للتدرب عليها مباشرة.</li>
+<li><b>🏆 شهادة مستواي:</b> اكتب اسمك ثم «⬇️ تنزيل الشهادة» أو «📤 مشاركة الشهادة». شهادة تحفيزية غير رسمية مبنية على نتيجتك المحلية على هذا الجهاز.</li>
+<li><b>👥 تحدي الأصدقاء:</b> «🎲 أنشئ رمز تحدي جديد» أو أدخل رمز صديقك واضغط «🚀 ابدأ التحدي بالرمز»؛ من يدخل بالرمز نفسه يحل الأسئلة العشرة نفسها، ثم قارنا النقاط والوقت برابط النتيجة. دون حسابات، وكل شيء على الجهاز.</li>
+<li><b>🗺️ خريطة تقدمي البصرية:</b> دقتك في كل مهارة/قسم من تدريبك على هذا الجهاز، والأضعف مظللة لتبدأ بها؛ «🔄 حدّث الخريطة» لتحديثها.</li>
+<li><b>🔔 تذكير مذاكرة يومي (اختياري):</b> اختر الوقت، فإما «🔔 فعّل إشعارات المتصفح» لتنبيه عند فتح المنصة بعد وقتك إن سمحت بالإشعارات، أو «📅 نزّل تذكير التقويم اليومي» لملف تقويم يذكّرك كل يوم حتى والمنصة مغلقة.</li>
+<li><b>🧰 أدواتي</b> (زر «🔍 أدواتي» أسفل الشاشة): تبويبات «🔍 بحث» داخل المعمل، «⭐ مفضلة»، «📒 أخطائي»، «📅 خطتي اليوم» بمهام تُعلَّم وتُحفظ، و«🖨️ طباعة» الصفحة أو ملخصك. وبجانبه زر «🌙 ليلي / ☀️ نهاري» لتبديل المظهر، وقد يظهر «↩ أكمل من حيث وقفت» للرجوع لموضعك في الصفحة.</li>
+<li><b>🗺️ مسار مذاكرتك الواضح:</b> ست خطوات مرتبة (تحديد المستوى ← درس قصير ← تدريب ← مراجعة الأخطاء ← إعادة التدريب ← المحاكاة) بأزرار تنقلك لكل خطوة وتُعلَّم ✅ مع تقدمك. وقسم «📐 قوانيني وتقدمي وشهادتي» لحفظ قوانين المعمل وطباعتها ومتابعة تقدمك، وبطاقة «🧭 خطوتك التالية الذكية» تقترح أضعف مهارة/قسم عندك من بيانات جهازك.</li>
+<li><b>🎨 أسئلة الأشكال والرسوم:</b> «🎨 تدريب أشكال ورسوم (10 أسئلة)» مرسومة داخل المعمل بتصحيح وشرح فوري. و«🖨️ طباعة واجب/اختبار» تطبع 10 أسئلة أشكال، ومع خيار «مفتاح الإجابة للمعلم في صفحة منفصلة» يخرج المفتاح منفصلًا.</li>
+<li><b>⭐ قيّم تجربتك / 🛠️ الإبلاغ عن مشكلة:</b> نموذجان خارجيان في أسفل المعمل، وزرا «A- / A+» لتكبير الخط وتصغيره.</li>
+
+</ul>
+
+<h3>✏️ طريقة الإجابة والتصحيح و«اشرح لي»</h3>
+<ul>
+<li>كل سؤال بأربعة خيارات: اضغط اختيارك. في <b>تدريب القسم</b> يُصحَّح فورًا: تتلون الإجابة الصحيحة ويظهر «الحل خطوة بخطوة»، ثم «سؤال جديد ↻».</li>
+<li>في <b>تحديد المستوى والمحاكاة واختبارات القسم</b> لا تصحيح فوريًا: اختيارك يُحفظ ويمكنك تغييره والتنقل بـ«السابق / التالي» قبل «إنهاء وعرض النتيجة»، ومراجعة الحلول كاملة في النتيجة.</li>
+<li>زر «💡 اشرح لي»: <b>قبل كشف الإجابة</b> يعطيك تلميحًا (وش المطلوب؟ الفكرة ببساطة، طريقة أسهل، خطأ شائع) دون الحل؛ و<b>بعد الإجابة في التدريب</b> — وفي مراجعة النتيجة — يضيف الحل مبسطًا خطوة بخطوة والإجابة.</li>
+<li>«خروج» ينهي الجلسة الحالية. وجلسة اختبار/محاكاة غير منتهية تُحفظ على جهازك ويظهر لك شريط «💾 لديك جلسة اختبار/محاكاة محفوظة» بزر «▶ استئناف الجلسة» أو «حذف الجلسة المحفوظة»؛ إن انتهت مهلتها أثناء غيابك تُسلَّم بإجاباتك المحفوظة.</li>
+</ul>
+
+<h3>💾 حفظ التقدم وتصديره — وحدوده</h3>
+<ul>
+<li>تقدمك يُحفظ تلقائيًا في <b>متصفح هذا الجهاز</b> (localStorage) بمفاتيح منفصلة لهذا المعمل وحده، منها <span dir="ltr">atheer-tachseeli-progress-v1</span> و<span dir="ltr">atheer-tachseeli-mistakes-v1</span> و<span dir="ltr">atheer-tachseeli-results-v1</span> (آخر 50 نتيجة) ومستواك الدراسي المختار، فلا يختلط تقدمه ببقية المعامل على الجهاز نفسه.</li>
+<li>قسم «💾 بياناتي وتقدّمي» في أسفل المعمل: «▶️ استكمال التدريب»، «📋 سجل المحاولات»، «⬇️ تنزيل نسخة احتياطية» (ملف JSON ببيانات هذا المعمل)، «⬆️ استعادة نسخة» لاسترجاعها على جهاز آخر، «🗂️ إدارة المساحة»، و«🗑️ مسح بيانات هذا المعمل» (يمسح هذا المعمل فقط بعد تأكيد).</li>
+<li>لأن الحفظ محلي: تغيير الجهاز أو المتصفح أو مسح بيانات المتصفح يفقد التقدم ما لم تنزّل نسخة احتياطية وتستعدها. أخطاؤك المحفوظة للمراجعة آخر 100 خطأ.</li>
+<li><b>دون اتصال:</b> بعد أول تحميل ناجح تُخزَّن صفحة المعمل على جهازك فيعمل التدريب المحمّل دون إنترنت. أما فصلي والمزامنة وقراءة صورة السؤال أول مرة فتحتاج اتصالًا.</li>
+</ul>
+
+<h3>🚪 فصلي: الاستثناء الوحيد من الدخول المفتوح</h3>
+<ul>
+<li>المعمل كله — الدروس والتدريب وتحديد المستوى والمحاكاة — <b>عام ومفتوح للجميع دون تسجيل</b> ودون رمز.</li>
+<li>«🚪 الانضمام للفصل» وحده لطلاب أثير المسجلين: أدخل <b>رمز الفصل</b> الذي تعطيك إياه معلمك واسم الطالب، ثم «🎓 دخول الطالب» أو «✍️ انضمام طالب جديد» (انضمام الجديد يبقى بانتظار موافقة المعلم) أو «👩‍🏫 دخول المعلم». كلمة المرور تُدخل داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ في صفحة المعمل.</li>
+<li><b>المزامنة مشروطة:</b> إذا سجلت دخولك طالبًا في فصلي وبقيت جلستك في هذا المتصفح، تُرسل نتيجة إتمام التدريب أو المحاكاة أو تحديد المستوى إلى سجل فصلي عند المعلم. دون جلسة طالب مسجل يبقى تقدمك على جهازك فقط ولا يصل إلى المعلم.</li>
+</ul>
+
+<h3>⭐ المميزات — كما هي فعلًا في هذا المعمل</h3>
+<ul>
+<li>120 قالب سؤال أصليًا مولّدًا تتغير أرقامه كل مرة: الجبر 25، الهندسة 24، حساب المثلثات 22، التفاضل والتكامل 25، الإحصاء والاحتمال 24. وبحسب المستوى: أول ثانوي 40 قالبًا، ثاني ثانوي 46، ثالث ثانوي 34 (التفاضل والتكامل لثالث ثانوي). أسئلة أصلية من منهج رياضيات الثانوي، لا أسئلة منسوخة من تجميعات.</li>
+<li>درس تأسيس قصير لكل قسم من الأقسام الخمسة: قوانين بالإنجليزية كما ترد في الاختبار، وشرح مبسط بالعربية بمثال محلول وخطأ شائع.</li>
+<li>تدريب مفتوح لكل قسم بتصحيح فوري وحل خطوة بخطوة، واختبار مستوى قسم (10 أسئلة) ومحاكاة قسم (15 سؤالًا) بتحليل حسب الموضوع وخطة.</li>
+<li>تحديد مستوى عام 15 سؤالًا، ومحاكاة بعدد أسئلة ووقت تختارهما، ودرجة تقديرية تقريبية معلنة أنها ليست رسمية، وتحليل حسب القسم ومراجعة حلول كاملة.</li>
+<li>«💡 اشرح لي» تلميحًا قبل الإجابة وحلًا مبسطًا بعدها، واستئناف جلسة اختبار/محاكاة محفوظة على جهازك.</li>
+<li>سؤال يوم وتحديات مؤقتة وخطة مذاكرة بموعد اختبارك وأضعف قسم، ومراجعة أخطاء محفوظة ومساعد أخطاء وشهادة مستوى تحفيزية غير رسمية.</li>
+<li>دخول عام مفتوح دون تسجيل، وحفظ محلي منفصل لهذا المعمل مع نسخة احتياطية قابلة للتنزيل والاستعادة، وعمل دون اتصال بعد أول تحميل.</li>
+<li>وضع ليلي/نهاري، وتكبير خط، وبحث ومفضلة وطباعة داخل المعمل.</li>
+</ul>
+
+<h3>🔗 المنصة وبقية المعامل</h3>
+<p class="ag-links">
+<a href="https://atheer-labs.com/">🏠 منصة ATHEER LABS</a>
+<a href="https://atheer-labs.com/python.html">🐍 معمل Python</a>
+<a href="https://atheer-labs.com/sql.html">🗄️ معمل SQL</a>
+<a href="https://atheer-labs.com/qudrat.html">🧮 معمل القدرات الكمي</a>
+</p>
+`;
+var dlg=null,opener=null;
+function build(){
+ if(dlg)return dlg;
+ dlg=document.createElement('dialog');dlg.id='atheerGuideDialog';
+ dlg.setAttribute('aria-label',TITLE);
+ dlg.innerHTML='<div class="ag-head"><b>📖 '+TITLE+'</b><button type="button" class="ag-close">✕ إغلاق</button></div><div class="ag-body">'+CONTENT+'</div>';
+ document.body.appendChild(dlg);
+ dlg.querySelector('.ag-close').addEventListener('click',close);
+ dlg.addEventListener('click',function(e){if(e.target===dlg)close();});
+ dlg.addEventListener('close',function(){if(opener&&opener.focus)opener.focus();});
+ return dlg;
+}
+function open(from){
+ opener=from||document.getElementById('atheerGuideBtn');
+ var d=build();
+ if(typeof d.showModal==='function'){if(!d.open)d.showModal();}
+ else{d.setAttribute('open','');}
+ var c=d.querySelector('.ag-close');if(c)c.focus();
+}
+function close(){if(!dlg)return;if(typeof dlg.close==='function'&&dlg.open)dlg.close();else dlg.removeAttribute('open');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dlg&&dlg.open&&typeof dlg.showModal!=='function')close();});
+function wire(){
+ var btn=document.getElementById('atheerGuideBtn');
+ if(btn&&!btn.__agWired){btn.__agWired=true;btn.addEventListener('click',function(){open(btn);});}
+ /* زر المساعدة القائم «كيف أستخدم المعمل؟» يفتح الدليل الكامل بدل التنبيه القصير */
+ var all=document.querySelectorAll('button');
+ for(var i=0;i<all.length;i++){var b=all[i];
+  if(b.id!=='atheerGuideBtn'&&!b.__agWired&&(b.textContent||'').indexOf('كيف أستخدم المعمل')>-1){
+   b.__agWired=true;b.removeAttribute('onclick');
+   (function(bb){bb.addEventListener('click',function(){open(bb);});})(b);
+  }
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+setTimeout(wire,800);
+})();
+</script>
+
+<!-- ATHEER LOGO GRAPHICS QUALITY v1: balanced logo + in-lab graphics, readable font -->
+<style id="atheer-logo-graphics">
+/* الشعار والرسم الرئيسي بحجمين متناسبين: شعار 150px ورسم المعمل 178px، لا تمدد (contain + height:auto) */
+header img.brand-logo{width:150px!important;height:150px!important;object-fit:contain;background:#fff;border-radius:22px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+header .brand{font-size:1.18rem!important;letter-spacing:4px;margin-top:8px}
+.lab-hero-icon{margin:10px auto 2px}
+.lab-hero-icon .lab3d,.lab3d{width:178px!important;height:auto!important;max-width:56vw;object-fit:contain}
+.card .icon .lab3d{width:150px!important}
+/* رسومات وأيقونات الأقسام والبطاقات: أكبر بوضوح دون أن تطغى على أزرار التدريب */
+.entries .entry b{font-size:1.28rem!important}
+.entries .entry span{font-size:1.02rem!important}
+.lesson-card h4{font-size:1.22rem!important}
+.skill-grid button b{font-size:1.12rem!important}
+#sectionGrid .card>div[aria-hidden="true"]{font-size:46px!important;line-height:1.25;width:76px;height:76px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:var(--lab-soft);border:2px solid var(--lab-border);margin-bottom:8px}
+.live-banner h2{font-size:clamp(28px,5vw,38px)!important}
+h2 .lab3d,h3 .lab3d{width:64px!important;vertical-align:middle}
+/* خط: لا نصوص صغيرة تائهة، وكسر آمن للنصوص الطويلة والرموز */
+.secnav a{font-size:1rem!important}
+.skill-grid button span,.atheer-btn-hint{font-size:.97rem!important}
+#atheer-details-bar a,#atheer-details-bar button,#atheer-details-bar span{font-size:15.5px!important}
+.qtext,#qText,.opt,.live-opt,.fr-q{overflow-wrap:break-word}
+button:disabled,.btn:disabled{opacity:.75!important}
+@media(max-width:640px){
+ header img.brand-logo{width:122px!important;height:122px!important;border-radius:18px}
+ .lab-hero-icon .lab3d,.lab3d{width:146px!important;max-width:52vw}
+ .card .icon .lab3d{width:124px!important}
+ #sectionGrid .card>div[aria-hidden="true"]{font-size:38px!important;width:64px;height:64px;border-radius:17px}
+ .entries .entry b{font-size:1.18rem!important}
+}
+@media print{header img.brand-logo{box-shadow:none}}
+</style>
+
+<!-- ATHEER BUTTON ORDER v1: grouped, consistent, one nav row, docked floating buttons -->
+<style id="atheer-button-order">
+/* شريط تنقل واحد منظم: صف واحد قابل للتمرير، دون فيض أو قص على الجوال */
+.secnav,nav.top{flex-wrap:nowrap!important;overflow-x:auto!important;white-space:nowrap!important;justify-content:flex-start!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:14px;padding-inline:14px}
+.secnav::-webkit-scrollbar,nav.top::-webkit-scrollbar{display:none}
+.secnav a,nav.top a{flex:0 0 auto!important}
+/* مجموعات منطقية بمسافات موحدة: تدريب / تعلم / تقدم / إعدادات داخل أقسامها */
+.chips,.row,.gate-actions,.lc-actions,.ask-row,.fr-row,.live-actions,.controls,.atheer-tabs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips button{flex:1 1 210px}
+.gate-actions button{flex:1 1 190px}
+.controls button{flex:1 1 150px}
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+#sectionGrid .card>button{display:block;width:100%;margin-top:10px;text-align:center}
+#verbal .row button{flex:1 1 240px}
+.lesson-grid,.skill-grid{gap:12px}
+/* أولوية بصرية: أزرار البدء/التدريب أكبر وأبرز، ثم الأساسي، ثم الثانوي */
+#startLevel,#startTrain,#startExam,#startHard,#startSim,#liveStart,#startDailyPlan{font-size:1.14rem!important;padding:16px 30px!important;min-height:60px!important}
+.entries .entry{padding:20px 16px!important}
+button.ghost,.secnav a{font-weight:700}
+/* العائم مثبت أسفل الشاشة في ركن واحد، والمحتوى له مساحة سفلية فلا يُحجب */
+.atheer-tools-bar{bottom:calc(12px + env(safe-area-inset-bottom))!important;left:12px!important;gap:8px!important;max-width:calc(100vw - 24px)}
+.atheer-tools-bar button{min-height:52px!important}
+.atheer-panel{bottom:calc(78px + env(safe-area-inset-bottom))!important;left:12px!important}
+.atheer-resume{bottom:calc(78px + env(safe-area-inset-bottom))!important;right:12px!important}
+#atheerResumeBar{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+body{padding-bottom:112px!important}
+/* شريط الخط/التقدم: مجموعة إعدادات ثابتة في موضعها، لا تزاحم شريط التنقل */
+#atheer-details-bar{position:static!important;margin:18px auto!important;gap:8px!important}
+@media(max-width:640px){
+ .entries{grid-template-columns:1fr 1fr}
+ .levels{grid-template-columns:1fr 1fr}
+ .chips button{flex:1 1 150px}
+ #startLevel,#startTrain,#startExam,#startHard,#startSim,#liveStart,#startDailyPlan{width:100%}
+ .gate-actions button{flex:1 1 100%}
+}
+@media print{body{padding-bottom:0!important}}
+</style>
+
+<!-- ATHEER MATTE v1: calm matte flat surfaces, no shine/gradients/glossy shadows -->
+<style id="atheer-matte">
+/* أسطح مسطحة مطفية: لا تدرجات لامعة ولا ظلال براقة ولا لمعة عند المرور */
+*,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+.lab3d,header img.brand-logo{filter:none!important}
+button:hover,.btn:hover,.entry:hover,.live-opt:hover{filter:none!important;transform:none!important}
+.card,section.card,.panel,.box,.ex,.simple-box,.entry,.lesson-card,.atheer-smart,.atheer-path,.atheer-lpc,.next-step,.gate,.live-banner,.live-card,#atheerGuideDialog{box-shadow:none!important}
+.bar i,[class*=fill]{background:var(--lab-accent)!important}
+/* أزرار البدء/التدريب: الأبرز بلون مطفي مميز عالي التباين */
+#startLevel,#startTrain,#startExam,#startHard,#startSim,#liveStart,#startDailyPlan,.entries .entry.gold-e{border-width:3px!important}
+#atheerGuideBtn{box-shadow:none!important}
+</style>
+
+<style id="atheer-matte-tachseeli">
+:root{--lab-accent:#D9C766!important;--lab-border:#E3D48F!important}
+header{background:#FEF9D2!important}
+.live-banner{background:#FEF9D2!important;color:#2E2A06!important;border:3px solid #B7A521!important}
+.live-banner h2{color:#66590C!important}.live-banner p{color:#2E2A06!important}
+#startLevel,#startSim,#liveStart{background:#66590C!important;color:#FFFFFF!important;border-color:#4A3F0A!important}
+html[data-atheer-theme=dark] .live-banner{background:#38330D!important;color:#FEF9D2!important;border-color:#66590C!important}
+html[data-atheer-theme=dark] .live-banner h2{color:#F7EC9B!important}
+html[data-atheer-theme=dark] .live-banner p{color:#FEF9D2!important}
+</style>
+<style id="atheer-fix-20261226b">
+/* ===== ATHEER fix 2026-12-26b: guide contrast, nav wrap, logo/graphics size ===== */
+html,body{overflow-x:hidden!important;max-width:100%!important}
+body{padding-bottom:190px!important;box-sizing:border-box}
+header{box-sizing:border-box;max-width:100vw!important;overflow:hidden}
+header img.brand-logo{width:92px!important;height:68px!important;max-width:42vw!important;object-fit:cover!important;object-position:center 10%!important;padding:0!important;background:#fff!important;border-radius:14px!important;display:block;margin:0 auto}
+header .brand,header .logo span{letter-spacing:2px!important;white-space:nowrap!important;overflow:visible!important}
+.lab-hero-icon{margin:6px auto 2px!important;text-align:center}
+.lab-hero-icon .lab3d,.lab3d{width:92px!important;height:auto!important;max-width:38vw!important;object-fit:contain!important}
+.card .icon .lab3d{width:84px!important;max-width:34vw!important}
+h2 .lab3d,h3 .lab3d{width:44px!important;max-width:18vw!important;vertical-align:middle}
+.secnav,nav.top{display:flex!important;flex-wrap:wrap!important;white-space:normal!important;overflow-x:visible!important;overflow-y:visible!important;justify-content:center!important;gap:8px!important;box-sizing:border-box!important;max-width:100vw!important;width:100%!important;padding:10px 12px!important}
+.secnav a,nav.top a{flex:1 1 auto!important;min-width:0!important;max-width:100%!important;white-space:normal!important;text-align:center!important;box-sizing:border-box!important}
+.atheer-tools-bar{max-width:calc(100vw - 24px)!important;flex-wrap:wrap!important;z-index:900!important}
+#atheer-explain-btn{max-width:calc(100vw - 24px)!important;z-index:901!important}
+#atheerGuideDialog{background:var(--ag-bg)!important;color:var(--ag-text)!important;border-color:var(--ag-border)!important;box-sizing:border-box}
+#atheerGuideDialog .ag-head{background:var(--ag-bg)!important;color:var(--ag-text)!important}
+#atheerGuideDialog .ag-head b,#atheerGuideDialog h3{color:var(--ag-head)!important}
+#atheerGuideDialog .ag-body,#atheerGuideDialog p,#atheerGuideDialog li,#atheerGuideDialog b,#atheerGuideDialog span,#atheerGuideDialog small{color:var(--ag-text)!important;background:transparent!important}
+#atheerGuideDialog .ag-links a{background:var(--ag-soft)!important;color:var(--ag-head)!important;border-color:var(--ag-border)!important}
+#atheerGuideDialog .ag-close{background:var(--ag-btn-bg)!important;color:var(--ag-btn-fg)!important;border-color:var(--ag-btn-border)!important}
+@media(max-width:640px){
+ header img.brand-logo{width:76px!important;height:56px!important}
+ .lab-hero-icon .lab3d,.lab3d{width:76px!important;max-width:34vw!important}
+ .card .icon .lab3d{width:68px!important}
+ .secnav a,nav.top a{flex:1 1 42%!important;padding:10px 8px!important;font-size:.98rem!important}
+ body{padding-bottom:210px!important}
+}
+@media print{body{padding-bottom:0!important}}
+
+header .name{color:#4A3F0A!important}
+header .logo{color:#4A3F0A!important;max-width:100%!important;box-sizing:border-box}
+header .logo span{color:#4A3F0A!important;background:#FEF9D2!important;border-color:#66590C!important}
+nav.top a{background:#FFFFFF!important;color:#66590C!important;border:2px solid #66590C!important}
+html[data-atheer-theme=dark] header{background:#3B360F!important;color:#FEF9D2!important}
+html[data-atheer-theme=dark] header h1,html[data-atheer-theme=dark] header p,html[data-atheer-theme=dark] header .name{color:#FEF9D2!important}
+html[data-atheer-theme=dark] header .logo,html[data-atheer-theme=dark] header .logo span{color:#FEF9D2!important;background:#38330D!important;border-color:#F7EC9B!important}
+html[data-atheer-theme=dark] nav.top a{background:#F7EC9B!important;color:#3F3607!important;border-color:#FEF9D2!important}
+</style>
 </body>
 </html>
