@@ -629,7 +629,7 @@ document.getElementById('shapesStart').onclick=function(){session=[];for(var i=0
 var weak=document.getElementById('planWeak');TOPICS.forEach(function(t){var o=document.createElement('option');o.textContent=t;weak.appendChild(o)});
 var autoNote=document.createElement('p');autoNote.id='planAutoNote';weak.parentNode.parentNode.insertBefore(autoNote,weak.parentNode.nextSibling);
 function autoWeakest(){var score={};TOPICS.forEach(function(t){score[t]=0});
- try{var mk=JSON.parse(localStorage.getItem('atheer-mistakes-v1')||'[]');mk.forEach(function(m){if(m&&score.hasOwnProperty(m.skill))score[m.skill]+=2;else if(m&&m.skill){var s=String(m.skill);TOPICS.forEach(function(t){if(s.indexOf(t)>=0||t.indexOf(s)>=0)score[t]+=2})}})}catch(e){}
+ try{var mk=JSON.parse(localStorage.getItem('atheer-qudrat-mistakes-v1')||'[]');mk.forEach(function(m){if(m&&score.hasOwnProperty(m.skill))score[m.skill]+=2;else if(m&&m.skill){var s=String(m.skill);TOPICS.forEach(function(t){if(s.indexOf(t)>=0||t.indexOf(s)>=0)score[t]+=2})}})}catch(e){}
  try{var p=JSON.parse(localStorage.getItem('atheer-qudrat-progress-v2')||localStorage.getItem('atheer-qudrat-progress-v1')||'{}');var at=p.attempts||{};Object.keys(at).forEach(function(s){var v=at[s];if(v&&v.total>=3){var miss=1-(v.correct/v.total);TOPICS.forEach(function(t){if(s===t||s.indexOf(t)>=0)score[t]+=miss*3})}})}catch(e){}
  var best=null,bv=0;TOPICS.forEach(function(t){if(score[t]>bv){bv=score[t];best=t}});return best}
 var autoW=autoWeakest();if(autoW){weak.value=autoW;autoNote.textContent='🤖 اخترنا لك تلقائيًا «'+autoW+'» من سجل أخطائك وإتقانك على هذا الجهاز، ويمكنك تغييرها يدويًا.'}else{autoNote.textContent='🤖 لا توجد بيانات كافية بعد لاختيار أضعف مهارة تلقائيًا؛ اخترها يدويًا، وستُستنتج بعد التدريب.'}
@@ -1090,7 +1090,7 @@ function stats(){
   var p=readJSON(CFG.progressKey,{}), at=(p&&p.attempts)||{};
   var rows=Object.keys(at).map(function(k){var v=at[k]||{};return{skill:k,total:v.total||0,correct:v.correct||0};}).filter(function(r){return r.total>0;});
   var total=rows.reduce(function(a,r){return a+r.total;},0), correct=rows.reduce(function(a,r){return a+r.correct;},0);
-  var mk=readJSON('atheer-mistakes-v1',[]); if(!Array.isArray(mk))mk=[];
+  var mk=readJSON('atheer-qudrat-mistakes-v1',[]); if(!Array.isArray(mk))mk=[];
   var mine=mk.filter(function(m){return m&&(!rows.length||rows.some(function(r){return r.skill===m.skill;}));});
   var weak=null;
   rows.filter(function(r){return r.total>=3;}).forEach(function(r){var acc=r.correct/r.total;if(!weak||acc<weak.acc)weak={skill:r.skill,acc:acc,total:r.total,correct:r.correct};});
@@ -2067,9 +2067,9 @@ a.total++;if(ok)a.correct++;
 if(ok){if(!progress.mastered.includes(q.id))progress.mastered.push(q.id);
 progress.wrong=progress.wrong.filter(id=>id!==q.id)}
 else{if(!progress.wrong.includes(q.id))progress.wrong.push(q.id);
-try{const mk=JSON.parse(localStorage.getItem('atheer-mistakes-v1'))||[];
+try{const mk=JSON.parse(localStorage.getItem('atheer-qudrat-mistakes-v1'))||[];
 if(!mk.some(m=>m.q===q.q)){mk.unshift({q:q.q,skill:q.skill,chosen:'(راجع اختيارك)',correct:q.options[q.answer],explain:q.explain,date:new Date().toISOString().slice(0,10)});
-localStorage.setItem('atheer-mistakes-v1',JSON.stringify(mk.slice(0,100)))}}catch(e){}}}
+localStorage.setItem('atheer-qudrat-mistakes-v1',JSON.stringify(mk.slice(0,100)))}}catch(e){}}}
 function wrongWhy(q,chosen){const c=parseFloat(q.options[chosen]),a=parseFloat(q.options[q.answer]);
 let extra='';
 if(!isNaN(c)&&!isNaN(a)&&c!==a){extra=c>a?' إجابتك أكبر من الصحيحة، فراجع خطوة الزيادة أو الضرب.':' إجابتك أصغر من الصحيحة، فراجع خطوة النقص أو القسمة.'}
@@ -2616,9 +2616,9 @@ function build(){
  $('atheerToolsBtn').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open'))render()};
  $('atheerTabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;tab=b.getAttribute('data-tab');[].forEach.call($('atheerTabs').children,function(x){x.classList.toggle('on',x===b)});render()});
  function go(el){panel.classList.remove('open');if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('atheer-flash');setTimeout(function(){el.classList.remove('atheer-flash')},2200)}
- function favs(){var f=read('atheer-favorites-v1',[]);return Array.isArray(f)?f:[]}
- function addFav(title,url){var f=favs().filter(function(x){return x.url!==url});f.unshift({title:title.slice(0,120),url:url,at:today()});write('atheer-favorites-v1',f.slice(0,50))}
- function mistakes(){var m=read('atheer-mistakes-v1',[]);return Array.isArray(m)?m:[]}
+ function favs(){var f=read('atheer-qudrat-favorites-v1',[]);return Array.isArray(f)?f:[]}
+ function addFav(title,url){var f=favs().filter(function(x){return x.url!==url});f.unshift({title:title.slice(0,120),url:url,at:today()});write('atheer-qudrat-favorites-v1',f.slice(0,50))}
+ function mistakes(){var m=read('atheer-qudrat-mistakes-v1',[]);return Array.isArray(m)?m:[]}
  function render(){
   var body=$('atheerTabBody');
   if(tab==='search'){
@@ -2644,7 +2644,7 @@ function build(){
     +(f.length?f.map(function(x,i){return '<div class="atheer-item"><span>⭐ '+esc(x.title)+'</span><span><button type="button" data-open="'+i+'">افتح</button> <button type="button" data-del="'+i+'" aria-label="حذف">🗑</button></span></div>'}).join(''):'<p>لا مفضلة بعد. أضف درسًا أو قسمًا ترجع له كثيرًا.</p>');
    $('atheerFavAdd').onclick=function(){addFav(document.title,location.pathname+location.hash);render()};
    body.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){location.href=f[+b.getAttribute('data-open')].url}});
-   body.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var g=favs();g.splice(+b.getAttribute('data-del'),1);write('atheer-favorites-v1',g);render()}});
+   body.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var g=favs();g.splice(+b.getAttribute('data-del'),1);write('atheer-qudrat-favorites-v1',g);render()}});
   }
   else if(tab==='mistakes'){
    var m=mistakes().slice(0,20);
@@ -2652,7 +2652,7 @@ function build(){
      +'<button type="button" class="act" id="atheerMistPrint">🖨️ اطبع أخطائي</button><button type="button" class="act" id="atheerMistClear">🗑 امسح أخطائي</button>'
     :'<p>لا أخطاء محفوظة بعد على هذا الجهاز. ابدأ التدريب، وستظهر أخطاؤك هنا لمراجعتها.</p>');
    var mp=$('atheerMistPrint');if(mp)mp.onclick=function(){printSummary('mistakes')};
-   var mc=$('atheerMistClear');if(mc)mc.onclick=function(){if(confirm('مسح كل الأخطاء المحفوظة على هذا الجهاز؟')){write('atheer-mistakes-v1',[]);render()}};
+   var mc=$('atheerMistClear');if(mc)mc.onclick=function(){if(confirm('مسح كل الأخطاء المحفوظة على هذا الجهاز؟')){write('atheer-qudrat-mistakes-v1',[]);render()}};
   }
   else if(tab==='plan'){
    var m2=mistakes(),freq={};m2.forEach(function(x){if(x.skill)freq[x.skill]=(freq[x.skill]||0)+1});
@@ -2706,7 +2706,7 @@ function weakest(){
   Object.keys(at).forEach(function(s){var v=at[s]||{};if(v.total>=3)rows.push({skill:s,total:v.total,acc:v.correct/v.total})});
  });
  if(rows.length)return rows.sort(function(a,b){return a.acc-b.acc||b.total-a.total})[0];
- var m=read('atheer-mistakes-v1',[]),f={};
+ var m=read('atheer-qudrat-mistakes-v1',[]),f={};
  (Array.isArray(m)?m:[]).forEach(function(x){if(x.skill)f[x.skill]=(f[x.skill]||0)+1});
  var top=Object.keys(f).sort(function(a,b){return f[b]-f[a]})[0];
  return top?{skill:top,total:f[top],acc:null}:null;
@@ -2810,14 +2810,14 @@ function goTo(sel,texts){
 }
 function build(){
  if(!document.body||document.getElementById('atheerPath'))return;
- var att=attempts(),mistakes=read('atheer-mistakes-v1',[]),state=read('atheer-path-v1',{});
+ var att=attempts(),mistakes=read('atheer-qudrat-mistakes-v1',[]),state=read('atheer-qudrat-path-v1',{});
  var steps=[
   {n:'١) تحديد المستوى',d:'اعرف مستواك وابدأ صح.',done:att>0,btn:'ابدأ تحديد المستوى',fn:function(){goTo('#level',/تحديد المستوى/)}},
-  {n:'٢) درس قصير',d:'فكرة بسيطة بمثال واحد.',done:!!state.lesson,btn:'افتح درسًا قصيرًا',fn:function(){state.lesson=true;try{localStorage.setItem('atheer-path-v1',JSON.stringify(state))}catch(e){}goTo('#lessons',/دروس التأسيس|درس قصير|دروس/)}},
+  {n:'٢) درس قصير',d:'فكرة بسيطة بمثال واحد.',done:!!state.lesson,btn:'افتح درسًا قصيرًا',fn:function(){state.lesson=true;try{localStorage.setItem('atheer-qudrat-path-v1',JSON.stringify(state))}catch(e){}goTo('#lessons',/دروس التأسيس|درس قصير|دروس/)}},
   {n:'٣) تدريب',d:'أسئلة وتصحيح فوري.',done:att>=10,btn:'ابدأ التدريب',fn:function(){goTo('#training',/ابدأ التدريب|تدريب حسب|تدريب مفتوح|خطة اليوم/)}},
   {n:'٤) مراجعة الأخطاء',d:'افهم سبب كل خطأ.',done:false,btn:'راجع أخطائي'+(Array.isArray(mistakes)&&mistakes.length?' ('+mistakes.length+')':''),fn:function(){var b=document.getElementById('atheerToolsBtn');if(b)b.click();var tab=document.querySelector('#atheerTabs [data-tab="mistakes"]');if(tab)tab.click()}},
   {n:'٥) إعادة التدريب',d:'قوِّ أضعف مهارة عندك.',done:att>=20,btn:'أعد التدريب على ضعفي',fn:function(){goTo('#training',/خطة اليوم|ابدأ التدريب|تدريب حسب|تدريب مفتوح/)}},
-  {n:'٦) المحاكاة',d:'اختبار تجريبي بمؤقت.',done:!!state.sim,btn:'ابدأ المحاكاة',fn:function(){state.sim=true;try{localStorage.setItem('atheer-path-v1',JSON.stringify(state))}catch(e){}goTo('#exam',/محاكاة/)}}
+  {n:'٦) المحاكاة',d:'اختبار تجريبي بمؤقت.',done:!!state.sim,btn:'ابدأ المحاكاة',fn:function(){state.sim=true;try{localStorage.setItem('atheer-qudrat-path-v1',JSON.stringify(state))}catch(e){}goTo('#exam',/محاكاة/)}}
  ];
  var sec=document.createElement('section');sec.className='atheer-path';sec.id='atheerPath';sec.setAttribute('aria-label','مسار المذاكرة');
  sec.innerHTML='<h2>🗺️ مسار مذاكرتك الواضح</h2><div class="atheer-steps">'
@@ -2855,12 +2855,12 @@ function progress(){
   Object.keys(at).forEach(function(s){total+=(at[s]||{}).total||0;correct+=(at[s]||{}).correct||0});
  });
  var log=read('atheer-lab-progress-v1',[]);if(Array.isArray(log))total+=log.length;
- var m=read('atheer-mistakes-v1',[]),f=read('atheer-favorites-v1',[]);
+ var m=read('atheer-qudrat-mistakes-v1',[]),f=read('atheer-qudrat-favorites-v1',[]);
  return{total:total,acc:total&&correct?Math.round(correct/total*100):null,mistakes:Array.isArray(m)?m.length:0,favs:Array.isArray(f)?f.length:0};
 }
 function build(){
  if(!document.body||document.getElementById('atheerLpc'))return;
- var p=progress(),laws=formulas(),saved=read('atheer-laws-v1',[]);
+ var p=progress(),laws=formulas(),saved=read('atheer-qudrat-laws-v1',[]);
  var sec=document.createElement('section');sec.className='atheer-lpc';sec.id='atheerLpc';sec.setAttribute('aria-label','قوانيني وتقدمي وشهادتي');
  sec.innerHTML='<h2>📐 قوانيني وتقدمي وشهادتي</h2>'
   +'<p><b>متابعة تقدمي:</b> '+(p.total?('أنجزت '+p.total+' محاولة/تمرينًا على هذا الجهاز'+(p.acc!=null?' بدقة '+p.acc+'%':'')+'، وأخطاء محفوظة للمراجعة: '+p.mistakes+'، ومفضلة: '+p.favs+'.'):'ابدأ التدريب وستظهر متابعة تقدمك هنا تلقائيًا.')+'</p>'
@@ -2873,13 +2873,13 @@ function build(){
  if(path&&path.parentNode)path.parentNode.insertBefore(sec,path.nextSibling);
  else{var main=document.querySelector('main')||document.body;main.insertBefore(sec,main.firstChild)}
  document.getElementById('atheerSaveLaws').onclick=function(){
-  var all=read('atheer-laws-v1',[]);laws.forEach(function(x){if(all.indexOf(x)<0)all.push(x)});
+  var all=read('atheer-qudrat-laws-v1',[]);laws.forEach(function(x){if(all.indexOf(x)<0)all.push(x)});
   if(!laws.length)all.push(document.title+' — راجع دروس التأسيس لقوانين هذا المعمل');
-  try{localStorage.setItem('atheer-laws-v1',JSON.stringify(all.slice(0,60)))}catch(e){}
+  try{localStorage.setItem('atheer-qudrat-laws-v1',JSON.stringify(all.slice(0,60)))}catch(e){}
   document.getElementById('atheerLawsList').innerHTML='<p><b>تم الحفظ ✅ قوانينك المحفوظة ('+all.length+'):</b></p><ul>'+all.slice(0,15).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
  };
  document.getElementById('atheerPrintLaws').onclick=function(){
-  var all=read('atheer-laws-v1',[]);if(!all.length)all=laws;
+  var all=read('atheer-qudrat-laws-v1',[]);if(!all.length)all=laws;
   var w=open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
   w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قوانيني — ATHEER LABS</title><style>body{font-family:system-ui;line-height:2;font-size:15pt}</style></head><body><h1>📐 قوانيني — ATHEER LABS</h1><ul>'
    +all.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')
@@ -3130,5 +3130,153 @@ function ready(){document.body.appendChild(live);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();})();
 /* /ATHEER acceptance guard */
+</script>
+
+<!-- atheer-mydata-v1 -->
+<script>
+
+/* ===== atheer-mydata-v1: per-lab storage separation + «بياناتي وتقدّمي» (qudrat/tachseeli) =====
+   - Storage fully separated per lab: progress / mistakes / favorites / achievement use
+     lab-prefixed keys (atheer-<lab>-...). Legacy shared keys are migrated by copy only.
+   - Auto-save: the labs already persist progress after every answer; this module keeps
+     a per-lab attempts log by diffing the lab's OWN progress totals.
+   - Resume: button re-triggers the existing session-resume banner or scrolls to the quiz.
+   - NEVER touches فصلي/classroom or Supabase keys. No forced registration. */
+(function () {
+  if (window.__atheerMyData) return; window.__atheerMyData = true;
+  var LAB = 'qudrat', LABNAME = 'معمل القدرات الكمي';
+  var ACCENT = '#046C4E', ACCENT_TX = '#FFFFFF';
+  var P = 'atheer-' + LAB + '-';
+  var EXACT = [P + 'progress-v1', P + 'progress-v2', P + 'mistakes-v1', P + 'favorites-v1',
+    P + 'laws-v1', P + 'path-v1', P + 'active-session-v1', P + 'attempts-v1', P + 'grade'];
+  var PREFIXES = ['atheer-plan-' + LAB];
+  var LEGACY = { 'atheer-mistakes-v1': P + 'mistakes-v1', 'atheer-favorites-v1': P + 'favorites-v1',
+    'atheer-laws-v1': P + 'laws-v1', 'atheer-path-v1': P + 'path-v1' };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function readJSON(k, d) { try { var v = JSON.parse(lsGet(k)); return v == null ? d : v; } catch (e) { return d; } }
+  /* --- migration: copy legacy shared data into this lab's own keys (legacy kept as archive) --- */
+  Object.keys(LEGACY).forEach(function (oldK) {
+    var newK = LEGACY[oldK];
+    if (lsGet(newK) == null && lsGet(oldK) != null) lsSet(newK, lsGet(oldK));
+  });
+  function labKeys() {
+    var out = [], seen = {};
+    EXACT.forEach(function (k) { if (lsGet(k) != null && !seen[k]) { seen[k] = 1; out.push(k); } });
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && !seen[k] && PREFIXES.some(function (p) { return k.indexOf(p) === 0; })) { seen[k] = 1; out.push(k); }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function totals() {
+    var total = 0, correct = 0;
+    [P + 'progress-v2', P + 'progress-v1'].forEach(function (k) {
+      var pr = readJSON(k, {}), at = (pr && pr.attempts) || {};
+      Object.keys(at).forEach(function (s) { total += (at[s] || {}).total || 0; correct += (at[s] || {}).correct || 0; });
+    });
+    return { total: total, correct: correct };
+  }
+  /* --- attempts log: diff own progress totals (progress itself is saved after every answer) --- */
+  var AK = P + 'attempts-v1';
+  function logAttempts() {
+    var st = readJSON(AK, { lastTotal: -1, lastCorrect: 0, log: [] });
+    var t = totals();
+    if (st.lastTotal < 0) { st.lastTotal = t.total; st.lastCorrect = t.correct; }
+    else if (t.total > st.lastTotal) {
+      st.log.unshift({ t: Date.now(), n: t.total - st.lastTotal, c: t.correct - st.lastCorrect });
+      st.log = st.log.slice(0, 300); st.lastTotal = t.total; st.lastCorrect = t.correct;
+    }
+    lsSet(AK, JSON.stringify(st));
+    return st;
+  }
+  function fmtDate(ts) { try { return new Date(ts).toLocaleString('ar-EG'); } catch (e) { return ''; } }
+  function build() {
+    if (!document.body || document.getElementById('atheerMyData')) return;
+    var t = totals();
+    var mk = readJSON(P + 'mistakes-v1', []); if (!Array.isArray(mk)) mk = [];
+    var fv = readJSON(P + 'favorites-v1', []); if (!Array.isArray(fv)) fv = [];
+    var sec = document.createElement('section');
+    sec.id = 'atheerMyData'; sec.setAttribute('dir', 'rtl');
+    sec.style.cssText = 'max-width:1100px;margin:26px auto;padding:20px 18px;border:2px solid ' + ACCENT + ';border-radius:18px;background:rgba(127,127,127,.07);font:600 16px/1.9 system-ui;color:inherit';
+    sec.innerHTML =
+      '<h2 style="margin:0 0 6px;font-size:22px">💾 بياناتي وتقدّمي — ' + LABNAME + '</h2>' +
+      '<p style="margin:0 0 12px">بيانات هذا المعمل محفوظة على جهازك فقط، ومستقلة تمامًا عن بقية المعامل. تُحفظ تلقائيًا بعد كل إجابة، ولا تحتاج أي تسجيل.' +
+      '<br>إجمالي المحاولات: <b>' + t.total + '</b> · الصحيحة: <b>' + t.correct + '</b> · أخطاء محفوظة: <b>' + mk.length + '</b> · عناصر مفضلة: <b>' + fv.length + '</b></p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button type="button" id="amdResume" style="min-height:52px;padding:10px 18px;border-radius:14px;border:0;background:' + ACCENT + ';color:' + ACCENT_TX + ';font:inherit;cursor:pointer">▶️ استكمال التدريب</button>' +
+      '<button type="button" id="amdLog" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">📋 سجل المحاولات</button>' +
+      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تنزيل نسخة احتياطية</button>' +
+      '<label style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';cursor:pointer;display:inline-flex;align-items:center">⬆️ استعادة نسخة<input type="file" id="amdImport" accept="application/json,.json" style="display:none"></label>' +
+      '<button type="button" id="amdSpace" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">🗂️ إدارة المساحة</button>' +
+      '<button type="button" id="amdClear" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid #B3261E;background:transparent;color:inherit;font:inherit;cursor:pointer">🗑️ مسح بيانات هذا المعمل</button>' +
+      '</div><div id="amdBox" style="margin-top:12px"></div>';
+    document.body.appendChild(sec);
+    var box = sec.querySelector('#amdBox');
+    sec.querySelector('#amdResume').onclick = function () {
+      var b = document.querySelector('#atheerResumeBar button');
+      if (b) { b.click(); return; }
+      var q = document.getElementById('quiz') || document.querySelector('main') || document.body;
+      q.scrollIntoView({ behavior: 'smooth' });
+      box.innerHTML = lsGet(P + 'active-session-v1') ? 'لديك جلسة محفوظة — تابع من حيث توقفت.' : 'لا توجد جلسة اختبار محفوظة حاليًا؛ تقدّمك في التدريب محفوظ ويظهر هنا.';
+    };
+    sec.querySelector('#amdLog').onclick = function () {
+      var st = logAttempts();
+      if (!st.log.length) { box.innerHTML = 'لا توجد محاولات مسجلة بعد في هذا المعمل.'; return; }
+      box.innerHTML = '<b>آخر المحاولات في ' + LABNAME + ':</b>' + st.log.slice(0, 30).map(function (e) {
+        return '<div>• ' + fmtDate(e.t) + ' — أجبت عن ' + e.n + ' سؤالًا (' + e.c + ' صحيحة)</div>';
+      }).join('');
+    };
+    sec.querySelector('#amdExport').onclick = function () {
+      var data = {};
+      labKeys().forEach(function (k) { data[k] = lsGet(k); });
+      var payload = { app: 'ATHEER LABS', kind: 'lab-backup', lab: LAB, exportedAt: new Date().toISOString(), data: data };
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      a.download = 'atheer-' + LAB + '-backup.json'; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    };
+    sec.querySelector('#amdImport').onchange = function (ev) {
+      var f = ev.target.files && ev.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var p = JSON.parse(r.result);
+          if (!p || p.lab !== LAB || !p.data) { box.innerHTML = '⚠️ هذا الملف ليس نسخة احتياطية لهذا المعمل.'; return; }
+          Object.keys(p.data).forEach(function (k) {
+            if (EXACT.indexOf(k) >= 0 || PREFIXES.some(function (x) { return k.indexOf(x) === 0; })) lsSet(k, p.data[k]);
+          });
+          box.innerHTML = '✅ تمت الاستعادة. تُحدّث الصفحة الآن…';
+          setTimeout(function () { location.reload(); }, 900);
+        } catch (e) { box.innerHTML = '⚠️ تعذّرت قراءة الملف.'; }
+      };
+      r.readAsText(f);
+    };
+    sec.querySelector('#amdSpace').onclick = function () {
+      var bytes = 0; labKeys().forEach(function (k) { bytes += (k.length + (lsGet(k) || '').length) * 2; });
+      var msg = 'مساحة بيانات ' + LABNAME + ' على هذا الجهاز: نحو ' + Math.max(1, Math.round(bytes / 1024)) + ' كيلوبايت.';
+      if (navigator.storage && navigator.storage.estimate) {
+        navigator.storage.estimate().then(function (e) {
+          box.innerHTML = msg + '<br>إجمالي ما تستخدمه المنصة على هذا المتصفح: نحو ' + Math.round((e.usage || 0) / 1024) + ' كيلوبايت.';
+        }, function () { box.innerHTML = msg; });
+      } else box.innerHTML = msg;
+    };
+    sec.querySelector('#amdClear').onclick = function () {
+      if (!window.confirm('سيتم مسح بيانات ' + LABNAME + ' فقط من هذا الجهاز (التقدم والأخطاء والمفضلة وسجل المحاولات). بقية المعامل لن تتأثر. متابعة؟')) return;
+      labKeys().forEach(lsDel);
+      box.innerHTML = 'تم مسح بيانات هذا المعمل. تُحدّث الصفحة الآن…';
+      setTimeout(function () { location.reload(); }, 900);
+    };
+  }
+  logAttempts();
+  setInterval(logAttempts, 3000);
+  window.addEventListener('beforeunload', logAttempts);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  setInterval(build, 4000);
+})();
+
 </script>
 </body></html>
