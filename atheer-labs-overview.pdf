@@ -1,0 +1,112 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /FR 3 0 R /FB 4 0 R /FI 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4039 >>
+stream
+BT /FB 20 Tf 56 786 Td (ATHEER LABS: Arabic Browser-Based) Tj ET
+BT /FB 20 Tf 56 762 Td (Interactive Learning Platform) Tj ET
+BT /FB 13 Tf 56 730 Td (Atheer Mohammed Abdullah Qassim) Tj ET
+BT /FR 11 Tf 56 713 Td (Founder and Developer, ATHEER LABS) Tj ET
+BT /FR 11 Tf 56 699 Td (University Lecturer | Business Data Analytics Researcher) Tj ET
+BT /FR 11 Tf 56 685 Td (Khamis Mushait, Asir, Saudi Arabia) Tj ET
+BT /FI 10.5 Tf 56 663 Td (Version 1.0 - Published December 25, 2026 - Resource type: Software) Tj ET
+BT /FR 10.5 Tf 56 649 Td (DOI: https://doi.org/10.5281/zenodo.25617623) Tj ET
+BT /FR 10.5 Tf 56 635 Td (ORCID: https://orcid.org/0009-0007-0847-578X) Tj ET
+BT /FR 10.5 Tf 56 621 Td (Platform: https://atheer-labs.com) Tj ET
+BT /FB 14 Tf 56 591 Td (Abstract) Tj ET
+BT /FR 11 Tf 56 573 Td (ATHEER LABS is an Arabic-first, browser-based interactive learning platform that) Tj ET
+BT /FR 11 Tf 56 558 Td (brings four complete learning laboratories together in one environment: a Python) Tj ET
+BT /FR 11 Tf 56 543 Td (programming lab, an SQL and databases lab, a Qudrat \(general aptitude: quantitative) Tj ET
+BT /FR 11 Tf 56 528 Td (and verbal\) lab, and a Tachseeli \(mathematics achievement\) lab. All code execution) Tj ET
+BT /FR 11 Tf 56 513 Td (happens entirely inside the learner's browser - Python runs through the Pyodide) Tj ET
+BT /FR 11 Tf 56 498 Td (runtime with the NumPy, Pandas, Matplotlib, SciPy and scikit-learn libraries, and) Tj ET
+BT /FR 11 Tf 56 483 Td (SQL runs against a real in-browser PostgreSQL engine \(PGlite\) - so no installation,) Tj ET
+BT /FR 11 Tf 56 468 Td (server, or account is required for general training. Exercises are graded by actual) Tj ET
+BT /FR 11 Tf 56 453 Td (execution: submitted code and queries are run and their results are compared value) Tj ET
+BT /FR 11 Tf 56 438 Td (by value, and the platform records attempts and progress locally on the learner's) Tj ET
+BT /FR 11 Tf 56 423 Td (device. After the first load, the laboratories keep working offline. The platform is) Tj ET
+BT /FR 11 Tf 56 408 Td (designed for Arabic-speaking learners and teachers, with gender-neutral wording,) Tj ET
+BT /FR 11 Tf 56 393 Td (written step-by-step explanations for every exercise, and timed practice modes for) Tj ET
+BT /FR 11 Tf 56 378 Td (the aptitude and achievement tests.) Tj ET
+BT /FB 14 Tf 56 351 Td (Keywords) Tj ET
+BT /FR 11 Tf 56 333 Td (interactive learning laboratories; Python; SQL; PostgreSQL; Pyodide; e-learning;) Tj ET
+BT /FR 11 Tf 56 318 Td (Arabic educational technology; Qudrat; Tachseeli; learning analytics) Tj ET
+BT /FB 14 Tf 56 291 Td (The Four Laboratories) Tj ET
+BT /FR 11 Tf 56 273 Td (1. Python Lab \(https://atheer-labs.com/python\) - programming fundamentals, data) Tj ET
+BT /FR 11 Tf 56 258 Td (analysis and machine learning in the browser, with charts, downloadable plots and an) Tj ET
+BT /FR 11 Tf 56 243 Td (exercise path with instant execution-based grading.) Tj ET
+BT /FR 11 Tf 56 228 Td (2. SQL Lab \(https://atheer-labs.com/sql\) - a real PostgreSQL database in the browser) Tj ET
+BT /FR 11 Tf 56 213 Td (with ready-made tables, a query editor, and exercises graded by comparing result) Tj ET
+BT /FR 11 Tf 56 198 Td (sets value by value. The SQL lab builds on the open-source pg-sandbox / PGlite.) Tj ET
+BT /FR 11 Tf 56 183 Td (3. Qudrat Lab \(https://atheer-labs.com/qudrat.html\) - quantitative and verbal) Tj ET
+BT /FR 11 Tf 56 168 Td (aptitude training with original questions, written explanations, and a private) Tj ET
+BT /FR 11 Tf 56 153 Td (classroom feature for the teacher's own students.) Tj ET
+BT /FR 11 Tf 56 138 Td (4. Tachseeli Lab \(https://atheer-labs.com/tachseeli.html\) - mathematics achievement) Tj ET
+BT /FR 11 Tf 56 123 Td (training for the secondary stage with graded levels and timed practice.) Tj ET
+BT /FB 14 Tf 56 96 Td (How to Cite) Tj ET
+BT /FR 11 Tf 56 78 Td (Qassim, A. M. A. \(2026\). ATHEER LABS: Arabic Browser-Based Interactive Learning) Tj ET
+BT /FR 11 Tf 56 63 Td (Platform \(Version 1.0\) [Computer software]. Zenodo.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /FR 3 0 R /FB 4 0 R /FI 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1421 >>
+stream
+BT /FR 11 Tf 56 786 Td (https://doi.org/10.5281/zenodo.25617623) Tj ET
+BT /FB 14 Tf 56 759 Td (Author Identifier and Related Records) Tj ET
+BT /FR 11 Tf 56 741 Td (ORCID iD: https://orcid.org/0009-0007-0847-578X) Tj ET
+BT /FR 11 Tf 56 726 Td (Software record \(Zenodo\): https://zenodo.org/records/25617624) Tj ET
+BT /FR 11 Tf 56 711 Td (Google Scholar profile: https://scholar.google.com/citations?user=ELkkLroAAAAJ) Tj ET
+BT /FR 11 Tf 56 696 Td (Source code \(GitHub\): https://github.com/atheerq55) Tj ET
+BT /FB 14 Tf 56 669 Td (References) Tj ET
+BT /FR 11 Tf 56 651 Td (Qassim, A. M. A. \(2026\). ATHEER LABS: Arabic Browser-Based Interactive Learning) Tj ET
+BT /FR 11 Tf 56 636 Td (Platform \(Version 1.0\) [Computer software]. Zenodo.) Tj ET
+BT /FR 11 Tf 56 621 Td (https://doi.org/10.5281/zenodo.25617623) Tj ET
+BT /FR 11 Tf 56 606 Td (Qassim, A. M. A. \(2025\). [Published peer-reviewed article on AI-based recommendation) Tj ET
+BT /FR 11 Tf 56 591 Td (of personalised learning paths]. Journal of Mathematical Sciences and Applications.) Tj ET
+BT /FR 11 Tf 56 576 Td (https://doi.org/10.32996/jmss.2025.6.4.1) Tj ET
+BT /FR 11 Tf 56 561 Td (ATHEER LABS platform. https://atheer-labs.com) Tj ET
+BT /FI 9.5 Tf 56 536 Td (\(c\) 2026 Atheer Mohammed Abdullah Qassim - ATHEER LABS. This document describes the ATHEER LABS) Tj ET
+BT /FI 9.5 Tf 56 523 Td (platform and may be shared for academic citation purposes.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Title (ATHEER LABS: Arabic Browser-Based Interactive Learning Platform) /Author (Atheer Mohammed Abdullah Qassim) /Subject (Academic overview and citation record for the ATHEER LABS interactive learning platform) /Keywords (interactive learning laboratories, Python, SQL, PostgreSQL, Pyodide, e-learning, Arabic educational technology, Qudrat, Tachseeli, learning analytics) /Creator (ATHEER LABS) /Producer (ATHEER LABS) >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000425 00000 n 
+0000000571 00000 n 
+0000004662 00000 n 
+0000004808 00000 n 
+0000006281 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 10 0 R >>
+startxref
+6726
+%%EOF
