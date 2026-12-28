@@ -1068,23 +1068,4 @@ html body #atheerLabHelp h3{font-size:1.1875rem!important}
 }
 @media print{html body{font-size:12pt!important}html body h1{font-size:20pt!important}html body h2{font-size:16pt!important}}
 </style>
-<style id="atheer-dark-contrast-fix-v2">
-/* إصلاح تباين الوضع الليلي — بموافقة أثير 27 ديسمبر 2026.
-   السبب: قواعد قديمة (atheer-home-dark-contrast-fix) فرضت بنفسجيًا داكنًا #59367D/#3D245C
-   على نصوص بطاقات وأقسام صارت كحلية في الوضع الليلي، وقاعدتا الإصلاح داخل
-   atheer-identity-v2 باطلتان صياغيًا بأقواس مزدوجة {{ }} فلم تُطبَّقا أصلًا.
-   الإصلاح بألوان الهوية المعتمدة نفسها: نص كريمي #F5EFE0 (تباينه على الكحلي #16324F نحو 11.6:1)
-   وأرقام وعناوين فرعية ذهبية فاتحة #E8D9A8 (نحو 9.5:1) — كلاهما فوق WCAG AA.
-   الوضع النهاري وألوان الهوية السليمة لم تُمسّ. */
-html[data-atheer-theme=dark] body .number-card b,html[data-atheer-theme=dark] body .feature-card b{color:#E8D9A8!important}
-html[data-atheer-theme=dark] body .home-sec p,html[data-atheer-theme=dark] body .home-sec li,html[data-atheer-theme=dark] body .home-sec span{color:#F5EFE0!important}
-html[data-atheer-theme=dark] body .home-sec b,html[data-atheer-theme=dark] body .about b{color:#E8D9A8!important}
-html[data-atheer-theme=dark] body .about p,html[data-atheer-theme=dark] body .about li,html[data-atheer-theme=dark] body .about span{color:#F5EFE0!important}
-html[data-atheer-theme=dark] body .card:not(.py):not(.sql):not(.qudrat):not(.tach) p,html[data-atheer-theme=dark] body .card:not(.py):not(.sql):not(.qudrat):not(.tach) li,html[data-atheer-theme=dark] body .card:not(.py):not(.sql):not(.qudrat):not(.tach) small{color:#F5EFE0!important}
-html[data-atheer-theme=dark] body #book p,html[data-atheer-theme=dark] body #book li,html[data-atheer-theme=dark] body #book span{color:#F5EFE0!important}
-html[data-atheer-theme=dark] body #book b{color:#E8D9A8!important}
-html[data-atheer-theme=dark] body details p,html[data-atheer-theme=dark] body details li{color:#F5EFE0!important}
-html[data-atheer-theme=dark] body #faq summary{color:#E8D9A8!important}
-html[data-atheer-theme=dark] body #labs small{color:#E8D9A8!important}
-</style>
 </body></html>
