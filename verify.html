@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحقق من شهادة — ATHEER LABS</title>
+<meta name="description" content="صفحة التحقق العامة من شهادات ATHEER LABS التحفيزية برقم الشهادة.">
+<style>
+:root{--navy:#16324F;--gold:#C4A35A;--paper:#FFFEF9;--ink:#241733}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#F7F3E8;color:var(--ink);line-height:1.9}
+header{text-align:center;padding:28px 16px 6px}
+header .tag{font-weight:900;letter-spacing:2px;color:var(--navy)}
+header h1{margin:6px 0;color:var(--navy);font-size:30px}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--paper);border:3px solid var(--gold);border-radius:16px;padding:22px 20px;margin:14px 0}
+label{font-weight:800;display:block;margin-bottom:6px}
+input{width:100%;padding:12px;border:2px solid var(--gold);border-radius:10px;font-size:18px;background:#fff}
+button{margin-top:12px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px 26px;font-size:17px;font-weight:800;cursor:pointer;min-height:52px}
+#result{font-weight:700;margin-top:14px;white-space:pre-line}
+.found{border-color:#2e7d4f;background:#F2FBF4}
+.notfound{border-color:#b03a2e;background:#FDF3F2}
+.note{font-size:15px;color:#444}
+footer{text-align:center;padding:18px 12px 30px;color:#555;font-size:14px}
+a{color:var(--navy)}
+@media print{button,input,label{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">ATHEER LABS</div>
+<h1>التحقق من شهادة</h1>
+</header>
+<main>
+<section class="card">
+<label for="certId">رقم الشهادة</label>
+<input id="certId" dir="ltr" placeholder="ATH-2026-XXXXXXXX" autocomplete="off">
+<button id="go" type="button">تحقق</button>
+<div id="result" role="status"></div>
+</section>
+<section class="card">
+<h2 style="margin:4px 0;color:var(--navy)">عن هذا التحقق — بصراحة</h2>
+<p class="note">شهادات ATHEER LABS <b>تحفيزية غير رسمية</b>، ولا تُعدّ وثيقة اعتماد أو إثبات إتمام موثّق. تُصدر فقط بعد تقييم شامل داخل المعامل (20 سؤالًا على الأقل) بنسبة 80% على الأقل.</p>
+<p class="note">يبحث هذا التحقق أولًا في <b>سجل التحقق السحابي</b> (يعمل من أي جهاز)، ثم في <b>سجل هذا الجهاز</b> الذي صدرت منه الشهادة. التحقق السحابي يعمل بعد تفعيل جدول التحقق في Supabase بخطوة واحدة (لصق ملف SQL واحد)؛ قبل تفعيله لا يجد التحقق من جهاز آخر الشهادةَ حتى لو كانت صحيحة، وسيظهر هنا تنبيه بذلك عند تعذّر الاتصال بالسجل السحابي.</p>
+</section>
+<p style="text-align:center"><a href="index.html">← العودة إلى بوابة ATHEER LABS</a></p>
+</main>
+<footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+"use strict";
+var SB_URL='https://pvzsaiqtrirbnmadazsq.supabase.co';
+var SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2enNhaXF0cmlyYm5tYWRhenNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzEwNjcsImV4cCI6MjExMzcwNzA2N30.KLyDZkIZsL_6BmesMxdGqprZGJ5lPWJQbpXMBk2OgOk';
+var REGKEY='atheer-certificates-v1';
+var box=document.getElementById('result');
+var card=box.parentNode;
+function show(kind,text){card.classList.remove('found','notfound');if(kind)card.classList.add(kind);box.textContent=text;}
+function fmt(r,src){
+  return 'شهادة موجودة ومسجلة ('+src+'): '+r.name+' — '+(r.labName||r.lab)+' — المستوى '+r.level+' — الدرجة '+r.pct+'% ('+r.correct+' من '+r.total+') — التاريخ '+(r.dateText||r.dateISO||'')+' — رقم الشهادة '+r.id+'.';
+}
+function localVerify(id){
+  try{
+    var r=JSON.parse(localStorage.getItem(REGKEY)||'[]');
+    if(!Array.isArray(r))return null;
+    for(var i=0;i<r.length;i++){if(r[i]&&String(r[i].id).toUpperCase()===id)return r[i];}
+  }catch(e){}
+  return null;
+}
+function cloudVerify(id){
+  if(!(window.supabase&&window.supabase.createClient))return Promise.reject(new Error('no-lib'));
+  var sb=window.supabase.createClient(SB_URL,SB_ANON);
+  return sb.rpc('verify_certificate',{p_cert_no:id}).then(function(res){
+    if(res&&res.error)throw res.error;
+    var d=res?res.data:null;
+    if(typeof d==='string'){try{d=JSON.parse(d);}catch(e){d=null;}}
+    if(!d||d.found===false||!d.cert_no)return null;
+    return {id:d.cert_no,name:d.student_name,labName:d.lab_name||d.lab,level:d.level,pct:d.pct,correct:d.correct,total:d.total,dateText:d.issue_date||''};
+  });
+}
+function run(){
+  var id=document.getElementById('certId').value.trim().toUpperCase();
+  if(!/^ATH-\d{4}-[A-Z0-9]{8}$/.test(id)){show('notfound','فضلًا أدخل رقم شهادة بصيغة ATH-2026-XXXXXXXX.');return;}
+  show('', 'جارٍ التحقق من السجل السحابي…');
+  cloudVerify(id).then(function(r){
+    if(r){show('found',fmt(r,'السجل السحابي — يصلح للتحقق من أي جهاز'));return;}
+    var l=localVerify(id);
+    if(l){show('found',fmt(l,'سجل هذا الجهاز فقط — لم تظهر في السجل السحابي'));return;}
+    show('notfound','غير موجودة: لا توجد شهادة مسجلة بهذا الرقم في السجل السحابي ولا على هذا الجهاز.');
+  }).catch(function(){
+    var l=localVerify(id);
+    if(l){show('found',fmt(l,'سجل هذا الجهاز فقط')+'\nتنبيه: تعذّر الوصول إلى السجل السحابي الآن (قد يكون جدول التحقق غير مفعّل بعد)، فاكتُفي بسجل هذا الجهاز.');
+    return;}
+    show('notfound','غير موجودة على هذا الجهاز، وتعذّر الوصول إلى السجل السحابي الآن (قد يكون جدول التحقق غير مفعّل بعد) — جرّب من الجهاز الذي صدرت منه الشهادة أو بعد تفعيل التحقق السحابي.');
+  });
+}
+document.getElementById('go').addEventListener('click',run);
+document.getElementById('certId').addEventListener('keydown',function(e){if(e.key==='Enter')run();});
+var q=new URLSearchParams(location.search);
+var id=q.get('id')||q.get('verify');
+if(id){document.getElementById('certId').value=id;run();}
+})();
+</script>
+</body>
+</html>
