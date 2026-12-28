@@ -1161,7 +1161,7 @@ function drawCert(){
   x.fillText(CFG.labName,600,410);
   var score=s.total?(s.code?('أكمل '+dig(s.total)+' تمرينًا'):('الدقة '+dig(s.accuracy)+'% من '+dig(s.total)+' محاولة')):'بداية الطريق في التدريب';
   x.fillText(score,600,480);
-  x.font='bold 42px system-ui, sans-serif'; x.fillStyle='#F0E08A';
+  x.font='bold 42px system-ui, sans-serif'; x.fillStyle='#66590C';
   x.fillText('المستوى: '+(s.code?(s.total>=10?'متقدم 🚀':s.total>=5?'جيد جدًا ⭐':'يتطور 🌱'):levelName(s.accuracy)),600,560);
   if(s.weak){x.font='30px system-ui, sans-serif';x.fillStyle='#555';
     x.fillText('خطوتك التالية: '+(s.weak.codeNext?'':'تقوية مهارة ')+s.weak.skill,600,625);}
@@ -4039,5 +4039,26 @@ html body .atheer-btn-hint{color:#F0E2A4!important}
 html body header div[style*="background:#F0E08A"]{color:#66590C!important}
 html[data-atheer-theme=dark] body main .formula,html[data-atheer-theme=dark] body main .formula *,html[data-atheer-theme=dark] body main .mistake,html[data-atheer-theme=dark] body main .mistake *,html[data-atheer-theme=dark] body main details summary{color:#3F3607!important}
 html[data-atheer-theme=dark] body main h4{color:#F0E2A4!important}
+</style>
+
+<style id="atheer-contrast-fix-v4">
+/* إصلاح تباين v4 (فحص رندرة 28 ديسمبر 2026):
+   (4) زرا التقييم/الإبلاغ المحقونان في الوضعين — نفس معالجة Python المعتمدة في v3:
+       حبة ذهبية فاتحة #E8D9A8 بنص داكن (كان الإبلاغ 2.07:1). */
+html body #atheerFeedbackBtns a{background:#E8D9A8!important;color:#3F3607!important}
+/* (5أ) ليلي: عناوين «الفكرة ببساطة» وأخواتها داخل .simple-box (قاعدة قديمة !important أعلى خصوصية هزمت v3) */
+html[data-atheer-theme=dark] body main .simple-box h4{color:#F0E2A4!important}
+/* (5ب) ليلي: وسميات بوابة «فصلي» (رمز الفصل/اسم الطالب) داكنة على كحلي (1.11:1) */
+html[data-atheer-theme=dark] body #tClassGate label{color:#F5EFE0!important}
+/* (5ج) ليلي: أيقونات أقسام البطاقات (رموز رياضية بلون مضمّن فاتح) على شريط البطاقة الفاتح (1.03:1) */
+html[data-atheer-theme=dark] body #sectionGrid .card>div[style*="EBD67F"]{color:#66590C!important}
+/* (6أ) نهاري: زرا البانر «سؤال اليوم/تحدي 5 دقائق» الشفافان على البانر الكحلي (1.09:1) */
+html:not([data-atheer-theme=dark]) body .live-banner .live-btn.ghost{color:#F5EFE0!important}
+/* (6ب) نهاري: تلميحات الأزرار ذهبية فاتحة على كريمي (1.28:1) — قاعدة v3 عمّمت لون الوضع الليلي.
+   استثناء: تلميحات شريط التبويبات الكحلي تبقى فاتحة كما كانت سليمة. */
+html:not([data-atheer-theme=dark]) body .atheer-btn-hint{color:#66590C!important}
+html:not([data-atheer-theme=dark]) body nav.p23-tabs .atheer-btn-hint{color:#F0E2A4!important}
+/* (6ج) نهاري: وسمية «تصوير / رفع صورة» داكنة على زيتوني (2.08:1) */
+html:not([data-atheer-theme=dark]) body .sug-row label.sug-file{color:#FFFFFF!important}
 </style>
 </html>

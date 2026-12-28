@@ -1219,7 +1219,7 @@ function drawCert(){
   x.fillText(CFG.labName,600,410);
   var score=s.total?(s.code?('أكمل '+dig(s.total)+' تمرينًا'):('الدقة '+dig(s.accuracy)+'% من '+dig(s.total)+' محاولة')):'بداية الطريق في التدريب';
   x.fillText(score,600,480);
-  x.font='bold 42px system-ui, sans-serif'; x.fillStyle='#10B981';
+  x.font='bold 42px system-ui, sans-serif'; x.fillStyle='#046C4E';
   x.fillText('المستوى: '+(s.code?(s.total>=10?'متقدم 🚀':s.total>=5?'جيد جدًا ⭐':'يتطور 🌱'):levelName(s.accuracy)),600,560);
   if(s.weak){x.font='30px system-ui, sans-serif';x.fillStyle='#555';
     x.fillText('خطوتك التالية: '+(s.weak.codeNext?'':'تقوية مهارة ')+s.weak.skill,600,625);}

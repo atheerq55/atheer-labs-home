@@ -1106,4 +1106,19 @@ html:not([data-atheer-theme=dark]) body footer a{color:#7A5A14!important}
 html:not([data-atheer-theme=dark]) body .about a{color:#A8D8D2!important}
 html:not([data-atheer-theme=dark]) body #atheerFeedbackBtns a{background:#E8D9A8!important;color:#3D245C!important}
 </style>
+
+<style id="atheer-contrast-fix-v4">
+/* إصلاح تباين v4 (فحص رندرة 28 ديسمبر 2026):
+   (1) ليلي: محتوى «عن الكتاب» وفهرسه داخل لوحة .about الكحلية داخل بطاقة الكتاب —
+       قواعد v3 فرضت عليها بنفسجيًا داكنًا (1.0–1.4:1) فتُعاد للألوان الفاتحة المعتمدة. */
+html[data-atheer-theme=dark] body section.card#book .about p,html[data-atheer-theme=dark] body section.card#book .about li,html[data-atheer-theme=dark] body section.card#book .about span{color:#F5EFE0!important}
+html[data-atheer-theme=dark] body section.card#book .about b,html[data-atheer-theme=dark] body section.card#book .about summary{color:#E8D9A8!important}
+/* (2) نهاري: عنوان «اختر مسارك» هو h2#labs نفسه (قاعدة v3 استهدفت سليلًا غير موجود) */
+html:not([data-atheer-theme=dark]) body h2#labs{color:#16324F!important}
+html:not([data-atheer-theme=dark]) body h2#labs small{color:#1B2A3A!important}
+/* (3) نهاري: روابط داخل التفاصيل المفتوحة (الخصوصية) كانت تركوازية فاتحة على أبيض (1.57:1) */
+html:not([data-atheer-theme=dark]) body .about details a{color:#16324F!important}
+/* (3ب) نهاري: زر «قيّم تجربتك» الأول بين أزرار الدعم — بنفسجي داكن على حبة كحلية (1.0:1) */
+html:not([data-atheer-theme=dark]) body .support-actions a:first-child{color:#FFFFFF!important}
+</style>
 </body></html>
