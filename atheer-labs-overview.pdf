@@ -69,7 +69,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /FR 3 0 R /FB 4 0 R /FI 5 0 R >> >> /Contents 9 0 R >>
 endobj
 9 0 obj
-<< /Length 1421 >>
+<< /Length 1481 >>
 stream
 BT /FR 11 Tf 56 786 Td (https://doi.org/10.5281/zenodo.25617623) Tj ET
 BT /FB 14 Tf 56 759 Td (Author Identifier and Related Records) Tj ET
@@ -81,12 +81,13 @@ BT /FB 14 Tf 56 669 Td (References) Tj ET
 BT /FR 11 Tf 56 651 Td (Qassim, A. M. A. \(2026\). ATHEER LABS: Arabic Browser-Based Interactive Learning) Tj ET
 BT /FR 11 Tf 56 636 Td (Platform \(Version 1.0\) [Computer software]. Zenodo.) Tj ET
 BT /FR 11 Tf 56 621 Td (https://doi.org/10.5281/zenodo.25617623) Tj ET
-BT /FR 11 Tf 56 606 Td (Qassim, A. M. A. \(2025\). [Published peer-reviewed article on AI-based recommendation) Tj ET
-BT /FR 11 Tf 56 591 Td (of personalised learning paths]. Journal of Mathematical Sciences and Applications.) Tj ET
-BT /FR 11 Tf 56 576 Td (https://doi.org/10.32996/jmss.2025.6.4.1) Tj ET
-BT /FR 11 Tf 56 561 Td (ATHEER LABS platform. https://atheer-labs.com) Tj ET
-BT /FI 9.5 Tf 56 536 Td (\(c\) 2026 Atheer Mohammed Abdullah Qassim - ATHEER LABS. This document describes the ATHEER LABS) Tj ET
-BT /FI 9.5 Tf 56 523 Td (platform and may be shared for academic citation purposes.) Tj ET
+BT /FR 11 Tf 56 606 Td (Qassim, A. M. A. \(2025\). Leveraging Artificial Intelligence to Recommend) Tj ET
+BT /FR 11 Tf 56 591 Td (Personalized Learning Pathways: A Case Study on Secondary Education Students.) Tj ET
+BT /FR 11 Tf 56 576 Td (Journal of Mathematics and Statistics Studies.) Tj ET
+BT /FR 11 Tf 56 561 Td (https://doi.org/10.32996/jmss.2025.6.4.1) Tj ET
+BT /FR 11 Tf 56 546 Td (ATHEER LABS platform. https://atheer-labs.com) Tj ET
+BT /FI 9.5 Tf 56 521 Td (\(c\) 2026 Atheer Mohammed Abdullah Qassim - ATHEER LABS. This document describes the ATHEER LABS) Tj ET
+BT /FI 9.5 Tf 56 508 Td (platform and may be shared for academic citation purposes.) Tj ET
 endstream
 endobj
 10 0 obj
@@ -104,9 +105,9 @@ xref
 0000000571 00000 n 
 0000004662 00000 n 
 0000004808 00000 n 
-0000006281 00000 n 
+0000006341 00000 n 
 trailer
 << /Size 11 /Root 1 0 R /Info 10 0 R >>
 startxref
-6726
+6786
 %%EOF
